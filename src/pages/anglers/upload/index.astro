@@ -36,6 +36,10 @@ const a = site.anglers;
         <label class="fld">His name for the book
           <input id="u-name" maxlength="40" placeholder="Dad" autocomplete="off" />
         </label>
+        <label class="fld">His boat’s name, for the cover
+          <input id="u-boat" maxlength="40" placeholder="Reel Therapy" autocomplete="off" />
+          <span class="hint">It becomes the title: “Reel Therapy: A family boat. A lifetime of fishing.” No boat? The cover just says “A lifetime of fishing.”</span>
+        </label>
         <label class="fld">Anything else
           <textarea id="u-notes" rows="4" maxlength="4000" placeholder="Captions, his favorite photo, a line for the dedication page… or nothing at all."></textarea>
         </label>
@@ -89,9 +93,10 @@ const a = site.anglers;
       try {
         const r = await fetch(`${API}/anglers/${order}`);
         if (!r.ok) throw new Error('order');
-        const d = (await r.json()) as { photos: number; forName: string; notes: string };
+        const d = (await r.json()) as { photos: number; forName: string; boat?: string; notes: string };
         photos = d.photos || 0;
         ($('u-name') as HTMLInputElement).value = d.forName || '';
+        ($('u-boat') as HTMLInputElement).value = d.boat || '';
         ($('u-notes') as HTMLTextAreaElement).value = d.notes || '';
       } catch {
         $('u-lede').innerHTML = 'We couldn’t find that order. Please use the link in your order email, or write to <a href="mailto:help@lostmansriver.com">help@lostmansriver.com</a>.';
@@ -164,7 +169,7 @@ const a = site.anglers;
     });
 
     async function save(done: boolean) {
-      const body = { forName: ($('u-name') as HTMLInputElement).value.trim(), notes: ($('u-notes') as HTMLTextAreaElement).value, ...(done ? { done: true } : {}) };
+      const body = { forName: ($('u-name') as HTMLInputElement).value.trim(), boat: ($('u-boat') as HTMLInputElement).value.trim(), notes: ($('u-notes') as HTMLTextAreaElement).value, ...(done ? { done: true } : {}) };
       try {
         const r = await fetch(`${API}/anglers/${order}/details`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
         if (!r.ok) throw new Error();
@@ -267,6 +272,11 @@ const a = site.anglers;
     color: var(--ink);
     font: inherit;
     font-weight: 400;
+  }
+  .hint {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--ink-soft, #4b5a60);
   }
   .msg {
     color: var(--sunrise-ink);

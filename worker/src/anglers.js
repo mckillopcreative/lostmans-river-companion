@@ -117,7 +117,7 @@ export async function anglersRoute(request, env, ctx, path, { json, cors, sendMa
 
   if ((m = /^\/anglers\/([A-Za-z0-9]{20})$/.exec(path)) && request.method === 'GET') {
     const rec = await getOrder(env, m[1]);
-    return rec ? json({ ok: true, photos: rec.photos || 0, forName: rec.forName || '', notes: rec.notes || '', done: !!rec.done }, 200, cors) : json({ ok: false }, 404, cors);
+    return rec ? json({ ok: true, photos: rec.photos || 0, forName: rec.forName || '', boat: rec.boat || '', notes: rec.notes || '', done: !!rec.done }, 200, cors) : json({ ok: false }, 404, cors);
   }
 
   if ((m = /^\/anglers\/([A-Za-z0-9]{20})\/photo$/.exec(path)) && request.method === 'PUT') {
@@ -155,15 +155,17 @@ export async function anglersRoute(request, env, ctx, path, { json, cors, sendMa
       return json({ ok: false }, 400, cors);
     }
     const forName = String(b.forName ?? rec.forName ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40);
+    // the boat's name is the cover title (John, 2026-12-01: "Whiskey Yankee Uniform: A family boat. A lifetime of fishing."); optional
+    const boat = String(b.boat ?? rec.boat ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40);
     const notes = String(b.notes ?? rec.notes ?? '').replace(/[\u0000-\u0008\u000b-\u001f<>]/g, '').slice(0, 4000);
     const nowDone = !!b.done && !rec.done;
-    await putOrder(env, m[1], { ...rec, forName, notes, done: rec.done || !!b.done, updated: new Date().toISOString() });
+    await putOrder(env, m[1], { ...rec, forName, boat, notes, done: rec.done || !!b.done, updated: new Date().toISOString() });
     if (nowDone) {
       ctx?.waitUntil(
         sendMail(env, notify, {
           subject: `Anglers Edition: photos in (${rec.photos || 0})`,
-          text: `The buyer says the photos are in.\nOrder ${m[1]} · ${rec.email || 'no email'} · ${rec.photos || 0} photos\nName in the book: ${forName || '(default: Dad)'}\nNotes: ${notes || '(none)'}`,
-          html: `<p><strong>The buyer says the photos are in.</strong></p><p>Order ${m[1]} · ${esc(rec.email || 'no email')} · ${rec.photos || 0} photos</p><p>Name in the book: ${esc(forName || '(default: Dad)')}</p><p>Notes: ${esc(notes || '(none)').replace(/\n/g, '<br>')}</p>`,
+          text: `The buyer says the photos are in.\nOrder ${m[1]} · ${rec.email || 'no email'} · ${rec.photos || 0} photos\nName in the book: ${forName || '(default: Dad)'}\nBoat on the cover: ${boat || '(none)'}\nNotes: ${notes || '(none)'}`,
+          html: `<p><strong>The buyer says the photos are in.</strong></p><p>Order ${m[1]} · ${esc(rec.email || 'no email')} · ${rec.photos || 0} photos</p><p>Name in the book: ${esc(forName || '(default: Dad)')}</p><p>Boat on the cover: ${esc(boat || '(none)')}</p><p>Notes: ${esc(notes || '(none)').replace(/\n/g, '<br>')}</p>`,
         }),
       );
     }
