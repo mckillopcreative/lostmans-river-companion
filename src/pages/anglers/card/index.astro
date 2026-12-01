@@ -1,0 +1,173 @@
+---
+// /anglers/card/: the printable Anglers Edition gift card, something to wrap while the book is made
+// (John, 2026-12-01). No order code needed: the card only says a book is on its way.
+import Base from '@layouts/Base.astro';
+import { url } from '@lib/url';
+---
+
+<Base title="Anglers Edition gift card" description="A printable gift card for the Anglers Edition." noindex hook={false}>
+  <div class="wrap section no-print">
+    <p class="eyebrow">The Anglers Edition</p>
+    <h1>Print the gift card</h1>
+    <p class="lede">Fill in the names if you like, then print it or save it as a PDF. Everything is optional.</p>
+    <form class="gift-form" id="gift-form" onsubmit="return false">
+      <label>To <input id="g-to" maxlength="40" placeholder="Dad" /></label>
+      <label>From <input id="g-from" maxlength="60" placeholder="Love, the kids" /></label>
+      <label class="wide">A note <input id="g-note" maxlength="120" placeholder="Every fish you ever told us about." /></label>
+      <button type="button" class="btn btn-primary" id="g-print">Print the card</button>
+    </form>
+  </div>
+
+  <section class="card" aria-label="Gift card">
+    <div class="c-in">
+      <p class="c-eyebrow">The Anglers Edition</p>
+      <p class="c-to">For <span id="c-to">Dad</span></p>
+      <img class="c-fish" src={url('/anglers/tarpon-plate.jpg')} alt="A painted tarpon" width="1000" />
+      <p class="c-line">A book of your fish is on its way.</p>
+      <p class="c-sub">Your catches, printed beside the great gamefish of Florida: a big hardcover, made just for you.</p>
+      <p class="c-note" id="c-note" hidden></p>
+      <p class="c-from" id="c-from-row" hidden>From <span id="c-from"></span></p>
+      <p class="c-foot">lostmansriver.com/anglers</p>
+    </div>
+  </section>
+
+  <script>
+    const $ = (id: string) => document.getElementById(id)!;
+    const sync = () => {
+      const to = ($('g-to') as HTMLInputElement).value.trim();
+      const from = ($('g-from') as HTMLInputElement).value.trim();
+      const note = ($('g-note') as HTMLInputElement).value.trim();
+      $('c-to').textContent = to || 'Dad';
+      $('c-from').textContent = from;
+      $('c-from-row').hidden = !from;
+      $('c-note').textContent = note ? `“${note}”` : '';
+      $('c-note').hidden = !note;
+    };
+    $('gift-form').addEventListener('input', sync);
+    $('g-print').addEventListener('click', () => window.print());
+  </script>
+</Base>
+
+<style>
+  .gift-form {
+    display: grid;
+    gap: 0.6rem;
+    grid-template-columns: 1fr 1fr;
+    margin: 1rem 0;
+  }
+  .gift-form label {
+    display: grid;
+    gap: 0.25rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .gift-form .wide {
+    grid-column: 1 / -1;
+  }
+  .gift-form input {
+    min-height: 44px;
+    padding: 0.45rem 0.7rem;
+    border: 1.5px solid var(--oyster);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+  }
+  .gift-form .btn {
+    justify-self: start;
+  }
+  .card {
+    max-width: 760px;
+    margin: 0 auto 3rem;
+    aspect-ratio: 7 / 5;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #d9ccb0;
+    background: #fdf2df;
+    container-type: inline-size;
+    color: #22302b;
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  }
+  .c-in {
+    height: 100%;
+    padding: 4.5cqw 6cqw 3.5cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1.2cqw solid #fdf2df;
+    outline: 0.25cqw solid #b9ae93;
+    outline-offset: -2.2cqw;
+  }
+  .c-eyebrow {
+    margin: 0;
+    font-size: 1.9cqw;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: #b4532a;
+  }
+  .c-to {
+    margin: 1.2cqw 0 0;
+    font-size: 5.2cqw;
+    line-height: 1;
+  }
+  .c-fish {
+    width: 62%;
+    height: auto;
+    margin: 1cqw 0 0;
+    mix-blend-mode: multiply;
+  }
+  .c-line {
+    margin: 0.6cqw 0 0;
+    font-size: 3.6cqw;
+    font-style: italic;
+  }
+  .c-sub {
+    margin: 1cqw 0 0;
+    max-width: 78%;
+    font-size: 2cqw;
+    line-height: 1.4;
+    color: #55615b;
+  }
+  .c-note {
+    margin: 1.4cqw 0 0;
+    font-size: 2.4cqw;
+    font-style: italic;
+    color: #2f5d50;
+  }
+  .c-from {
+    margin: 1cqw 0 0;
+    font-size: 2.4cqw;
+  }
+  .c-foot {
+    margin: auto 0 0;
+    font-size: 1.5cqw;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #55615b;
+  }
+  @media (max-width: 520px) {
+    .gift-form {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media print {
+    :global(header.site-header),
+    :global(footer.site-footer),
+    .no-print {
+      display: none !important;
+    }
+    .card {
+      margin: 0 auto;
+      max-width: none;
+      width: 100%;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    @page {
+      size: letter landscape;
+      margin: 0.5in;
+    }
+  }
+</style>

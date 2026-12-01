@@ -1,0 +1,276 @@
+---
+// /anglers/upload/: where the Anglers Edition buyer sends Dad's photos (worker/src/anglers.js).
+// Stripe returns here with ?session_id=…; the email links here with #<order code>. Only the photos
+// are required; the name and the notes are optional (memory: anglers-edition-optional-fields).
+// The order code rides in the URL hash and this device's localStorage, never in a query string.
+import Base from '@layouts/Base.astro';
+import site from '../../../../site.config.mjs';
+import { url } from '@lib/url';
+const a = site.anglers;
+---
+
+<Base title="Send his photos" description="Add Dad’s fishing photos to his Anglers Edition." noindex hook={false}>
+  <div class="wrap section up">
+    <p class="eyebrow">The Anglers Edition</p>
+    <h1 id="u-h">Send his photos</h1>
+    <p class="lede" id="u-lede">Finding your order…</p>
+
+    <div id="u-body" hidden>
+      <p class="cluster">
+        <a class="btn btn-sm" href={url('/anglers/card/')}>Print the gift card</a>
+      </p>
+
+      <section class="box">
+        <h2>His fishing photos</h2>
+        <p>Any fish, any year, from any phone or computer. Old prints are fine: take a picture of the print. Add more any time; this page keeps your place.</p>
+        <label class="btn btn-primary pick">
+          <input id="u-files" type="file" accept="image/*,.heic,.heif" multiple />
+          Choose photos
+        </label>
+        <p class="count" id="u-count" aria-live="polite"></p>
+        <ul class="files" id="u-list"></ul>
+      </section>
+
+      <section class="box">
+        <h2>A few extras <span class="opt">(all optional)</span></h2>
+        <label class="fld">His name for the book
+          <input id="u-name" maxlength="40" placeholder="Dad" autocomplete="off" />
+        </label>
+        <label class="fld">Anything else
+          <textarea id="u-notes" rows="4" maxlength="4000" placeholder="Captions, his favorite photo, a line for the dedication page… or nothing at all."></textarea>
+        </label>
+        <p class="cluster">
+          <button type="button" class="btn" id="u-save">Save</button>
+          <button type="button" class="btn btn-primary" id="u-done">That’s all for now</button>
+        </p>
+        <p class="hand msg" id="u-msg" aria-live="polite"></p>
+      </section>
+
+      <p class="small muted">Send his photos by {a.photosBy} for the Christmas preview; we’ll email it with a short video of his book by {a.previewBy}. The hardcover ships in January. Keep the email we sent you: its link brings you back here from any device. We never print where a photo was taken.</p>
+    </div>
+  </div>
+
+  <script>
+    import { API } from '../../../scripts/access';
+    import { track } from '../../../scripts/track';
+    const $ = (id: string) => document.getElementById(id)!;
+    const ORDER_RE = /^[A-HJ-NP-Za-km-z2-9]{20}$/;
+    const store = { get: () => { try { return localStorage.getItem('lr-anglers') || ''; } catch { return ''; } }, set: (v: string) => { try { localStorage.setItem('lr-anglers', v); } catch {} } };
+    let order = '';
+    let photos = 0;
+    const setCount = () => ($('u-count').textContent = photos ? `${photos} photo${photos === 1 ? '' : 's'} in his book so far.` : 'No photos yet.');
+
+    async function fromSession(cs: string) {
+      for (let i = 0; i < 25; i++) {
+        try {
+          const r = await fetch(`${API}/anglers/session/${encodeURIComponent(cs)}`);
+          if (r.status === 200) return ((await r.json()) as { order?: string }).order || '';
+        } catch {}
+        await new Promise((res) => setTimeout(res, 1600));
+      }
+      return '';
+    }
+
+    async function start() {
+      const q = new URLSearchParams(location.search);
+      const cs = q.get('session_id') || '';
+      const fresh = /^cs_[A-Za-z0-9_]{10,200}$/.test(cs);
+      order = decodeURIComponent(location.hash.slice(1)).trim();
+      if (!ORDER_RE.test(order) && fresh) order = await fromSession(cs);
+      if (!ORDER_RE.test(order)) order = store.get();
+      if (!ORDER_RE.test(order)) {
+        $('u-lede').innerHTML = fresh
+          ? 'Thank you! Your order went through. Your upload link is on its way by email; it can take a minute or two.'
+          : 'This page needs the link from your order email. Can’t find it? Write to <a href="mailto:help@lostmansriver.com">help@lostmansriver.com</a>.';
+        return;
+      }
+      history.replaceState(null, '', `${location.pathname}#${order}`);
+      store.set(order);
+      try {
+        const r = await fetch(`${API}/anglers/${order}`);
+        if (!r.ok) throw new Error('order');
+        const d = (await r.json()) as { photos: number; forName: string; notes: string };
+        photos = d.photos || 0;
+        ($('u-name') as HTMLInputElement).value = d.forName || '';
+        ($('u-notes') as HTMLTextAreaElement).value = d.notes || '';
+      } catch {
+        $('u-lede').innerHTML = 'We couldn’t find that order. Please use the link in your order email, or write to <a href="mailto:help@lostmansriver.com">help@lostmansriver.com</a>.';
+        return;
+      }
+      if (fresh) {
+        $('u-h').textContent = 'Thank you. His book is under way.';
+        $('u-lede').textContent = 'Now send us his fishing photos. Only the photos are needed; everything else on this page is optional. We’ve emailed you this link too.';
+      } else {
+        $('u-lede').textContent = 'Only the photos are needed; everything else on this page is optional.';
+      }
+      setCount();
+      $('u-body').hidden = false;
+    }
+
+    function put(file: File, li: HTMLElement): Promise<boolean> {
+      return new Promise((resolve) => {
+        const x = new XMLHttpRequest();
+        x.open('PUT', `${API}/anglers/${order}/photo?name=${encodeURIComponent(file.name.slice(0, 80))}`);
+        const type = file.type || (/\.hei[cf]$/i.test(file.name) ? 'image/heic' : 'image/jpeg');
+        x.setRequestHeader('content-type', type);
+        const bar = li.querySelector('progress')!;
+        x.upload.onprogress = (e) => e.lengthComputable && (bar.value = e.loaded / e.total);
+        x.onload = () => {
+          let ok = x.status === 200;
+          try {
+            const d = JSON.parse(x.responseText);
+            if (ok && typeof d.photos === 'number') photos = d.photos;
+            if (!ok && d.why === 'size') li.dataset.why = 'too large (25 MB at most)';
+            if (!ok && d.why === 'full') li.dataset.why = 'that’s the most one book can take; write to us';
+            if (!ok && d.why === 'type') li.dataset.why = 'not a photo';
+          } catch {
+            ok = false;
+          }
+          resolve(ok);
+        };
+        x.onerror = () => resolve(false);
+        x.send(file);
+      });
+    }
+
+    $('u-files').addEventListener('change', async (e) => {
+      const input = e.target as HTMLInputElement;
+      const files = Array.from(input.files || []);
+      input.value = '';
+      if (!files.length) return;
+      const items = files.map((f) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="fn"></span><progress max="1" value="0"></progress><span class="st">waiting</span>`;
+        li.querySelector('.fn')!.textContent = f.name;
+        $('u-list').prepend(li);
+        return { f, li };
+      });
+      let good = 0;
+      // two at a time: quick on Wi-Fi, gentle on a phone signal
+      const queue = items.slice();
+      const worker = async () => {
+        while (queue.length) {
+          const { f, li } = queue.shift()!;
+          li.querySelector('.st')!.textContent = 'sending';
+          const ok = await put(f, li);
+          li.classList.add(ok ? 'ok' : 'bad');
+          li.querySelector('.st')!.textContent = ok ? 'in' : `didn’t send${li.dataset.why ? ': ' + li.dataset.why : ', try again'}`;
+          if (ok) good++;
+          setCount();
+        }
+      };
+      await Promise.all([worker(), worker()]);
+      if (good) track('anglers_upload', { page: 'upload', n: good });
+    });
+
+    async function save(done: boolean) {
+      const body = { forName: ($('u-name') as HTMLInputElement).value.trim(), notes: ($('u-notes') as HTMLTextAreaElement).value, ...(done ? { done: true } : {}) };
+      try {
+        const r = await fetch(`${API}/anglers/${order}/details`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        if (!r.ok) throw new Error();
+        $('u-msg').textContent = done ? 'Got it. We’ll take it from here, and you can still add photos any time.' : 'Saved.';
+      } catch {
+        $('u-msg').textContent = 'That didn’t save. Check your connection and try again.';
+      }
+    }
+    $('u-save').addEventListener('click', () => save(false));
+    $('u-done').addEventListener('click', () => {
+      if (!photos) {
+        $('u-msg').textContent = 'Add at least one photo first.';
+        return;
+      }
+      save(true);
+    });
+    start();
+  </script>
+</Base>
+
+<style>
+  .up {
+    max-width: 680px;
+  }
+  .box {
+    margin: 1.2rem 0;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--oyster);
+    border-radius: 14px;
+    background: var(--paper-2);
+  }
+  .box h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.3rem;
+  }
+  .opt {
+    font-weight: 400;
+    font-size: 0.95rem;
+    color: var(--ink-soft, #4b5a60);
+  }
+  .pick {
+    position: relative;
+    min-height: 52px;
+    cursor: pointer;
+  }
+  .pick input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+  }
+  .count {
+    font-weight: 700;
+    color: var(--mangrove);
+    margin: 0.7rem 0 0.3rem;
+  }
+  .files {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+  }
+  .files :global(li) {
+    display: grid;
+    grid-template-columns: 1fr 90px auto;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .files :global(.fn) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .files :global(progress) {
+    width: 90px;
+  }
+  .files :global(li.ok .st) {
+    color: var(--mangrove);
+    font-weight: 700;
+  }
+  .files :global(li.bad .st) {
+    color: #b4532a;
+  }
+  .fld {
+    display: grid;
+    gap: 0.3rem;
+    font-weight: 600;
+    margin: 0 0 0.8rem;
+  }
+  .fld input,
+  .fld textarea {
+    min-height: 44px;
+    padding: 0.5rem 0.7rem;
+    border: 1.5px solid var(--oyster);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+  }
+  .msg {
+    color: var(--sunrise-ink);
+    font-size: 1.15rem;
+    margin: 0.5rem 0 0;
+  }
+</style>

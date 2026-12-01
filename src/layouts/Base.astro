@@ -30,8 +30,10 @@ interface Props {
   noindex?: boolean;
   /** Structured data for search engines (schema.org objects). */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** The floating "Hook the Experience" pill (off on pages that sell something else: the Anglers Edition). */
+  hook?: boolean;
 }
-const { title, description = site.tagline, chapter, image, bleed = false, ads = false, offer = false, noindex = false, jsonLd } = Astro.props;
+const { title, description = site.tagline, chapter, image, bleed = false, ads = false, offer = false, noindex = false, jsonLd, hook = true } = Astro.props;
 // 2026-11-19 (John): the holiday email pop-up is switched off. It interrupted the visitors who had stayed
 // 45 seconds, took 1 email in about 200 showings, and its offer (second copy half off) is worse than the
 // buy one, give one that every Buy button now carries. Set to true to bring it back.
@@ -259,7 +261,7 @@ const isActive = (href: string) => here.startsWith(url(href));
       });
     </script>
     <BuyConfirm />
-    <HookButton />
+    {hook && <HookButton />}
     {offer && OFFER_SHEET_ON && <OfferSheet />}
   </body>
 </html>

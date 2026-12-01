@@ -15,6 +15,9 @@ export const EVENTS = {
   // buy_click and crew_click labels say where the button was: "/:card" = the landing offer card,
   // "<page>:sticky" = the floating button, "/:pill" = the landing hero pill, a bare page = any other Buy button
   buy_click: { label: 'page' }, // the Buy tap (opens the confirm sheet)
+  anglers_buy: { label: 'page' }, // the Anglers Edition ($129 printed fish book) Buy tap, straight to Stripe
+  anglers_upload: { label: 'page', value: 'n' }, // photos uploaded on /anglers/upload/ (n = how many in that batch)
+  anglers_sale: { label: 'src', value: 'usd' }, // written by the Worker when an Anglers Edition is paid, never by a page
   crew_click: { label: 'page' }, // the Full Crew Experience ($39.99, up to five readers) handed to Stripe. Since 2026-11-15 that is the sheet's Continue with the Full Boat toggle on (label "<page>:sheet")
   hook_click: { label: 'page' }, // until 2026-11-15: the hero pill scrolling to the offer card. Now the pill is buy_click "/:pill"
   card_view: { label: 'page', value: 'step' }, // the offer card seen, once each per visit: step 1 = its heading on screen, step 2 = its buy buttons on screen

@@ -35,6 +35,7 @@ import { qrPng } from './qr.js';
 import { welcomeEmail, waitlistEmail, openingEmail, offerEmail, giftEmail, crewEmail, wildEmail, newsEmail } from './email.js';
 import { reportPurchase, reportCheckout, fbcFrom, srcFrom } from './meta.js';
 import { handleEmail } from './inbox.js';
+import { isAnglers, anglersOrder, anglersRoute } from './anglers.js';
 
 const ORIGINS = [/^https:\/\/(www\.)?lostmansriver\.com$/, /^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/];
 const KEY_RE = /^[A-HJ-NP-Za-km-z2-9]{24}$/; // no 0/O/1/I/l, so it survives being read aloud or retyped
@@ -250,6 +251,8 @@ async function fulfil(env, session, ctx) {
   // code), should Stripe label it that way; an open checkout is never fulfilled
   const settled = session?.payment_status === 'paid' || (session?.payment_status === 'no_payment_required' && session?.status === 'complete');
   if (!session || !settled) return null;
+  // the Anglers Edition (a printed book, worker/src/anglers.js): an order code, never a reader key
+  if (isAnglers(env, session)) return anglersOrder(env, session, ctx, { sendMail, notify: NOTIFY });
   // Wild Florida bought on its own, for a purchase that already exists: no new key
   if (env.WILD_ADD_LINK && session.payment_link === env.WILD_ADD_LINK) return addWild(env, session, ctx);
   const email = session.customer_details?.email || session.customer_email || '';
@@ -402,6 +405,12 @@ export default {
       return new Response('ok');
     }
 
+    // ---- the Anglers Edition: orders, photo uploads, the author's admin view (worker/src/anglers.js) ----
+    if (path.startsWith('/anglers/') || path.startsWith('/admin/anglers')) {
+      const r = await anglersRoute(request, env, ctx, path, { json, cors, sendMail, notify: NOTIFY, fulfil });
+      if (r) return r;
+    }
+
     // ---- the welcome page asks for its key ----
     let m;
     if ((m = /^\/session\/(cs_[A-Za-z0-9_]{10,200})$/.exec(path))) {
@@ -409,7 +418,10 @@ export default {
       // the webhook may be a few seconds behind the buyer; ask Stripe directly if we can
       if (!key && env.STRIPE_SECRET_KEY) {
         const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${m[1]}`, { headers: { authorization: `Bearer ${env.STRIPE_SECRET_KEY}` } });
-        if (r.ok) key = await fulfil(env, await r.json(), ctx);
+        if (r.ok) {
+          const s = await r.json();
+          if (!isAnglers(env, s)) key = await fulfil(env, s, ctx);
+        }
       }
       // the crew's other links (s:<cs>:gift, :gift2 …), for the welcome page
       const gifts = [];

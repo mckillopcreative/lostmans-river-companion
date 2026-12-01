@@ -1,0 +1,328 @@
+---
+// /anglers/: the Anglers Edition sales page (John, 2026-12-01: "$129 on lostmansriver.com, start the
+// sales page"). A printed hardcover of Florida gamefish, one painted spread per fish, with Dad's own
+// catch photos printed beside each one. Only the photos are required (memory:
+// anglers-edition-optional-fields). Christmas: a gift card to print the minute they order, a preview
+// and a short video by site.anglers.previewBy, the book ships in January (my recommendation; John's
+// call to change). The fish paintings are AI-made: never call them hand-painted. Sample images are
+// web copies of private/fish-book-sample/ (scratchpad anglers-assets.mjs).
+import Base from '@layouts/Base.astro';
+import site from '../../../site.config.mjs';
+import { url } from '@lib/url';
+const a = site.anglers;
+const open = !!a.url;
+const fish = [
+  'Tarpon', 'Snook', 'Redfish', 'Spotted seatrout', 'Bonefish', 'Permit', 'Sailfish', 'Mahi-mahi',
+  'King mackerel', 'Gag grouper', 'Mangrove snapper', 'Cobia', 'Sheepshead', 'Pompano', 'Largemouth bass',
+];
+const samples = [
+  { src: 'tarpon-left.jpg', alt: 'A full-page painting of a tarpon leaping at sunrise, titled Tarpon, the Silver King', cap: 'Every fish opens with a full-page painting.' },
+  { src: 'tarpon-right.jpg', alt: 'The tarpon fact page: Prize Scale, a fish plate, the story, how it fights, tackle and bait, and facts', cap: 'Then its page: the Prize Scale, how it fights, tackle and bait.' },
+  { src: 'tarpon-catch.jpg', alt: 'A catch page titled From the logbook of Dad, with frames where his tarpon photos go and an optional caption', cap: 'And his catch, right beside it. His photos go in the frames.' },
+  { src: 'redfish-left.jpg', alt: 'A painting of a redfish tail breaking the water at sunrise, titled Redfish, the Spottail', cap: 'Redfish, tailing on the flats.' },
+  { src: 'redfish-right.jpg', alt: 'The redfish fact page', cap: 'Each fact page is written for anglers.' },
+  { src: 'snook-catch.jpg', alt: 'A snook catch page with a large photo frame and a one-line caption', cap: 'One photo is plenty. A caption is optional.' },
+  { src: 'snook-left.jpg', alt: 'A painting of a snook under the mangroves, titled Snook, the Linesider', cap: 'Snook, under the mangroves.' },
+  { src: 'dedication.jpg', alt: 'A dedication page reading For Dad, with an old family fishing photo and the prayer O God, thy sea is so great, and my boat is so small', cap: 'It opens with your dedication. This one is ours.' },
+];
+const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
+---
+
+<Base
+  title="The Anglers Edition: a book of his fish"
+  description={`Send us Dad’s fishing photos. We put each catch beside its fish in a big hardcover of Florida gamefish. ${a.price}, free US shipping.`}
+  image="/anglers/share.jpg"
+  ads
+  hook={false}
+>
+  <section class="hero">
+    <img class="hero-img" src={url('/anglers/hero-tarpon.jpg')} alt="" width="1200" height="1800" fetchpriority="high" />
+    <div class="hero-in wrap">
+      <p class="eyebrow ae-eyebrow">The Anglers Edition</p>
+      <h1>A book of his fish</h1>
+      <p class="ae-lede">Send us Dad’s fishing photos. We put every catch beside its fish in a big hardcover of Florida’s great gamefish.</p>
+      <p class="cta-row">
+        {open ? <a class="btn btn-primary ae-buy" href={a.url} data-direct data-track="anglers_buy">{buyLabel}</a> : <span class="btn ae-buy is-off">{buyLabel}</span>}
+      </p>
+      <p class="ae-fine">Free US shipping · a gift card to wrap today · ships in January</p>
+    </div>
+  </section>
+
+  <div class="wrap section">
+    <div class="xmas">
+      <p class="xmas-h">For Christmas</p>
+      <p>Order now and print the gift card the same minute. Send his photos by {a.photosBy} and we’ll send you a preview of his book and a short video of it by {a.previewBy}, to show him on Christmas morning. The hardcover ships in January.</p>
+    </div>
+
+    <h2 class="ae-h2">How it works</h2>
+    <ol class="steps">
+      <li><b>Order, then print the gift card.</b> Something to wrap, with a painting on it.</li>
+      <li><b>Send his photos.</b> From any phone or computer, now or after Christmas. Only the photos are needed. Old prints are fine: take a picture of the print.</li>
+      <li><b>We build his book.</b> We find each photo its fish, you see a preview, and we print it only when you’re happy.</li>
+    </ol>
+
+    <h2 class="ae-h2">Inside the book</h2>
+    <div class="gallery">
+      {
+        samples.map((s) => (
+          <figure>
+            <a href={url(`/anglers/${s.src}`)} target="_blank" rel="noopener">
+              <img src={url(`/anglers/${s.src}`)} alt={s.alt} loading="lazy" decoding="async" />
+            </a>
+            <figcaption>{s.cap}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <p class="small muted ae-note">Sample pages. The empty frames are where his photos go.</p>
+
+    <figure class="reel">
+      <video src={url('/anglers/anglers-reel.mp4')} poster={url('/anglers/reel-poster.jpg')} controls playsinline preload="none" width="1080" height="1920"></video>
+      <figcaption>Thirty seconds through the book</figcaption>
+    </figure>
+
+    <h2 class="ae-h2">Fifteen Florida favorites</h2>
+    <ul class="fish">{fish.map((f) => <li>{f}</li>)}</ul>
+    <p>Each fish gets a full-page painting and a page about it: its Prize Scale (how excited an angler is to catch one), how it fights, the tackle and bait that work, and a few things worth knowing. His catches go right beside it. Anything he caught that isn’t on the list gets a page of its own.</p>
+    <ul class="spec">
+      <li>Large hardcover, about 8½ × 11 inches, full color</li>
+      <li>Opens with a dedication from you, with a photo if you like</li>
+      <li>His name on it, or just “Dad”</li>
+      <li>{a.price}, free shipping in the US</li>
+    </ul>
+
+    <div class="promise">
+      <p class="promise-h">Our promise</p>
+      <p>If he doesn’t love the preview, or the book hasn’t shipped by {a.shipsBy}, you get your money back.</p>
+    </div>
+
+    <p class="cta-row center">
+      {open ? <a class="btn btn-primary ae-buy" href={a.url} data-direct data-track="anglers_buy">{buyLabel}</a> : <span class="btn ae-buy is-off">{buyLabel}</span>}
+    </p>
+
+    <h2 class="ae-h2">Questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What if I only have a few photos?</summary>
+        <p>That’s fine. One good photo makes a page. Fish he hasn’t caught yet keep their page, with room to grow.</p>
+      </details>
+      <details>
+        <summary>I don’t know what fish it is, or where he caught it.</summary>
+        <p>You don’t need to. We work out the fish from the photo. You can add a caption if you want to, but nothing is required except the photos.</p>
+      </details>
+      <details>
+        <summary>Who sees the photos?</summary>
+        <p>Only us, to make his book. We never print where a photo was taken: anglers keep their spots.</p>
+      </details>
+      <details>
+        <summary>Who made the paintings?</summary>
+        <p>The fish paintings were made for this book with AI image tools, from careful descriptions of each fish, and checked against the real thing. The facts are checked before anything is printed.</p>
+      </details>
+      <details>
+        <summary>Can I order more than one copy?</summary>
+        <p>Yes. Order once, then write to <a href="mailto:help@lostmansriver.com">help@lostmansriver.com</a> and we’ll set up the rest.</p>
+      </details>
+      <details>
+        <summary>Where do you ship?</summary>
+        <p>Anywhere in the United States, free.</p>
+      </details>
+    </div>
+
+    <p class="small muted ae-by">From Lostman’s River, the home of <a href={url('/')}><em>Escape to Lostman’s River</em></a>, a fishing novel by {site.authors}.</p>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(92vh, 860px);
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    background: #1d2723;
+    margin-top: calc(-1 * var(--main-pad, 0px));
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(12 18 16 / 0) 30%, rgb(12 18 16 / 0.78) 68%, rgb(12 18 16 / 0.92));
+  }
+  .hero-in {
+    position: relative;
+    z-index: 1;
+    padding-top: 40vh;
+    padding-bottom: 2rem;
+    color: #fdf2df;
+  }
+  .ae-eyebrow {
+    color: #f0b48a;
+  }
+  .hero h1 {
+    margin: 0.2rem 0 0.4rem;
+    color: #fdf2df;
+    font-size: clamp(2.4rem, 9vw, 4.2rem);
+    line-height: 1.02;
+  }
+  .ae-lede {
+    max-width: 34rem;
+    font-size: 1.15rem;
+    line-height: 1.45;
+    margin: 0 0 1rem;
+  }
+  .cta-row {
+    margin: 0.6rem 0;
+  }
+  .cta-row.center {
+    text-align: center;
+    margin: 1.6rem 0;
+  }
+  .ae-buy {
+    min-height: 52px;
+    padding-inline: 1.6rem;
+    font-size: 1.1rem;
+  }
+  .ae-buy.is-off {
+    opacity: 0.7;
+    cursor: default;
+  }
+  .ae-fine {
+    margin: 0.4rem 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+  .xmas {
+    margin: 0 0 1.6rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: var(--paper-2);
+    border: 1px solid var(--oyster);
+    border-left: 5px solid #b4532a;
+  }
+  .xmas p {
+    margin: 0;
+    line-height: 1.5;
+  }
+  .xmas-h,
+  .promise-h {
+    font-weight: 700;
+    color: #b4532a;
+    margin-bottom: 0.3rem !important;
+  }
+  .ae-h2 {
+    margin: 2rem 0 0.8rem;
+  }
+  .steps {
+    margin: 0;
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.7rem;
+    line-height: 1.5;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .gallery figure {
+    margin: 0;
+  }
+  .gallery img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.18);
+    display: block;
+    background: #e9e1cf;
+  }
+  .gallery figcaption {
+    font-size: 0.88rem;
+    line-height: 1.35;
+    margin-top: 0.4rem;
+    color: var(--ink-soft, #4b5a60);
+  }
+  .ae-note {
+    margin-top: 0.6rem;
+  }
+  .reel {
+    margin: 1.6rem auto 0;
+    max-width: 360px;
+  }
+  .reel video {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    background: #1d2723;
+    display: block;
+  }
+  .reel figcaption {
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+    color: var(--ink-soft, #4b5a60);
+  }
+  .fish {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .fish li {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--oyster);
+    border-radius: 999px;
+    background: var(--paper-2);
+    font-size: 0.95rem;
+  }
+  .spec {
+    padding-left: 1.2rem;
+    line-height: 1.6;
+  }
+  .promise {
+    margin: 1.6rem 0 0;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: var(--paper-2);
+    border: 1px solid var(--oyster);
+  }
+  .promise p {
+    margin: 0;
+    line-height: 1.5;
+  }
+  .faq details {
+    border-bottom: 1px solid var(--oyster);
+    padding: 0.7rem 0;
+  }
+  .faq summary {
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .faq p {
+    margin: 0.5rem 0 0;
+    line-height: 1.5;
+  }
+  .ae-by {
+    margin-top: 2rem;
+  }
+  @media (min-width: 760px) {
+    .gallery {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .hero-in {
+      padding-top: 30vh;
+    }
+  }
+</style>

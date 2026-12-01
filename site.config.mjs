@@ -70,6 +70,14 @@ export default {
       addUrl: 'https://buy.stripe.com/bJe14pew3gW55JZcfS93y07',
     } },
 
+  /** The Anglers Edition (John, 2026-12-01: "$129 on lostmansriver.com, start the sales page"): a
+   *  printed hardcover of Florida gamefish built from Dad's own photos, sold at /anglers/. The Stripe
+   *  Payment Link collects a US shipping address and returns to /anglers/upload/. The Worker knows the
+   *  same link (worker/wrangler.toml ANGLERS_LINK): KEEP THE TWO THE SAME. Empty url = the Buy
+   *  buttons say "Opening soon". `photosBy` = the last day to upload for the Christmas preview;
+   *  `previewBy` and `shipsBy` are the promises the page and the email make. */
+  anglers: { url: '', price: '$129', photosBy: 'December 18', previewBy: 'December 23', shipsBy: 'January 31' },
+
   /** The purchase gate (docs/LAUNCH-FLOW.md). While false, missions 2–23 stay open and chapters
    *  2–23 show no player, so nobody can buy into locked content. Live from 2026-10-31 (built as if
    *  launched; the Buy buttons go to the waitlist until checkout.open). */
