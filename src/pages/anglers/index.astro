@@ -14,7 +14,8 @@ const a = site.anglers;
 const open = !!a.url;
 const fish = [
   'Tarpon', 'Snook', 'Redfish', 'Spotted seatrout', 'Bonefish', 'Permit', 'Sailfish', 'Mahi-mahi',
-  'King mackerel', 'Gag grouper', 'Mangrove snapper', 'Cobia', 'Sheepshead', 'Pompano', 'Largemouth bass',
+  'King mackerel', 'Gag grouper', 'Mangrove snapper', 'Cobia', 'Sheepshead', 'Pompano', 'Florida bass',
+  'Barracuda', 'Blackfin tuna', 'Peacock bass', // John, 2026-12-02: the book is now 36 fish; FWC renamed largemouth "Florida bass" (2024)
 ];
 const samples = [
   { src: 'cover-example.jpg', alt: 'A cream book cover titled The Sportfish of Lostman’s River, Family. Florida. Fishing., with a photo of three anglers holding their fish, and the line Call sign: Whiskey Yankee Uniform', cap: 'His photo and his boat on the cover. This is our own copy: Whiskey Yankee Uniform was our family’s boat.' },
@@ -84,7 +85,8 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
       <figcaption>Thirty seconds through the book</figcaption>
     </figure>
 
-    <h2 class="ae-h2">Fifteen Florida favorites</h2>
+    <h2 class="ae-h2">Thirty-six Florida fish</h2>
+    <p>From the backcountry to the reef, the Gulf and the canals. Among them:</p>
     <ul class="fish">{fish.map((f) => <li>{f}</li>)}</ul>
     <p>Each fish gets a full-page illustration and a page about it: its Prize Scale (how excited an angler is to catch one), how it fights, the tackle and bait that work, and a few things worth knowing. His catches go right beside it. Anything he caught that isn’t on the list gets a page of its own.</p>
     <ul class="spec">
