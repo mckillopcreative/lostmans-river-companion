@@ -4,7 +4,8 @@
 // catch photos printed beside each one. Only the photos are required (memory:
 // anglers-edition-optional-fields). Christmas: a gift card to print the minute they order, a preview
 // and a short video by site.anglers.previewBy, the book ships in January (my recommendation; John's
-// call to change). The fish paintings are AI-made: never call them hand-painted. Sample images are
+// call to change). The fish art is AI-made: John, 2026-12-02, call it "illustrations"; never "paintings"
+// or hand-painted, and never imply Linda made it. The FAQ answers who made them without the word AI. Sample images are
 // web copies of private/fish-book-sample/ (scratchpad anglers-assets.mjs).
 import Base from '@layouts/Base.astro';
 import site from '../../../site.config.mjs';
@@ -16,13 +17,13 @@ const fish = [
   'King mackerel', 'Gag grouper', 'Mangrove snapper', 'Cobia', 'Sheepshead', 'Pompano', 'Largemouth bass',
 ];
 const samples = [
-  { src: 'cover-example.jpg', alt: 'A cream book cover titled The Sportfish of Lostman’s River, Family. Florida. Fishing., with a photo of three anglers holding their fish, aboard Whiskey Yankee Uniform', cap: 'His photo and his boat on the cover. This is our own copy: Whiskey Yankee Uniform was our family’s boat.' },
-  { src: 'tarpon-left.jpg', alt: 'A full-page painting of a tarpon leaping at sunrise, titled Tarpon, the Silver King', cap: 'Every fish opens with a full-page painting.' },
+  { src: 'cover-example.jpg', alt: 'A cream book cover titled The Sportfish of Lostman’s River, Family. Florida. Fishing., with a photo of three anglers holding their fish, and the line Call sign: Whiskey Yankee Uniform', cap: 'His photo and his boat on the cover. This is our own copy: Whiskey Yankee Uniform was our family’s boat.' },
+  { src: 'tarpon-left.jpg', alt: 'A full-page illustration of a tarpon leaping at sunrise, titled Tarpon, the Silver King', cap: 'Every fish opens with a full-page illustration.' },
   { src: 'tarpon-right.jpg', alt: 'The tarpon fact page: Prize Scale, a fish plate, the story, how it fights, tackle and bait, and facts', cap: 'Then its page: the Prize Scale, how it fights, tackle and bait.' },
   { src: 'tarpon-catch.jpg', alt: 'A catch page titled From the logbook of Dad, with frames where his tarpon photos go and an optional caption', cap: 'And his catch, right beside it. His photos go in the frames.' },
-  { src: 'redfish-left.jpg', alt: 'A painting of a redfish tail breaking the water at sunrise, titled Redfish, the Spottail', cap: 'Redfish, tailing on the flats.' },
+  { src: 'redfish-left.jpg', alt: 'An illustration of a redfish tail breaking the water at sunrise, titled Redfish, the Spottail', cap: 'Redfish, tailing on the flats.' },
   { src: 'snook-catch.jpg', alt: 'A snook catch page with a large photo frame and a one-line caption', cap: 'One photo is plenty. A caption is optional.' },
-  { src: 'snook-left.jpg', alt: 'A painting of a snook under the mangroves, titled Snook, the Linesider', cap: 'Snook, under the mangroves.' },
+  { src: 'snook-left.jpg', alt: 'An illustration of a snook under the mangroves, titled Snook, the Linesider', cap: 'Snook, under the mangroves.' },
   { src: 'dedication.jpg', alt: 'A dedication page reading For Dad, with an old family fishing photo and the prayer O God, thy sea is so great, and my boat is so small', cap: 'It opens with your dedication. This one is ours.' },
 ];
 const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
@@ -56,7 +57,7 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
 
     <h2 class="ae-h2">How it works</h2>
     <ol class="steps">
-      <li><b>Order, then print the gift card.</b> Something to wrap, with a painting on it.</li>
+      <li><b>Order, then print the gift card.</b> Something to wrap, with a tarpon on it.</li>
       <li><b>Send his photos.</b> From any phone or computer, now or after Christmas. Only the photos are needed. Old prints are fine: take a picture of the print.</li>
       <li><b>We build his book.</b> We find each photo its fish, you see a preview, and we print it only when you’re happy.</li>
     </ol>
@@ -83,7 +84,7 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
 
     <h2 class="ae-h2">Fifteen Florida favorites</h2>
     <ul class="fish">{fish.map((f) => <li>{f}</li>)}</ul>
-    <p>Each fish gets a full-page painting and a page about it: its Prize Scale (how excited an angler is to catch one), how it fights, the tackle and bait that work, and a few things worth knowing. His catches go right beside it. Anything he caught that isn’t on the list gets a page of its own.</p>
+    <p>Each fish gets a full-page illustration and a page about it: its Prize Scale (how excited an angler is to catch one), how it fights, the tackle and bait that work, and a few things worth knowing. His catches go right beside it. Anything he caught that isn’t on the list gets a page of its own.</p>
     <ul class="spec">
       <li>Large hardcover, about 8½ × 11 inches, full color</li>
       <li>His own photo with a fish on the cover, with his boat’s name under it if he has one: “Aboard Reel Therapy.”</li>
@@ -116,8 +117,8 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
         <p>Only us, to make his book. We never print where a photo was taken: anglers keep their spots.</p>
       </details>
       <details>
-        <summary>Who made the paintings?</summary>
-        <p>The fish paintings were made for this book with AI image tools, from careful descriptions of each fish, and checked against the real thing. The facts are checked before anything is printed.</p>
+        <summary>Who made the illustrations?</summary>
+        <p>We did. They’re digital illustrations made for this book and checked fish by fish against the real thing. The facts are checked before anything is printed.</p>
       </details>
       <details>
         <summary>Can I order more than one copy?</summary>
