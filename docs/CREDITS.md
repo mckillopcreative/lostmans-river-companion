@@ -16,6 +16,7 @@ Every image and third-party resource used on the site, with its license. Keep th
 | File | Subject | Source | License |
 |---|---|---|---|
 | assets/photos/for-dad-three-anglers.jpg | Dedication photo ("For Dad") | McKillop family | © McKillop family, used with permission |
+| public/anglers/snook-catch-ours.jpg, public/anglers/mahi-catch-ours.jpg | Anglers Edition sample catch pages: two framed family prints (a snook on a dock; a boy with a mahi-mahi by a boat), phone-shot by John 2026-12-02 | McKillop family | © McKillop family, used with permission |
 | assets/photos/authors.jpg | John and Linda McKillop today (selfie, warmed) | McKillop family | © McKillop family, used with permission |
 | assets/photos/john-and-linda-then.jpg | John as a boy with Linda, cropped from the framed photo (via the Bedside Stories handoff, 2026-11-02) | McKillop family | © McKillop family, used with permission |
 
