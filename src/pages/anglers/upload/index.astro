@@ -151,6 +151,18 @@ const a = site.anglers;
         return { f, li };
       });
       let good = 0;
+      // John, 2026-12-02: warn, never block, when a photo is too small to print sharp. The longest side under 1200 px
+      // prints soft at page size. HEIC can't be measured in most browsers, so it's skipped.
+      const longSide = async (f: File) => {
+        try {
+          const b = await createImageBitmap(f);
+          const n = Math.max(b.width, b.height);
+          b.close();
+          return n;
+        } catch {
+          return 0;
+        }
+      };
       // two at a time: quick on Wi-Fi, gentle on a phone signal
       const queue = items.slice();
       const worker = async () => {
@@ -160,7 +172,14 @@ const a = site.anglers;
           const ok = await put(f, li);
           li.classList.add(ok ? 'ok' : 'bad');
           li.querySelector('.st')!.textContent = ok ? 'in' : `didn’t send${li.dataset.why ? ': ' + li.dataset.why : ', try again'}`;
-          if (ok) good++;
+          if (ok) {
+            good++;
+            const n = await longSide(f);
+            if (n && n < 1200) {
+              li.classList.add('small');
+              li.querySelector('.st')!.textContent = 'in, but small: it will print soft. A bigger copy, or a fresh picture of the print, will look better.';
+            }
+          }
           setCount();
         }
       };
@@ -255,6 +274,11 @@ const a = site.anglers;
   }
   .files :global(li.bad .st) {
     color: #b4532a;
+  }
+  .files :global(li.small .st) {
+    grid-column: 1 / -1;
+    color: #8a5a12;
+    font-weight: 400;
   }
   .fld {
     display: grid;
