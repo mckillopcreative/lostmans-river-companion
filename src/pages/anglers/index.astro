@@ -18,10 +18,10 @@ const fish = [
   'Barracuda', 'Blackfin tuna', 'Peacock bass', // John, 2026-12-02: the book is now 36 fish; FWC renamed largemouth "Florida bass" (2024)
 ];
 const samples = [
-  { src: 'cover-example.jpg', alt: 'A cream book cover titled The Sportfish of Lostman’s River, Family. Florida. Fishing., with a photo of three anglers holding their fish, and the line Call sign: Whiskey Yankee Uniform', cap: 'His photo and his boat on the cover. This is our own copy: Whiskey Yankee Uniform was our family’s boat.' },
+  // John, 2026-12-02: the cover is his GPT design (map, leaping tarpon, Anglers Edition) with the family photo pinned on it like an old snapshot
+  { src: 'cover-example.jpg', alt: 'A book cover with an old engraved map of the Ten Thousand Islands, the title The Sportfish of Lostman’s River, Anglers Edition, One boat. One family. A lifetime of fishing., a tarpon leaping at sunset between mangroves, and an old family photo of three anglers pinned in the corner', cap: 'His photo on the cover, pinned like an old snapshot, and his family’s name at the foot. This is our own copy.' },
   { src: 'tarpon-left.jpg', alt: 'A full-page illustration of a tarpon leaping at sunrise, titled Tarpon, the Silver King', cap: 'Every fish opens with a full-page illustration.' },
-  { src: 'tarpon-right.jpg', alt: 'The tarpon fact page: Prize Scale, a fish plate, the story, how it fights, tackle and bait, and facts', cap: 'Then its page: the Prize Scale, how it fights, tackle and bait.' },
-  { src: 'tarpon-catch.jpg', alt: 'A catch page titled From the logbook of Dad, with frames where his tarpon photos go and an optional caption', cap: 'And his catch, right beside it. His photos go in the frames.' },
+  { src: 'tarpon-right.jpg', alt: 'The tarpon fact page: Prize Scale, a fish plate, the story, how it fights, tackle and bait, facts, and a QR code at the foot', cap: 'Then its page: how it fights, tackle and bait. Scan the code and Uncle Dan tells you about the fish.' },
   { src: 'redfish-left.jpg', alt: 'An illustration of a redfish tail breaking the water at sunrise, titled Redfish, the Spottail', cap: 'Redfish, tailing on the flats.' },
   // John, 2026-12-02: our own framed prints, phone-shot through the glass. No names on them until John says who is who.
   { src: 'snook-catch-ours.jpg', alt: 'A catch page titled From the logbook of the McKillops, with an old family photo of a man and a woman holding a snook on a dock', cap: 'Old prints work. This one hangs in a frame on our wall: we just took a picture of it.' },
@@ -78,7 +78,7 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
         ))
       }
     </div>
-    <p class="small muted ae-note">Sample pages. The empty frames are where his photos go.</p>
+    <p class="small muted ae-note">Sample pages from our own family’s copy. His photos go where ours are.</p>
 
     <figure class="reel">
       <video src={url('/anglers/anglers-reel.mp4')} poster={url('/anglers/reel-poster.jpg')} controls playsinline preload="none" width="1080" height="1920"></video>
@@ -91,7 +91,8 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
     <p>Each fish gets a full-page illustration and a page about it: its Prize Scale (how excited an angler is to catch one), how it fights, the tackle and bait that work, and a few things worth knowing. His catches go right beside it. Anything he caught that isn’t on the list gets a page of its own.</p>
     <ul class="spec">
       <li>Large hardcover, about 8½ × 11 inches, full color</li>
-      <li>His own photo with a fish on the cover, with his boat’s name under it if he has one: “Aboard Reel Therapy.”</li>
+      <li>His own photo on the cover, pinned like an old snapshot, with “From the logbook of” his family at the foot</li>
+      <li>A QR code on every fish: scan it and Uncle Dan tells you about the fish, with Florida’s current rules one tap away (<a href={url('/f/snook/')}>try the snook</a>)</li>
       <li>Opens with a dedication from you, with a photo if you like</li>
       <li>His name on it, or just “Dad”</li>
       <li>{a.price}, free shipping in the US</li>
