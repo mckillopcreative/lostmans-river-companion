@@ -36,6 +36,7 @@ import { welcomeEmail, waitlistEmail, openingEmail, offerEmail, giftEmail, crewE
 import { reportPurchase, reportCheckout, fbcFrom, srcFrom } from './meta.js';
 import { handleEmail } from './inbox.js';
 import { isAnglers, anglersOrder, anglersRoute } from './anglers.js';
+import { storiesRoute } from './stories.js';
 
 const ORIGINS = [/^https:\/\/(www\.)?lostmansriver\.com$/, /^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/];
 const KEY_RE = /^[A-HJ-NP-Za-km-z2-9]{24}$/; // no 0/O/1/I/l, so it survives being read aloud or retyped
@@ -408,6 +409,12 @@ export default {
     // ---- the Anglers Edition: orders, photo uploads, the author's admin view (worker/src/anglers.js) ----
     if (path.startsWith('/anglers/') || path.startsWith('/admin/anglers')) {
       const r = await anglersRoute(request, env, ctx, path, { json, cors, sendMail, notify: NOTIFY, fulfil });
+      if (r) return r;
+    }
+
+    // ---- voice stories: the code beside each photo in an Anglers Edition (worker/src/stories.js) ----
+    if (path.startsWith('/stories/') || path.startsWith('/admin/stories')) {
+      const r = await storiesRoute(request, env, ctx, path, { json, cors });
       if (r) return r;
     }
 

@@ -18,6 +18,13 @@ export const EVENTS = {
   anglers_buy: { label: 'page' }, // the Anglers Edition ($129 printed fish book) Buy tap, straight to Stripe
   anglers_upload: { label: 'page', value: 'n' }, // photos uploaded on /anglers/upload/ (n = how many in that batch)
   anglers_sale: { label: 'src', value: 'usd' }, // written by the Worker when an Anglers Edition is paid, never by a page
+  // voice stories (/v/, the code beside each photo in an Anglers Edition; worker/src/stories.js). No book code or name is ever a label.
+  story_open: { label: 'state' }, // the page opened from a book's code: "empty" (no story yet), "has" (stories to hear), "book" (the whole-book list), "bad" (code not found)
+  story_rec: { label: 'how' }, // a recording started: "mic" (in the page) or "file" (a recording chosen from the phone)
+  story_fail: { label: 'why' }, // it didn't work: "nomic" (no recorder in this browser), "denied" (microphone refused), "short", "upload", "play" (this phone can't play that file), and from the Worker "type"
+  story_saved: { label: 'type', value: 'secs' }, // written by the Worker when a recording is stored: its file type and length
+  story_play: { label: 'state' }, // a story played
+  story_removed: {}, // written by the Worker: a recording removed by the device that made it
   crew_click: { label: 'page' }, // the Full Crew Experience ($39.99, up to five readers) handed to Stripe. Since 2026-11-15 that is the sheet's Continue with the Full Boat toggle on (label "<page>:sheet")
   hook_click: { label: 'page' }, // until 2026-11-15: the hero pill scrolling to the offer card. Now the pill is buy_click "/:pill"
   card_view: { label: 'page', value: 'step' }, // the offer card seen, once each per visit: step 1 = its heading on screen, step 2 = its buy buttons on screen

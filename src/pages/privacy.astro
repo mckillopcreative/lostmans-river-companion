@@ -3,7 +3,7 @@
 // so little. Have it reviewed by an attorney who does children's privacy before ads run.
 import Base from '@layouts/Base.astro';
 import { url } from '@lib/url';
-const updated = 'November 10, 2026';
+const updated = 'December 3, 2026';
 ---
 
 <Base title="Privacy" description="What Lostman’s River collects, and what it never does.">
@@ -19,6 +19,8 @@ const updated = 'November 10, 2026';
     <ul>
       <li><strong>When you buy the Experience:</strong> your email address, from checkout, so we can send your reader’s link and send it again if you lose it. Payment is handled by Stripe; we never see or store card details.</li>
       <li><strong>If you ask for the holiday gift offer:</strong> your email address, the date, and which ad or link brought you (a campaign name, never anything about you), so we can send the offer and one reminder before Christmas. Only grown-ups may ask. Every email has a one-click way off the list, and we delete the list in January except for anyone who buys.</li>
+      <li><strong>If you order an Anglers Edition</strong> (the printed fish book made from your own photos): your email, shipping address and phone number from checkout, the photos you send us, and any name or notes you add, so we can make and ship the book. The printer gets the finished book and the shipping details.</li>
+      <li><strong>Voice stories in an Anglers Edition:</strong> each photo in the book has a printed code. Anyone holding the book can scan it to listen or to record a story. We keep the recording and the name typed beside it, if any, so the story plays for whoever scans that page. The page asks for the microphone only when you tap Record. The phone that recorded a story can remove it; write to us and we will remove any story, or all of them.</li>
       <li><strong>Your purchase link:</strong> a random code that unlocks the Experience. It is not tied to your child’s name or anything about them.</li>
       <li><strong>Progress:</strong> which missions and field missions are done (and the date a grown-up signed each field mission off), which badges are earned, and the date the summer started, saved under that random code so the summer picks up on any device.</li>
       <li><strong>Counts of what happens on the site:</strong> for example, how many people played Chapter 1 or finished Mission 6. These are tallies with no identifier attached: no name, email, IP address or device ID is stored with them. Page views are counted by Cloudflare Web Analytics, which does not use cookies.</li>
@@ -35,10 +37,10 @@ const updated = 'November 10, 2026';
     <p>If you arrive from a Meta (Facebook or Instagram) ad, your browser remembers that ad click for 7 days. If you then buy, our server tells Meta that a purchase happened: the price, the ad click, and your email address in scrambled (hashed) form, which is how Meta matches a sale to an ad without being sent the address itself. When you tap Buy after arriving from a Meta ad, our server also tells Meta that a checkout started: the price, the ad click, and your device’s IP address and browser type, which is how Meta matches it to the ad. No email or name is sent then. Purchases and checkouts that did not start from a Meta ad are not reported. Nothing about your child is ever sent. It never happens on any page a reader uses.</p>
 
     <h2>Who we share it with</h2>
-    <p>Only the services that run the site: Stripe (payment), Cloudflare (hosting, email delivery, storage and the anonymous counts) and GitHub (hosting the public pages), plus Meta only as described under Advertising. We do not sell or rent any information, and we do not share it for anyone else’s marketing.</p>
+    <p>Only the services that run the site: Stripe (payment), Cloudflare (hosting, email delivery, storage and the anonymous counts) and GitHub (hosting the public pages), plus Meta only as described under Advertising, and the printer that makes and ships an Anglers Edition. We do not sell or rent any information, and we do not share it for anyone else’s marketing.</p>
 
     <h2>How long we keep it</h2>
-    <p>Your email and the progress record are kept while the Experience is yours to use, so the link keeps working. Email us and we will delete both; the link then stops working.</p>
+    <p>Your email and the progress record are kept while the Experience is yours to use, so the link keeps working. Email us and we will delete both; the link then stops working. An Anglers Edition’s photos are kept so the book can be reprinted, and its voice stories are kept so the codes in the book keep working; email us and we will delete either.</p>
 
     <h2>Children</h2>
     <p>The Experience is made for readers about 10 to 15, bought by a parent or guardian. We do not knowingly collect personal information from anyone under 13, and the Experience has no place to enter any: no accounts, no sign-in, no forms, no messages, no photos. A child’s use involves no personal data beyond the anonymous progress record described above, which is tied to the purchase code, not to the child. The purchase email belongs to the grown-up who bought it. If you believe a child has sent us personal information, email us and we will delete it.</p>
