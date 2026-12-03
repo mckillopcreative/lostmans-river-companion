@@ -37,11 +37,25 @@ export async function anglersOrder(env, session, ctx, { sendMail, notify }) {
   const order = newOrder();
   const email = String(session.customer_details?.email || session.customer_email || '').trim().toLowerCase();
   const sd = session.collected_information?.shipping_details || session.shipping_details || null;
-  const ship = sd ? { name: sd.name || '', ...(sd.address || {}) } : null;
+  // the checkout requires a phone number: the printer needs one for the delivery label
+  const phone = String(session.customer_details?.phone || '');
+  const ship = sd ? { name: sd.name || '', ...(sd.address || {}), phone } : null;
   const cur = String(session.currency || 'usd').toLowerCase();
   const paid = `${cur === 'usd' ? '$' : cur.toUpperCase() + ' '}${((Number(session.amount_total) || 0) / 100).toFixed(2)}`;
-  const qty = Math.max(1, Number(session.line_items?.data?.[0]?.quantity) || 1);
-  await putOrder(env, order, { email, created: new Date().toISOString(), session: session.id, ship, paid, qty, photos: 0, forName: '', notes: '', done: false });
+  // the books ordered: the Anglers Edition plus any "extra copy" add-ons (John, 2026-12-02: $59 each), read from the
+  // checkout's line items; the copies are the same book, so qty = every item's quantity added up
+  let qty = Math.max(1, Number(session.line_items?.data?.[0]?.quantity) || 1);
+  let items = [];
+  if (env.STRIPE_SECRET_KEY && session.id) {
+    try {
+      const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${session.id}/line_items?limit=20`, { headers: { authorization: `Bearer ${env.STRIPE_SECRET_KEY}` } });
+      if (r.ok) {
+        items = ((await r.json()).data || []).map((li) => ({ name: String(li.description || ''), qty: Math.max(1, Number(li.quantity) || 1), unit: (Number(li.price?.unit_amount) || 0) / 100 }));
+        if (items.length) qty = items.reduce((n, li) => n + li.qty, 0);
+      }
+    } catch {}
+  }
+  await putOrder(env, order, { email, created: new Date().toISOString(), session: session.id, ship, paid, qty, items, photos: 0, forName: '', notes: '', done: false });
   await env.LR.put(`as:${session.id}`, order);
   env.EVENTS?.writeDataPoint({ indexes: ['anglers_sale'], blobs: ['anglers_sale', 'anglers', 'anglers', ''], doubles: [1, (Number(session.amount_total) || 0) / 100] });
   if (email) ctx?.waitUntil(sendMail(env, email, anglersEmail(order)));
@@ -50,8 +64,8 @@ export async function anglersOrder(env, session, ctx, { sendMail, notify }) {
   ctx?.waitUntil(
     sendMail(env, notify, {
       subject: `Anglers Edition sale: ${paid}`,
-      text: `New Anglers Edition order.\n${paid} · ${email || 'no email'} · ${when} ET\nShip to: ${where}\nOrder ${order} · Stripe session ${session.id}\nThe buyer has the upload link; you'll get a note when they say the photos are in.`,
-      html: `<p><strong>New Anglers Edition order.</strong></p><p>${esc(paid)} · ${esc(email || 'no email')} · ${esc(when)} ET</p><p>Ship to: ${esc(where)}</p><p>Order ${order} · Stripe session ${esc(session.id)}</p><p>The buyer has the upload link; you'll get a note when they say the photos are in.</p>`,
+      text: `New Anglers Edition order.\n${paid} · ${qty} ${qty === 1 ? 'book' : 'books'} · ${email || 'no email'} · ${when} ET\nShip to: ${where}\nOrder ${order} · Stripe session ${session.id}\nThe buyer has the upload link; you'll get a note when they say the photos are in.`,
+      html: `<p><strong>New Anglers Edition order.</strong></p><p>${esc(paid)} · ${qty} ${qty === 1 ? 'book' : 'books'} · ${esc(email || 'no email')} · ${esc(when)} ET</p><p>Ship to: ${esc(where)}</p><p>Order ${order} · Stripe session ${esc(session.id)}</p><p>The buyer has the upload link; you'll get a note when they say the photos are in.</p>`,
     }),
   );
   return order;
@@ -83,7 +97,7 @@ export function anglersEmail(order) {
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f6f1e7;"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="560" cellspacing="0" cellpadding="0" style="max-width:560px;width:100%;background:#fbf8f1;border:1px solid #e2d9c7;border-radius:14px;">
 <tr><td style="padding:28px 28px 24px;font-family:Georgia,'Times New Roman',serif;">
-  <p style="margin:0 0 4px;font-size:14px;color:#a04d12;font-style:italic;">The Anglers Edition</p>
+  <p style="margin:0 0 4px;font-size:14px;color:#a04d12;font-style:italic;">Anglers Edition</p>
   <h1 style="margin:0 0 18px;font-size:26px;line-height:1.2;color:#2f5d50;">Thank you. His book is under way.</h1>
   ${p('<strong>1. Send us his fishing photos,</strong> any time, from any phone or computer. Only the photos are needed. Old prints are fine: take a picture of the print.')}
   ${btn(up, 'Add his photos')}

@@ -47,7 +47,7 @@ BOOK_PASS = "TARPON-47KM"
 # The Anglers Edition ($129 printed fish book from Dad's own photos; 2026-12-01). Checkouts through
 # this Payment Link get an order code and the photo-upload email, never a reader key
 # (worker/src/anglers.js). Same link as site.config -> anglers.url.
-ANGLERS_LINK = ""
+ANGLERS_LINK = "plink_1UiYhBR6rTUxNaU8KpX0uCPe"
 BOOK_PASS_DAILY = "60"
 
 [[analytics_engine_datasets]]
