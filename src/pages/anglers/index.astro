@@ -46,7 +46,7 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
       <h1>A book of his fish</h1>
       <p class="ae-lede">Send us Dad’s fishing photos. We put every catch beside its fish in a big hardcover of Florida’s great gamefish.</p>
       <p class="cta-row">
-        {open ? <a class="btn btn-primary ae-buy" href={a.url} data-direct data-track="anglers_buy">{buyLabel}</a> : <span class="btn ae-buy is-off">{buyLabel}</span>}
+        {open ? <a class="btn btn-primary ae-buy" href={a.url} data-direct="1" data-track="anglers_buy">{buyLabel}</a> : <span class="btn ae-buy is-off">{buyLabel}</span>}
       </p>
       <p class="ae-fine">Free US shipping · a gift card to wrap today · ships in January</p>
     </div>
@@ -113,7 +113,7 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
     </div>
 
     <p class="cta-row center">
-      {open ? <a class="btn btn-primary ae-buy" href={a.url} data-direct data-track="anglers_buy">{buyLabel}</a> : <span class="btn ae-buy is-off">{buyLabel}</span>}
+      {open ? <a class="btn btn-primary ae-buy" href={a.url} data-direct="1" data-track="anglers_buy">{buyLabel}</a> : <span class="btn ae-buy is-off">{buyLabel}</span>}
     </p>
 
     <h2 class="ae-h2">Questions</h2>
