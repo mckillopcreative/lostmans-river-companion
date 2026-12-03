@@ -63,7 +63,15 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
       <li><b>Order, then print the gift card.</b> Something to wrap, with a tarpon on it.</li>
       <li><b>Send his photos.</b> From any phone or computer, now or after Christmas. Only the photos are needed. Old prints are fine: take a picture of the print.</li>
       <li><b>We build his book.</b> We find each photo its fish, you see a preview, and we print it only when you’re happy.</li>
+      <li><b>He tells the stories.</b> Beside each of his photos is a little code. He scans it and records the story of that day, in his own voice.</li>
     </ol>
+
+    <!-- John, 2026-12-02: "We should definitely emphasize the ability of the person to record their story so they will always stay with the book" -->
+    <div class="xmas voice">
+      <p class="xmas-h">His voice, kept with the book</p>
+      <p>Every photo in his book gets its own code. Scan it with a phone and record the story behind it: the day, the fish, who was there. Then the story stays with the book. Years from now, the grandkids scan the same page and hear him tell it.</p>
+      <p class="small">Record your own memory of the day before you give it, or let him record after he opens it. Stories can be added or redone any time, and you can download every one to keep.</p>
+    </div>
 
     <h2 class="ae-h2">Inside the book</h2>
     <div class="gallery">
@@ -92,6 +100,7 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
     <ul class="spec">
       <li>Large hardcover, about 8½ × 11 inches, full color</li>
       <li>His own photo on the cover, pinned like an old snapshot, with “From the logbook of” his family at the foot</li>
+      <li>A code beside every one of his photos, to record the story behind it in his own voice, kept with the book for good</li>
       <li>A QR code on every fish: scan it and Uncle Dan tells you about the fish, with Florida’s current rules one tap away (<a href={url('/f/snook/')}>try the snook</a>)</li>
       <li>Opens with a dedication from you, with a photo if you like</li>
       <li>His name on it, or just “Dad”</li>
@@ -217,6 +226,15 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
   .xmas p {
     margin: 0;
     line-height: 1.5;
+  }
+  .voice {
+    border-left-color: #2f5d50;
+  }
+  .voice .xmas-h {
+    color: #2f5d50;
+  }
+  .voice p + p {
+    margin-top: 0.5rem;
   }
   .xmas-h,
   .promise-h {
