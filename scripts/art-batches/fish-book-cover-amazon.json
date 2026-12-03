@@ -1,0 +1,22 @@
+{
+  "note": "John, 2026-12-03: 'The edition on Amazon needs to have the beautiful cover of the Anglers Edition, just with the correct words.' Same GPT cover art (photo-work/cover-art/cover-master-anglers.png, no family snapshot); only the edition line, the tagline and the foot line change, so a stranger's book carries no family name. Two tries to pick from. Run: node scripts/genbatch.mjs scripts/art-batches/fish-book-cover-amazon.json 2",
+  "groups": {
+    "cover": {
+      "shape": "portrait",
+      "refs": ["private/fish-book/photo-work/cover-art/cover-master-anglers.png"],
+      "prompt": "Reproduce the attached book cover as faithfully as you can: the same aged cream parchment, the same engraved map along the top with the same compass rose top right and the same small italic map labels, the same big leaping silver tarpon at sunset between the same mangroves, the same colours, the same layout, the same lettering styles and sizes, the same thin rules. Do NOT add any photograph, frame, person or new object. Change ONLY three lines of words, and keep every other word exactly as it is. {{line}} Keep every word well inside the picture, at least 6% from every edge."
+    }
+  },
+  "items": [
+    {
+      "group": "cover",
+      "out": "private/art-pack/fish-book/cover-amazon-a.png",
+      "line": "1) The rust-red italic line between the two thin rules under the title, which now says 'The Anglers Edition', must say exactly: 'A Fisherman’s Guide to South Florida' (same rust-red italic, a little smaller if needed so it fits between the rules on one line). 2) The dark italic line under it, which now says 'One boat. One family. A lifetime of fishing.', must say exactly: 'Thirty-six gamefish, from the backcountry to the reef.' 3) The bottom italic line, which now says 'From the logbook of the McKillops', must say exactly: 'John and Linda McKillop' (same italic, same size). The title 'THE SPORTFISH OF' / 'LOSTMAN’S RIVER' and the line 'A COMPANION EDITION TO Escape to Lostman’s River' stay exactly as they are."
+    },
+    {
+      "group": "cover",
+      "out": "private/art-pack/fish-book/cover-amazon-b.png",
+      "line": "1) The rust-red italic line between the two thin rules under the title, which now says 'The Anglers Edition', must say exactly: 'A Fisherman’s Guide to South Florida' (same rust-red italic, a little smaller if needed so it fits between the rules on one line). 2) The dark italic line under it, which now says 'One boat. One family. A lifetime of fishing.', must say exactly: 'Thirty-six gamefish, from the backcountry to the reef.' 3) The bottom italic line, which now says 'From the logbook of the McKillops', must say exactly: 'John and Linda McKillop' (same italic, same size). The title 'THE SPORTFISH OF' / 'LOSTMAN’S RIVER' and the line 'A COMPANION EDITION TO Escape to Lostman’s River' stay exactly as they are."
+    }
+  ]
+}
