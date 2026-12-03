@@ -13,6 +13,7 @@ public/audio/*
 !public/audio/tm-01.mp3
 # Uncle Dan's short lines for Wild Florida (scripts/wild-voice.mjs): small clips, committed
 !public/audio/wild/
+!public/audio/fish/
 
 # wrangler local state
 worker/.wrangler/

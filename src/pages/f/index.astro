@@ -1,0 +1,31 @@
+---
+// /f/: every fish of The Sportfish of Lostman's River, each linking to its QR page (see [id].astro).
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import Base from '@layouts/Base.astro';
+import { url } from '@lib/url';
+import guide from '../../../data/guide-fish.json';
+type G = { id: string; name: string; aka: string };
+const fish = (guide.fish as G[]).map((f) => ({ ...f, art: existsSync(resolve(process.cwd(), 'public/guide', `${f.id}.webp`)) }));
+---
+
+<Base title="The Sportfish of Lostman’s River: all 36 fish" description="Every fish in The Sportfish of Lostman’s River: hear Uncle Dan on each one, and find Florida’s current rules for it." hook={false}>
+  <div class="wrap section">
+    <p class="eyebrow">The Sportfish of Lostman’s River</p>
+    <h1>All 36 fish</h1>
+    <p class="lede">Scan a fish in the book, or pick one here: Uncle Dan tells you about it, and one button takes you to Florida’s current rules.</p>
+    <ul class="gl">
+      {fish.map((f, i) => (
+        <li><a href={url(`/f/${f.id}/`)}>{f.art && <img src={url(`/guide/${f.id}.webp`)} alt="" width="300" height="200" loading="lazy" decoding="async" />}<b>{i + 1}. {f.name}</b><span>{f.aka}</span></a></li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .gl { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.8rem; }
+  .gl a { display: grid; gap: 0.15rem; padding: 0.5rem; border-radius: 10px; background: var(--paper-2, #fbf3e3); color: inherit; text-decoration: none; }
+  .gl img { width: 100%; height: auto; }
+  .gl b { font-size: 0.95rem; }
+  .gl span { font-size: 0.82rem; font-style: italic; color: var(--ink-soft, #55615b); }
+</style>

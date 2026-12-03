@@ -1,0 +1,22 @@
+{
+  "note": "John, 2026-12-02: 'GPT is just much better at making it. Give GPT the directions and it will build it.' The reference is his own GPT mockup (photo-work/cover-art/gpt-mockup.png). Two pieces: the full cover with its words, and the same art with NO words (for exact typesetting, a buyer's family name, and Amazon's print size). Run: node scripts/genbatch.mjs scripts/art-batches/fish-book-cover-gpt.json 2",
+  "groups": {
+    "cover": {
+      "shape": "portrait",
+      "refs": ["private/fish-book/photo-work/cover-art/gpt-mockup.png", "private/fish-book/photo-work/upscale-out/tarpon-scene-tall.jpg"],
+      "prompt": "Make the FRONT COVER of a large illustrated fishing book, closely following the FIRST attached image (the cover design we already like): same layout, same aged cream parchment, same antique engraved map along the top with a compass rose top right, same big leaping silver tarpon at sunset between mangroves, same colours and mood. The SECOND attached image is the tarpon painting from inside the book: match its tarpon (upturned mouth, big mirror scales, single long ray trailing from the back fin) and its mangroves. IMPORTANT FOR PRINT: keep every important element (all words, the compass, the fish's head and tail) well inside the picture, at least 8% away from the top and bottom edges and 6% from the sides, because the picture will be trimmed slightly. A thin double-ruled border inset from the edge like the reference is fine. {{line}}"
+    }
+  },
+  "items": [
+    {
+      "group": "cover",
+      "out": "private/art-pack/fish-book/cover-gpt-text.png",
+      "line": "WORDS, spelled exactly like this and nothing else: at the top, in an elegant classic serif, 'THE SPORTFISH OF' on one line and much larger 'LOSTMAN’S RIVER' below it; under that, between two thin rules, in rust-red italic: 'The Anglers Edition'; under that, in dark italic: 'One boat. One family. A lifetime of fishing.' At the foot: 'A COMPANION TO Escape to Lostman’s River' (the last four words in italic), a thin rule, then in italic: 'From the logbook of the McKillops'. Map labels in small italic script on the engraved map along the coastline, spelled exactly: 'Everglades City', 'Chokoloskee', 'Sandfly Pass', 'Rabbit Key Pass', 'Chatham River', 'Alligator Creek', 'Lostman’s River', 'Rodgers River', 'Broad River'. Put 'Lostman’s River' clearly on the right side, on the coast. Compass letters N, E, S, W. No other words, numbers or signatures anywhere."
+    },
+    {
+      "group": "cover",
+      "out": "private/art-pack/fish-book/cover-gpt-art.png",
+      "line": "BUT WITH NO WORDS AT ALL: no title, no subtitle, no edition line, no tagline, no foot lines, no map labels, no compass letters, no numbers, no signature. Where the title and the lines under it go in the reference (roughly from 15% to 38% down the picture), leave calm, clean parchment with only the faintest map lines, so words can be set there later. Leave the bottom 12% as calm parchment fading from the water, for two lines of words to be set later. Keep the engraved map's coastline, islands, rivers and the compass rose (with no letters) along the top and down the right side, exactly as in the reference."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+---
+// /f/<id>/: where each fish page's QR code in The Sportfish of Lostman's River lands (John, 2026-12-02). Uncle Dan
+// reads a short paragraph about the fish (public/audio/fish/<id>.mp3, scripts/fish-voice.mjs), and one big button goes
+// to FWC's own page for it, which FWC keeps current: the printed book never states a rule. THESE PATHS ARE A PRINT
+// CONTRACT, like /ch/<n>/: never rename an id. Data: data/guide-fish.json; art: public/guide/<id>.webp.
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import Base from '@layouts/Base.astro';
+import { url } from '@lib/url';
+import guide from '../../../data/guide-fish.json';
+
+type G = { id: string; name: string; latin: string; aka: string; wild: string; dan: string; fwc: string };
+export function getStaticPaths() {
+  return (guide.fish as G[]).map((f, i) => ({ params: { id: f.id }, props: { f, i } }));
+}
+const { f, i } = Astro.props as { f: G; i: number };
+const all = guide.fish as G[];
+const prev = all[(i - 1 + all.length) % all.length]!, next = all[(i + 1) % all.length]!;
+const hasAudio = existsSync(resolve(process.cwd(), 'public/audio/fish', `${f.id}.mp3`));
+const hasArt = existsSync(resolve(process.cwd(), 'public/guide', `${f.id}.webp`));
+---
+
+<Base title={`${f.name}: hear it, and today’s rules`} description={`${f.name} (${f.latin}), from The Sportfish of Lostman’s River: Uncle Dan on the ${f.name.toLowerCase()}, and a link to Florida’s current rules for it.`} hook={false}>
+  <div class="wrap section gf">
+    <p class="eyebrow">The Sportfish of Lostman’s River · No. {i + 1}</p>
+    <h1>{f.name}</h1>
+    <p class="gf-aka"><em>{f.aka}</em> · <span class="gf-latin">{f.latin}</span></p>
+    {hasArt && <img class="gf-art" src={url(`/guide/${f.id}.webp`)} alt={`An illustration of a ${f.name.toLowerCase()}`} width="900" height="600" decoding="async" />}
+
+    <section class="gf-dan">
+      <p class="gf-who hand">Uncle Dan</p>
+      {hasAudio && <audio class="gf-audio" controls preload="none" src={url(`/audio/fish/${f.id}.mp3`)} data-track-audio={f.id}></audio>}
+      <p>{f.dan}</p>
+    </section>
+
+    <p class="gf-rules">
+      <a class="btn btn-primary" href={f.fwc} target="_blank" rel="noopener">Today’s rules for {f.name.toLowerCase()} (FWC)</a>
+    </p>
+    <p class="small muted">Seasons, sizes and limits change. Florida’s Fish and Wildlife Conservation Commission keeps the current rules, so the book sends you to them.</p>
+
+    <nav class="gf-nav" aria-label="More fish">
+      <a href={url(`/f/${prev.id}/`)}>← {prev.name}</a>
+      <a href={url('/f/')}>All 36 fish</a>
+      <a href={url(`/f/${next.id}/`)}>{next.name} →</a>
+    </nav>
+    <p class="small gf-more">From <em>The Sportfish of Lostman’s River</em>, the companion to the novel <a href={url('/')}><em>Escape to Lostman’s River</em></a>. Want a copy with his own fish in it? <a href={url('/anglers/')}>The Anglers Edition</a>.</p>
+  </div>
+</Base>
+
+<script>
+  import { track } from '../../scripts/track';
+  for (const a of document.querySelectorAll<HTMLAudioElement>('audio[data-track-audio]')) {
+    // the existing audio_play event (label "ch"), labelled fish-<id>, so the Worker needs no new event name
+    a.addEventListener('play', () => track('audio_play', { ch: `fish-${a.dataset.trackAudio}` }), { once: true });
+  }
+</script>
+
+<style>
+  .gf h1 { margin: 0.2rem 0 0; }
+  .gf-aka { margin: 0.2rem 0 1rem; color: var(--ink-soft, #55615b); }
+  .gf-latin { font-style: italic; }
+  .gf-art { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto 1rem; }
+  .gf-dan { background: var(--paper-2, #fbf3e3); border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+  .gf-who { margin: 0 0 0.4rem; font-size: 1.3rem; }
+  .gf-audio { width: 100%; margin: 0 0 0.6rem; }
+  .gf-dan p:last-child { margin: 0; line-height: 1.6; }
+  .gf-rules .btn { width: 100%; justify-content: center; text-align: center; }
+  .gf-nav { display: flex; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin: 1.6rem 0 0.8rem; font-weight: 600; }
+  .gf-more { margin-top: 0.6rem; }
+</style>
