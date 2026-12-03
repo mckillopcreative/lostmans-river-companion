@@ -1,0 +1,14 @@
+{
+  "note": "John, 2026-12-03: 'There was really no reason to say how many fish were included anywhere.' The Amazon cover's tagline loses its count (GPT's review also said 'gamefish' overstated it). Edits photo-work/cover-art/cover-amazon.png; only that one line changes. Run: node scripts/genbatch.mjs scripts/art-batches/fish-book-cover-amazon-2.json 2",
+  "groups": {
+    "cover": {
+      "shape": "portrait",
+      "refs": ["private/fish-book/photo-work/cover-art/cover-amazon.png"],
+      "prompt": "Reproduce the attached book cover as faithfully as you can: the same aged cream parchment, the same engraved map along the top with the same compass rose and the same small italic map labels, the same big leaping silver tarpon at sunset between the same mangroves, the same colours, the same layout, the same lettering styles and sizes, the same thin rules and border. Do NOT add any photograph, frame, person or new object. Change ONLY ONE line of words and keep every other word exactly as it is: {{line}} Keep every word well inside the picture, at least 6% from every edge."
+    }
+  },
+  "items": [
+    { "group": "cover", "out": "private/art-pack/fish-book/cover-amazon-2a.png", "line": "the dark italic line under the rust-red 'A Fisherman’s Guide to South Florida', which now says 'Thirty-six gamefish, from the backcountry to the reef.', must say exactly: 'From the mangrove creeks to offshore waters.' (same dark italic, same size, centred). Everything else stays: 'THE SPORTFISH OF' / 'LOSTMAN’S RIVER', 'A Fisherman’s Guide to South Florida', 'A COMPANION EDITION TO Escape to Lostman’s River', 'John and Linda McKillop'." },
+    { "group": "cover", "out": "private/art-pack/fish-book/cover-amazon-2b.png", "line": "the dark italic line under the rust-red 'A Fisherman’s Guide to South Florida', which now says 'Thirty-six gamefish, from the backcountry to the reef.', must say exactly: 'From the mangrove creeks to offshore waters.' (same dark italic, same size, centred). Everything else stays: 'THE SPORTFISH OF' / 'LOSTMAN’S RIVER', 'A Fisherman’s Guide to South Florida', 'A COMPANION EDITION TO Escape to Lostman’s River', 'John and Linda McKillop'." }
+  ]
+}
