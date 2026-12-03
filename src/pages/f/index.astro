@@ -9,10 +9,10 @@ type G = { id: string; name: string; aka: string };
 const fish = (guide.fish as G[]).map((f) => ({ ...f, art: existsSync(resolve(process.cwd(), 'public/guide', `${f.id}.webp`)) }));
 ---
 
-<Base title="The Sportfish of Lostman’s River: all 36 fish" description="Every fish in The Sportfish of Lostman’s River: hear Uncle Dan on each one, and find Florida’s current rules for it." hook={false}>
+<Base title="The Sportfish of Lostman’s River: every fish" description="Every fish in The Sportfish of Lostman’s River: hear Uncle Dan on each one, and find Florida’s current rules for it." hook={false}>
   <div class="wrap section">
     <p class="eyebrow">The Sportfish of Lostman’s River</p>
-    <h1>All 36 fish</h1>
+    <h1>Every fish in the book</h1>
     <p class="lede">Scan a fish in the book, or pick one here: Uncle Dan tells you about it, and one button takes you to Florida’s current rules.</p>
     <ul class="gl">
       {fish.map((f, i) => (
