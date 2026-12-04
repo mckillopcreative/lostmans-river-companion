@@ -124,6 +124,19 @@ const ld = [
   <!-- The announcement bar (John, 2026-11-27: the Amazon news deserves "a noticeable announcement bar").
        The first thing on the page: the paperback on Amazon now carries the whole Experience. No price
        in it, because Amazon moves its own. Taps are amazon_click "/:bar". -->
+  <!-- The Anglers Edition bar, above it (John, 2026-12-04: the custom book is the one thing we sell that Amazon
+       doesn't, so it "should really take the main stage"). The hero stays the novel's while the winning ad lands
+       here; this bar and the card under How it works are the feature. Taps count as landing_click "anglers-bar" and "anglers-card". -->
+  {
+    site.anglers.url && (
+      <a class="amz-bar ae-bar" href={url('/anglers/')} data-track="landing_click" data-track-to="anglers-bar">
+        <span class="amz-new mono">Gift</span>
+        <span class="amz-text">
+          <strong>New for Christmas:</strong> a book of Dad’s own fishing photos, with his voice. <span class="amz-go">See it →</span>
+        </span>
+      </a>
+    )
+  }
   {
     site.amazonCrewPass && (
       <a class="amz-bar" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:bar">
@@ -212,6 +225,27 @@ const ld = [
 
   <!-- ===== How a purchase reaches the reader's own device ===== -->
   <HowItWorks />
+
+  <!-- ===== The Anglers Edition: our other book, sold only here (John, 2026-12-04). Below the offer card on purpose:
+       anything above the card costs it views (see the note under it). ===== -->
+  {
+    site.anglers.url && (
+      <section class="j-anglers" id="anglers">
+        <div class="wrap-wide">
+          <a class="ae-card" href={url('/anglers/')} data-track="landing_click" data-track-to="anglers-card">
+            <img src={url('/anglers/cover-example.jpg')} alt="The Anglers Edition: a hardcover with a leaping tarpon on an old chart and a family fishing photo pinned to the cover" width="900" height="1200" loading="lazy" decoding="async" />
+            <div class="ae-card-in">
+              <p class="eyebrow">Also from Lostman’s River · only here, not on Amazon</p>
+              <h2>A book of his fish</h2>
+              <p>Send us Dad’s fishing photos. We put every catch beside its fish in a big hardcover of Florida’s great gamefish, with his photo on the cover. Under each photo is a code: he scans it and tells the story of that day, and the family can hear it for good.</p>
+              <p class="small">A gift card to wrap today · free US shipping</p>
+              <span class="btn btn-primary">See the Anglers Edition · {site.anglers.price}</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    )
+  }
 
   <!-- ===== What your reader gets: the book, Guide School, the journal, and the bonus material (John, 2026-11-16).
        2026-11-19 (John): moved BELOW the offer card, with the Guide School lesson sample that used to sit in
@@ -625,6 +659,53 @@ const ld = [
   .amz-go {
     font-weight: 700;
     white-space: nowrap;
+  }
+  /* the Anglers Edition bar: the same bar in the sunrise colour, so the two read as two things */
+  .ae-bar {
+    background: var(--sunrise);
+    color: var(--on-sunrise);
+  }
+  .ae-bar .amz-new {
+    background: var(--mangrove);
+    color: var(--paper);
+  }
+  .j-anglers {
+    padding-block: 1.75rem 0.5rem;
+  }
+  .ae-card {
+    display: grid;
+    gap: 1.1rem;
+    padding: 1.1rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--sunrise) 9%, var(--paper));
+    color: inherit;
+    text-decoration: none;
+  }
+  .ae-card img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin-inline: auto;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgb(20 30 25 / 0.28);
+  }
+  .ae-card h2 {
+    margin: 0.2rem 0 0.4rem;
+  }
+  .ae-card p {
+    margin: 0 0 0.6rem;
+  }
+  .ae-card .btn {
+    margin-top: 0.3rem;
+  }
+  @media (min-width: 760px) {
+    .ae-card {
+      grid-template-columns: 300px 1fr;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.6rem 2rem;
+    }
   }
   .j-banner {
     padding-block: 1.5rem 0;
