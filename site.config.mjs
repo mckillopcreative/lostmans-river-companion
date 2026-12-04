@@ -76,7 +76,12 @@ export default {
    *  same link (worker/wrangler.toml ANGLERS_LINK): KEEP THE TWO THE SAME. Empty url = the Buy
    *  buttons say "Opening soon". `photosBy` = the last day to upload for the Christmas preview;
    *  `previewBy` and `shipsBy` are the promises the page and the email make. */
-  anglers: { url: 'https://buy.stripe.com/14A4gB1JhdJT8WbbbO93y08', price: '$129', photosBy: 'December 18', previewBy: 'December 23', shipsBy: 'January 31' },
+  /** Where the QR codes printed on our book covers go today: lostmansriver.com/q/<code>/ sends the visitor on to the
+   *  address here. Change the address any time; NEVER rename or remove a code that is in print.
+   *    sf = the back cover of The Sportfish of Lostman's River (the Amazon paperback), beside its Anglers Edition box
+   *  (John, 2026-12-04: "a qr code which we can redirect if needed"). utm_source makes the visit count as "from book-back". */
+  printLinks: { sf: '/anglers/?utm_source=book-back' },
+  anglers: { url:'https://buy.stripe.com/14A4gB1JhdJT8WbbbO93y08', price: '$129', photosBy: 'December 18', previewBy: 'December 23', shipsBy: 'January 31' },
 
   /** The purchase gate (docs/LAUNCH-FLOW.md). While false, missions 2–23 stay open and chapters
    *  2–23 show no player, so nobody can buy into locked content. Live from 2026-10-31 (built as if

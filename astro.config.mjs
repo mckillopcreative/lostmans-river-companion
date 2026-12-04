@@ -6,7 +6,9 @@ export default defineConfig({
   base: site.base,
   output: 'static',
   trailingSlash: 'always',
-  redirects: { '/journal/': '/' },
+  // /q/<code>/ are the short addresses printed as QR codes on our books' covers (site.printLinks): signposts only,
+  // so a printed code can be pointed somewhere new without reprinting. The paths are a print contract.
+  redirects: { '/journal/': '/', ...Object.fromEntries(Object.entries(site.printLinks).map(([code, to]) => [`/q/${code}/`, to])) },
   compressHTML: true,
   build: { format: 'directory', inlineStylesheets: 'always' },
   image: {
