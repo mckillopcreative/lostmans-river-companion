@@ -90,6 +90,9 @@ export default {
 
   /** Amazon listing. Replace with the Associates link (…?tag=xxx-20) once the account exists. */
   buyUrl: 'https://www.amazon.com/dp/B0BV41JY8N', // the paperback (QR-code edition); Kindle is B0BVJ4XR65
+  /** The Sportfish of Lostman's River: A Fisherman's Guide to South Florida (the Amazon paperback, live
+   *  2026-12-05). The landing page's card under the Anglers Edition links here; '' hides the card. */
+  sportfishUrl: 'https://www.amazon.com/dp/B0HTYMT1MN',
   // The paperback as the Crew Pass edition ($34.99, the Experience for five readers unlocked from its
   // last page at /pass/). Submitted to KDP 2026-11-20; it shows on Amazon when KDP's review ends (up to
   // 72 hours). Set this to true THAT day and deploy: the landing page's Amazon card then says what the

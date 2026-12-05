@@ -242,6 +242,20 @@ const ld = [
               <span class="btn btn-primary">See the Anglers Edition · {site.anglers.price}</span>
             </div>
           </a>
+          {/* The Amazon fishing guide (John, 2026-12-04: "we also have to link the landing page to the paperback").
+              No price: Amazon moves its own. No fish count. Taps are amazon_click "/:sportfish". */}
+          {site.sportfishUrl && (
+            <a class="ae-card sf-card" href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:sportfish">
+              <img src={url('/sportfish-cover.jpg')} alt="The Sportfish of Lostman’s River: a paperback with a leaping tarpon on its cover" width="900" height="1208" loading="lazy" decoding="async" />
+              <div class="ae-card-in">
+                <p class="eyebrow">New on Amazon · the companion fishing guide</p>
+                <h2>The Sportfish of Lostman’s River</h2>
+                <p>The great fish of South Florida, from the mangrove creeks to the Gulf Stream. Each one gets a full-page illustration and a page of its own: how to tell it apart, how it fights, and the tackle, bait, and months for it. Scan a fish with a phone and Uncle Dan tells its story.</p>
+                <p class="small">A big, full-color paperback, 8.25 by 11 inches</p>
+                <span class="btn btn-primary">See it on Amazon</span>
+              </div>
+            </a>
+          )}
         </div>
       </section>
     )
@@ -692,6 +706,10 @@ const ld = [
   }
   .ae-card h2 {
     margin: 0.2rem 0 0.4rem;
+  }
+  .sf-card {
+    margin-top: 1.1rem;
+    background: color-mix(in srgb, var(--mangrove) 7%, var(--paper));
   }
   .ae-card p {
     margin: 0 0 0.6rem;
