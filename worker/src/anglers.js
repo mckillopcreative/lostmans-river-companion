@@ -75,15 +75,21 @@ export function anglersEmail(order) {
   const up = `${SITE}/anglers/upload/#${order}`;
   const card = `${SITE}/anglers/card/`;
   const subject = 'Your Anglers Edition: send us the photos';
+  // John, 2026-12-06: photos in by December 10 = the printed hardcover rushed for Christmas; the PDF is the floor.
+  // The same moment as site.config.mjs anglers.rushUntil: KEEP THE TWO THE SAME.
+  const rush = Date.now() < Date.parse('2026-12-11T05:00:00Z');
+  const when = rush
+    ? 'Send the photos by December 10 and we print and rush the hardcover to arrive by Christmas. Either way, by December 23 you’ll have the whole book as a PDF and a short video of it to show on Christmas morning.'
+    : 'By December 23 you’ll get the whole book as a PDF and a short video of it to show on Christmas morning. The printed hardcover follows in January.';
   const text = [
-    'Thank you. His book is under way.',
+    'Thank you. The book is under way.',
     '',
     `1. Send us the fishing photos, any time, from any phone or computer: ${up}`,
     '   Only the photos are needed. Old prints are fine: take a picture of the print.',
     '',
     `2. Need something to wrap? Print the gift card: ${card}`,
     '',
-    'By December 23 you’ll get a preview of the book and a short video of it to show on Christmas morning. The printed hardcover ships in January.',
+    when,
     '',
     'Keep this email: the upload link is how you add more photos later. Anyone with the link can add photos to this order, so keep it in the family.',
     '',
@@ -98,12 +104,12 @@ export function anglersEmail(order) {
 <table role="presentation" width="560" cellspacing="0" cellpadding="0" style="max-width:560px;width:100%;background:#fbf8f1;border:1px solid #e2d9c7;border-radius:14px;">
 <tr><td style="padding:28px 28px 24px;font-family:Georgia,'Times New Roman',serif;">
   <p style="margin:0 0 4px;font-size:14px;color:#a04d12;font-style:italic;">Anglers Edition</p>
-  <h1 style="margin:0 0 18px;font-size:26px;line-height:1.2;color:#2f5d50;">Thank you. His book is under way.</h1>
+  <h1 style="margin:0 0 18px;font-size:26px;line-height:1.2;color:#2f5d50;">Thank you. The book is under way.</h1>
   ${p('<strong>1. Send us the fishing photos,</strong> any time, from any phone or computer. Only the photos are needed. Old prints are fine: take a picture of the print.')}
   ${btn(up, 'Add the photos')}
   ${p('<strong>2. Need something to wrap?</strong> Print the gift card.')}
   ${btn(card, 'Print the gift card', '#d9e6df')}
-  ${p('By December 23 you’ll get a preview of the book and a short video of it to show on Christmas morning. The printed hardcover ships in January.', 'font-size:15px;')}
+  ${p(when, 'font-size:15px;')}
   ${p('Keep this email: the upload link is how you add more photos later. Anyone with the link can add photos to this order, so keep it in the family.', 'font-size:14px;color:#4b5a60;')}
   ${p('Questions? Just reply. If you don’t love the preview, you get your money back.', 'font-size:14px;color:#4b5a60;')}
   <p style="margin:18px 0 0;font-size:16px;color:#2f5d50;font-style:italic;">Linda and John McKillop · Lostman’s River</p>

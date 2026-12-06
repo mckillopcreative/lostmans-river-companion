@@ -67,7 +67,10 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
         <p class="cta-row">
           {open ? <a class="btn btn-primary ae-buy" href={a.url} data-direct="1" data-track="anglers_buy">{buyLabel}</a> : <span class="btn ae-buy is-off">{buyLabel}</span>}
         </p>
-        <p class="ae-fine">Free US shipping · a gift card to wrap today · ships in January</p>
+        <p class="ae-fine">
+          <span data-rush hidden>Free US shipping · order by {a.rushBy} for the printed book by Christmas</span>
+          <span data-norush>Free US shipping · a gift card to wrap today · the whole book as a PDF for Christmas</span>
+        </p>
       </div>
     </div>
   </section>
@@ -82,7 +85,8 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
 
     <div class="xmas">
       <p class="xmas-h">For Christmas</p>
-      <p>Order now and print the gift card the same minute. Send the photos by {a.photosBy} and we’ll send you a preview of the book and a short video of it by {a.previewBy}, to show on Christmas morning. The hardcover ships in January.</p>
+      <p data-rush hidden><b>The printed book, by Christmas.</b> Order and send the photos by {a.rushBy}, and we print and rush the hardcover to arrive by Christmas. If the printer runs late, you’ll have the whole book as a PDF for Christmas morning, with the hardcover right behind it.</p>
+      <p>Order now and print the gift card the same minute. Send the photos by {a.photosBy} and we’ll send you the whole book as a PDF, and a short video of it, by {a.previewBy}, to show on Christmas morning.<span data-norush> The hardcover follows in January.</span></p>
     </div>
 
     <h2 class="ae-h2">How it works</h2>
@@ -211,6 +215,14 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
     }
   }
   track('anglers_view', { from });
+</script>
+<script define:vars={{ rushUntil: a.rushUntil }}>
+  // The Christmas rush offer shows only until its cutoff (site.config anglers.rushUntil). Without this script the
+  // page keeps the safe wording: the PDF for Christmas, the hardcover in January.
+  if (rushUntil && Date.now() < Date.parse(rushUntil)) {
+    document.querySelectorAll('[data-rush]').forEach((e) => (e.hidden = false));
+    document.querySelectorAll('[data-norush]').forEach((e) => (e.hidden = true));
+  }
 </script>
 
 <style>
@@ -360,6 +372,9 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
   .xmas p {
     margin: 0;
     line-height: 1.5;
+  }
+  .xmas p[data-rush] {
+    margin-bottom: 0.6rem;
   }
   .voice {
     border-left-color: #2f5d50;
