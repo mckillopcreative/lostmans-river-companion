@@ -193,6 +193,26 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
   </div>
 </Base>
 
+<script>
+  // One anglers_view per visit, labelled by where the visitor came from (John, 2026-12-06: "beacons... so we know how
+  // many people are following the links to... our anglers own page"). A campaign or utm_source wins (the QR on the
+  // Sportfish back cover arrives as "book-back"); else the page on this site they tapped from; else "out" or "direct".
+  import { track } from '../../scripts/track';
+  const q = new URLSearchParams(location.search);
+  let from = (q.get('utm_campaign') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 24);
+  if (!from) {
+    try {
+      const r = document.referrer ? new URL(document.referrer) : null;
+      if (!r) from = 'direct';
+      else if (r.host !== location.host) from = 'out';
+      else from = r.pathname.split('/').filter(Boolean)[0] || 'home';
+    } catch {
+      from = 'direct';
+    }
+  }
+  track('anglers_view', { from });
+</script>
+
 <style>
   .hero {
     background: radial-gradient(120% 70% at 50% 0%, #33443c, #141b18 75%);

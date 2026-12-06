@@ -32,10 +32,32 @@ const args = process.argv.slice(2);
 const own = args.includes('--own');
 const funnel = args[0] === 'funnel';
 const campaigns = args[0] === 'campaigns';
+const books = args[0] === 'books'; // node scripts/metrics.mjs books [days=7]: taps to Amazon by book, and the Anglers page
 const days = Number(args.find((a) => /^\d+$/.test(a)) || (funnel || campaigns ? 30 : 7));
 const where = `timestamp > NOW() - INTERVAL '${days}' DAY${own ? '' : " AND blob4 != 'own'"}`;
 
-if (campaigns) {
+if (books) {
+  // John, 2026-12-06: "how many people are following the links to our book editions at Amazon but also our anglers own page"
+  const rows = await sql(`SELECT blob1 AS event, blob2 AS label, SUM(_sample_interval) AS n, SUM(_sample_interval * double2) AS total FROM lostmans_events WHERE ${where} AND blob1 IN ('amazon_click', 'anglers_view', 'anglers_buy', 'anglers_sale', 'anglers_upload', 'landing_click', 'landing_view') GROUP BY event, label ORDER BY n DESC FORMAT JSON`);
+  const pick = (e, test) => rows.filter((r) => r.event === e && (!test || test(r.label || '')));
+  const sum = (rs) => rs.reduce((a, r) => a + Number(r.n), 0);
+  const list = (rs) => rs.forEach((r) => console.log(`      ${String(r.n).padStart(5)}  ${r.label || '(no label)'}`));
+  const guide = pick('amazon_click', (l) => /:sportfish$/.test(l));
+  const novel = pick('amazon_click', (l) => !/:sportfish$/.test(l));
+  const toAnglers = pick('landing_click', (l) => /^anglers-/.test(l));
+  console.log(`Books, last ${days} days${own ? ' (including own traffic)' : ''}`);
+  console.log(`  ${String(sum(pick('landing_view'))).padStart(6)}  visits to the home page`);
+  console.log(`  ${String(sum(novel)).padStart(6)}  taps to Amazon, the novel (by where the link was)`);
+  list(novel);
+  console.log(`  ${String(sum(guide)).padStart(6)}  taps to Amazon, the fishing guide`);
+  list(guide);
+  console.log(`  ${String(sum(toAnglers)).padStart(6)}  taps from the home page to the Anglers page`);
+  list(toAnglers);
+  console.log(`  ${String(sum(pick('anglers_view'))).padStart(6)}  visits to the Anglers page (by where they came from; counted since 2026-12-06)`);
+  list(pick('anglers_view'));
+  console.log(`  ${String(sum(pick('anglers_buy'))).padStart(6)}  Anglers Buy taps`);
+  console.log(`  ${String(sum(pick('anglers_sale'))).padStart(6)}  Anglers Editions sold`);
+} else if (campaigns) {
   const rows = await sql(`SELECT blob3 AS campaign, blob1 AS event, blob2 AS label, double2 AS v, SUM(_sample_interval) AS n, SUM(_sample_interval * double2) AS total FROM lostmans_events WHERE ${where} GROUP BY campaign, event, label, v FORMAT JSON`);
   const codes = [...new Set(rows.map((r) => r.campaign || '(none)'))].sort();
   const get = (c, e, v) => rows.filter((r) => (r.campaign || '(none)') === c && r.event === e && (v === undefined || Number(r.v) === v)).reduce((a, r) => a + Number(r.n), 0);

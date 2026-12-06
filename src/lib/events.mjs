@@ -15,6 +15,7 @@ export const EVENTS = {
   // buy_click and crew_click labels say where the button was: "/:card" = the landing offer card,
   // "<page>:sticky" = the floating button, "/:pill" = the landing hero pill, a bare page = any other Buy button
   buy_click: { label: 'page' }, // the Buy tap (opens the confirm sheet)
+  anglers_view: { label: 'from' }, // one per visit to /anglers/, by where it came from: a campaign or utm_source ("book-back" = the QR on the Sportfish back cover), else the page on this site they tapped from ("home", "f", …), else "out" (another site) or "direct"
   anglers_buy: { label: 'page' }, // the Anglers Edition ($129 printed fish book) Buy tap, straight to Stripe
   anglers_upload: { label: 'page', value: 'n' }, // photos uploaded on /anglers/upload/ (n = how many in that batch)
   anglers_sale: { label: 'src', value: 'usd' }, // written by the Worker when an Anglers Edition is paid, never by a page
@@ -43,6 +44,9 @@ export const EVENTS = {
   offer_view: { label: 'page' }, // the holiday promo-code sheet shown
   offer_join: { label: 'page' }, // an email left for the code
   offer_close: { label: 'page' }, // the sheet dismissed
+  // every tap on an Amazon link. Labels say where: "/:bar", "/:two", "<page>:sticky", "<page>:foot" (the footer button)…
+  // A label ending ":sportfish" is the fishing guide (B0HTYMT1MN); every other label is the novel. A link nobody
+  // labelled is still counted, as "<page>:link" (src/scripts/track.ts).
   amazon_click: { label: 'page' },
   checkout_return: {},
   tile_click: { label: 'tile' },

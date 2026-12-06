@@ -120,7 +120,12 @@ export function bindClicks() {
         buy.href = u.toString();
       }
       const el = (e.target as Element | null)?.closest<HTMLElement>('[data-track]');
-      if (!el) return;
+      if (!el) {
+        // no Amazon link goes uncounted: one without its own label still sends amazon_click "<page>:link"
+        const amz = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href*="amazon.com/"]');
+        if (amz) track('amazon_click', { page: `${location.pathname}:link` });
+        return;
+      }
       const props: Props = {};
       for (const [k, v] of Object.entries(el.dataset)) {
         if (k.startsWith('track') && k !== 'track' && v) props[k.slice(5).replace(/^./, (c) => c.toLowerCase())] = v;

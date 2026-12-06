@@ -547,7 +547,7 @@ const ld = [
     <div class="wrap-wide book-grid" data-reveal>
       {
         cover && (
-          <a class="book" href={site.buyUrl} rel="noopener">
+          <a class="book" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:cover">
             <Image src={cover} alt="Cover of Escape to Lostman’s River" width={320} />
           </a>
         )
@@ -564,7 +564,7 @@ const ld = [
           A coming-of-age fishing adventure in the Everglades, by {site.authors}. One summer, one houseboat, one legendary tarpon. <a href={site.joelbooks.url} rel="noopener">{site.joelbooks.text}</a>.
         </p>
         <p class="cluster">
-          <a class="btn btn-primary" href={site.buyUrl} rel="noopener">Amazon</a>
+          <a class="btn btn-primary" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:book">Amazon</a>
           <a class="btn" href={url('/about/')}>About the authors</a>
         </p>
         <SignupForm id="signup-journal" compact />
