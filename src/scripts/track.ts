@@ -64,7 +64,8 @@ export function track(name: string, props?: Props) {
   // sheet and then continuing is one checkout, not two. For an ad-referred visit it carries the ad
   // click and an event id, so the Worker reports it to Meta from the server with the same id the
   // browser pixel uses.
-  const step = name === 'buy_click' || name === 'confirm_go' || name === 'pair_click' || name === 'crew_click';
+  // anglers_buy (2026-12-06): the Anglers Edition's Buy tap goes straight to Stripe, so it is a checkout start too ($129)
+  const step = name === 'buy_click' || name === 'confirm_go' || name === 'pair_click' || name === 'crew_click' || name === 'anglers_buy';
   const handoff = step && !checkoutTold;
   if (handoff) checkoutTold = true;
   const adRef = handoff ? adClickRef() : '';
