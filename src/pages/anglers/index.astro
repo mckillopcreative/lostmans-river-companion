@@ -17,9 +17,11 @@ const fish = [
   'King mackerel', 'Gag grouper', 'Mangrove snapper', 'Cobia', 'Sheepshead', 'Pompano', 'Florida bass',
   'Barracuda', 'Blackfin tuna', 'Peacock bass', // John, 2026-12-02: the book is now 36 fish; FWC renamed largemouth "Florida bass" (2024)
 ];
+// John, 2026-12-02: the cover is his GPT design (map, leaping tarpon, Anglers Edition) with the family photo pinned on
+// it like an old snapshot. John, 2026-12-06: it is the hero of this page, with a label pointing at the photo ("your loved
+// one's photo here") and one at the family's name, so the cover reads as theirs to change. It left the gallery below.
+const coverAlt = 'A book cover with an old engraved map of the Ten Thousand Islands, the title The Sportfish of Lostman’s River, Anglers Edition, One boat. One family. A lifetime of fishing., a tarpon leaping at sunset between mangroves, and an old family photo of three anglers pinned in the corner';
 const samples = [
-  // John, 2026-12-02: the cover is his GPT design (map, leaping tarpon, Anglers Edition) with the family photo pinned on it like an old snapshot
-  { src: 'cover-example.jpg', alt: 'A book cover with an old engraved map of the Ten Thousand Islands, the title The Sportfish of Lostman’s River, Anglers Edition, One boat. One family. A lifetime of fishing., a tarpon leaping at sunset between mangroves, and an old family photo of three anglers pinned in the corner', cap: 'His photo on the cover, pinned like an old snapshot, and his family’s name at the foot. This is our own copy.' },
   { src: 'tarpon-left.jpg', alt: 'A full-page illustration of a tarpon leaping at sunrise, titled Tarpon, the Silver King', cap: 'Every fish opens with a full-page illustration.' },
   { src: 'tarpon-right.jpg', alt: 'The tarpon fact page: Prize Scale, a fish plate, the story, how it fights, tackle and bait, facts, and a QR code at the foot', cap: 'Then its page: how it fights, tackle and bait. Scan the code and Uncle Dan tells you about the fish.' },
   { src: 'redfish-left.jpg', alt: 'An illustration of a redfish tail breaking the water at sunrise, titled Redfish, the Spottail', cap: 'Redfish, tailing on the flats.' },
@@ -40,15 +42,22 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
   hook={false}
 >
   <section class="hero">
-    <img class="hero-img" src={url('/anglers/hero-tarpon.jpg')} alt="" width="1200" height="1800" fetchpriority="high" />
     <div class="hero-in wrap">
-      <p class="eyebrow ae-eyebrow">Anglers Edition</p>
-      <h1>A book of his fish</h1>
-      <p class="ae-lede">Send us Dad’s fishing photos. We put every catch beside its fish in a big hardcover of Florida’s great gamefish.</p>
-      <p class="cta-row">
-        {open ? <a class="btn btn-primary ae-buy" href={a.url} data-direct="1" data-track="anglers_buy">{buyLabel}</a> : <span class="btn ae-buy is-off">{buyLabel}</span>}
-      </p>
-      <p class="ae-fine">Free US shipping · a gift card to wrap today · ships in January</p>
+      <figure class="cover">
+        <img src={url('/anglers/cover-example.jpg')} alt={coverAlt} width="900" height="1200" fetchpriority="high" />
+        <span class="tag tag-photo">Your loved one’s<br />photo here</span>
+        <span class="tag tag-name">Their family’s name here</span>
+      </figure>
+      <div class="hero-copy">
+        <p class="eyebrow ae-eyebrow">Anglers Edition</p>
+        <h1>A book of his fish</h1>
+        <p class="ae-lede">Send us Dad’s fishing photos. We put every catch beside its fish in a big hardcover of Florida’s great gamefish.</p>
+        <p class="ae-cover-note">The cover is made for them: their photo, their family’s name, and your own wording if you’d like it.</p>
+        <p class="cta-row">
+          {open ? <a class="btn btn-primary ae-buy" href={a.url} data-direct="1" data-track="anglers_buy">{buyLabel}</a> : <span class="btn ae-buy is-off">{buyLabel}</span>}
+        </p>
+        <p class="ae-fine">Free US shipping · a gift card to wrap today · ships in January</p>
+      </div>
     </div>
   </section>
 
@@ -150,34 +159,78 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
 
 <style>
   .hero {
-    position: relative;
-    min-height: min(92vh, 860px);
-    display: grid;
-    align-items: end;
-    overflow: hidden;
-    background: #1d2723;
+    background: radial-gradient(120% 70% at 50% 0%, #33443c, #141b18 75%);
     margin-top: calc(-1 * var(--main-pad, 0px));
   }
-  .hero-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 30%;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgb(12 18 16 / 0) 30%, rgb(12 18 16 / 0.78) 68%, rgb(12 18 16 / 0.92));
-  }
   .hero-in {
-    position: relative;
-    z-index: 1;
-    padding-top: 40vh;
+    display: grid;
+    justify-items: center;
+    gap: 2.4rem;
+    padding-top: 1.4rem;
     padding-bottom: 2rem;
     color: #fdf2df;
+    text-align: center;
+  }
+  /* The cover file carries a blurred strip down each side (it was widened for print): 2 / 3 crops them off. */
+  .cover {
+    position: relative;
+    margin: 0;
+    width: min(76vw, 330px);
+  }
+  .cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 14px 34px rgb(0 0 0 / 0.55);
+    background: #e9d9b4;
+  }
+  /* Labels on the cover. Their places are percentages of the cover, so they follow it at any width. */
+  .tag {
+    position: absolute;
+    padding: 0.32rem 0.55rem;
+    border: 2px solid #b4532a;
+    border-radius: 9px;
+    background: #fdf2df;
+    color: #7a2e12;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 0.4);
+  }
+  .tag::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 8px solid transparent;
+  }
+  .tag-photo {
+    right: 3%;
+    bottom: 32.6%;
+  }
+  .tag-photo::after {
+    top: 100%;
+    border-top-color: #b4532a;
+  }
+  .tag-name {
+    left: 50%;
+    top: 98%;
+    transform: translateX(-50%);
+  }
+  .tag-name::after {
+    bottom: 100%;
+    border-bottom-color: #b4532a;
+  }
+  .ae-cover-note {
+    max-width: 30rem;
+    margin: 0 auto 0.9rem;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: #f0d9b8;
   }
   .ae-eyebrow {
     color: #f0b48a;
@@ -192,7 +245,7 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
     max-width: 34rem;
     font-size: 1.15rem;
     line-height: 1.45;
-    margin: 0 0 1rem;
+    margin: 0 auto 0.7rem;
   }
   .cta-row {
     margin: 0.6rem 0;
@@ -347,7 +400,17 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
       grid-template-columns: repeat(4, 1fr);
     }
     .hero-in {
-      padding-top: 30vh;
+      grid-template-columns: auto minmax(0, 34rem);
+      justify-content: center;
+      align-items: center;
+      gap: 3.5rem;
+      padding-top: 2.4rem;
+      padding-bottom: 3.2rem;
+      text-align: left;
+    }
+    .ae-lede,
+    .ae-cover-note {
+      margin-inline: 0;
     }
   }
 </style>
