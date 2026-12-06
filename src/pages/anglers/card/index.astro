@@ -21,7 +21,7 @@ import { url } from '@lib/url';
   <section class="card" aria-label="Gift card">
     <div class="c-in">
       <p class="c-eyebrow">Anglers Edition</p>
-      <p class="c-to">For <span id="c-to">Dad</span></p>
+      <p class="c-to">For <span id="c-to">you</span></p>
       <img class="c-fish" src={url('/anglers/tarpon-plate.jpg')} alt="An illustrated tarpon" width="1000" />
       <p class="c-line">A book of your fish is on its way.</p>
       <p class="c-sub">Your catches, printed beside the great gamefish of Florida: a big hardcover, made just for you.</p>
@@ -37,7 +37,7 @@ import { url } from '@lib/url';
       const to = ($('g-to') as HTMLInputElement).value.trim();
       const from = ($('g-from') as HTMLInputElement).value.trim();
       const note = ($('g-note') as HTMLInputElement).value.trim();
-      $('c-to').textContent = to || 'Dad';
+      $('c-to').textContent = to || 'you'; // not everyone's angler is Dad (John, 2026-12-06)
       $('c-from').textContent = from;
       $('c-from-row').hidden = !from;
       $('c-note').textContent = note ? `“${note}”` : '';

@@ -9,10 +9,10 @@ import { url } from '@lib/url';
 const a = site.anglers;
 ---
 
-<Base title="Send his photos" description="Add Dad’s fishing photos to his Anglers Edition." noindex hook={false}>
+<Base title="Send the photos" description="Add the fishing photos to your Anglers Edition." noindex hook={false}>
   <div class="wrap section up">
     <p class="eyebrow">Anglers Edition</p>
-    <h1 id="u-h">Send his photos</h1>
+    <h1 id="u-h">Send the photos</h1>
     <p class="lede" id="u-lede">Finding your order…</p>
 
     <div id="u-body" hidden>
@@ -21,7 +21,7 @@ const a = site.anglers;
       </p>
 
       <section class="box">
-        <h2>His fishing photos</h2>
+        <h2>Their fishing photos</h2>
         <p>Any fish, any year, from any phone or computer. Old prints are fine: take a picture of the print. Add more any time; this page keeps your place.</p>
         <label class="btn btn-primary pick">
           <input id="u-files" type="file" accept="image/*,.heic,.heif" multiple />
@@ -33,15 +33,15 @@ const a = site.anglers;
 
       <section class="box">
         <h2>A few extras <span class="opt">(all optional)</span></h2>
-        <label class="fld">His name for the book
+        <label class="fld">Their name for the book
           <input id="u-name" maxlength="40" placeholder="Dad" autocomplete="off" />
         </label>
-        <label class="fld">His boat’s name
+        <label class="fld">Their boat’s name
           <input id="u-boat" maxlength="40" placeholder="Reel Therapy" autocomplete="off" />
           <span class="hint">It goes on the title page: “Aboard Reel Therapy.” No boat? Just leave it blank.</span>
         </label>
         <label class="fld">Anything else
-          <textarea id="u-notes" rows="4" maxlength="4000" placeholder="Captions, his favorite photo, a line for the dedication page… or nothing at all."></textarea>
+          <textarea id="u-notes" rows="4" maxlength="4000" placeholder="Captions, the title and the fish you’d like on the cover, a line for the dedication page… or nothing at all."></textarea>
         </label>
         <p class="cluster">
           <button type="button" class="btn" id="u-save">Save</button>
@@ -50,7 +50,7 @@ const a = site.anglers;
         <p class="hand msg" id="u-msg" aria-live="polite"></p>
       </section>
 
-      <p class="small muted">Send his photos by {a.photosBy} for the Christmas preview; we’ll email it with a short video of his book by {a.previewBy}. The hardcover ships in January. Keep the email we sent you: its link brings you back here from any device. We never print where a photo was taken.</p>
+      <p class="small muted">Send the photos by {a.photosBy} for the Christmas preview; we’ll email it with a short video of the book by {a.previewBy}. The hardcover ships in January. Keep the email we sent you: its link brings you back here from any device. We never print where a photo was taken.</p>
     </div>
   </div>
 
@@ -62,7 +62,7 @@ const a = site.anglers;
     const store = { get: () => { try { return localStorage.getItem('lr-anglers') || ''; } catch { return ''; } }, set: (v: string) => { try { localStorage.setItem('lr-anglers', v); } catch {} } };
     let order = '';
     let photos = 0;
-    const setCount = () => ($('u-count').textContent = photos ? `${photos} photo${photos === 1 ? '' : 's'} in his book so far.` : 'No photos yet.');
+    const setCount = () => ($('u-count').textContent = photos ? `${photos} photo${photos === 1 ? '' : 's'} in the book so far.` : 'No photos yet.');
 
     async function fromSession(cs: string) {
       for (let i = 0; i < 25; i++) {
@@ -104,7 +104,7 @@ const a = site.anglers;
       }
       if (fresh) {
         $('u-h').textContent = 'Thank you. His book is under way.';
-        $('u-lede').textContent = 'Now send us his fishing photos. Only the photos are needed; everything else on this page is optional. We’ve emailed you this link too.';
+        $('u-lede').textContent = 'Now send us their fishing photos. Only the photos are needed; everything else on this page is optional. We’ve emailed you this link too.';
       } else {
         $('u-lede').textContent = 'Only the photos are needed; everything else on this page is optional.';
       }

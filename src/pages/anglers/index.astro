@@ -1,7 +1,9 @@
 ---
 // /anglers/: the Anglers Edition sales page (John, 2026-12-01: "$129 on lostmansriver.com, start the
-// sales page"). A printed hardcover of Florida gamefish, one painted spread per fish, with Dad's own
-// catch photos printed beside each one. Only the photos are required (memory:
+// sales page"). A printed hardcover of Florida gamefish, one painted spread per fish, with a loved one's own
+// catch photos printed beside each one. John, 2026-12-06: never just "Dad" or "his": it could be a brother or a son,
+// so the page says "a loved one" and "their"; the voice codes are the biggest feature and lead the page; the buyer
+// picks the cover's title and fish. Only the photos are required (memory:
 // anglers-edition-optional-fields). Christmas: a gift card to print the minute they order, a preview
 // and a short video by site.anglers.previewBy, the book ships in January (my recommendation; John's
 // call to change). The fish art is AI-made: John, 2026-12-02, call it "illustrations"; never "paintings"
@@ -21,13 +23,18 @@ const fish = [
 // it like an old snapshot. John, 2026-12-06: it is the hero of this page, with a label pointing at the photo ("your loved
 // one's photo here") and one at the family's name, so the cover reads as theirs to change. It left the gallery below.
 const coverAlt = 'A book cover with an old engraved map of the Ten Thousand Islands, the title The Sportfish of Lostman’s River, Anglers Edition, One boat. One family. A lifetime of fishing., a tarpon leaping at sunset between mangroves, and an old family photo of three anglers pinned in the corner';
+const coverExamples = [
+  { src: 'cover-example-snook.jpg', alt: 'An example cover titled The McKillop Fishing Log, Anglers Edition, Three generations on Florida water, with a snook leaping by the mangroves at sunrise and an old family photo of a couple holding a snook pinned in the corner', cap: 'The family’s name for a title, and a snook.' },
+  { src: 'cover-example-redfish.jpg', alt: 'An example cover titled Fishing with My Brother, Anglers Edition, Every tide we ever chased, with a redfish pushing through marsh grass at sunrise and an old family photo of three anglers pinned in the corner', cap: 'For a brother, with a redfish.' },
+  { src: 'cover-example-mahi.jpg', alt: 'An example cover titled Our Boy’s Book of Fish, Anglers Edition, The first of many, with a mahi-mahi leaping over blue water and an old family photo of a boy holding a mahi-mahi pinned in the corner', cap: 'For a son, with a mahi-mahi.' },
+];
 const samples = [
   { src: 'tarpon-left.jpg', alt: 'A full-page illustration of a tarpon leaping at sunrise, titled Tarpon, the Silver King', cap: 'Every fish opens with a full-page illustration.' },
   { src: 'tarpon-right.jpg', alt: 'The tarpon fact page: Prize Scale, a fish plate, the story, how it fights, tackle and bait, facts, and a QR code at the foot', cap: 'Then its page: how it fights, tackle and bait. Scan the code and Uncle Dan tells you about the fish.' },
   { src: 'redfish-left.jpg', alt: 'An illustration of a redfish tail breaking the water at sunrise, titled Redfish, the Spottail', cap: 'Redfish, tailing on the flats.' },
   // John, 2026-12-02: our own framed prints, phone-shot through the glass. No names on them until John says who is who.
   { src: 'snook-catch-ours.jpg', alt: 'A catch page titled From the logbook of the McKillops, with an old family photo of a man and a woman holding a snook on a dock, and below it a QR code beside the words Hear the story of this day', cap: 'Old prints work. This one hangs in a frame on our wall: we just took a picture of it.' },
-  { src: 'mahi-catch-ours.jpg', alt: 'A catch page with an old family photo of a boy holding a mahi-mahi beside a boat on its trailer, and below it a QR code beside the words Hear the story of this day', cap: 'One photo is plenty. The code under it is where he tells the story, and where the family hears it.' },
+  { src: 'mahi-catch-ours.jpg', alt: 'A catch page with an old family photo of a boy holding a mahi-mahi beside a boat on its trailer, and below it a QR code beside the words Hear the story of this day', cap: 'One photo is plenty. The code under it is where the story gets told, and where the family hears it.' },
   { src: 'snook-left.jpg', alt: 'An illustration of a snook under the mangroves, titled Snook, the Linesider', cap: 'Snook, under the mangroves.' },
   { src: 'dedication.jpg', alt: 'A dedication page reading For Dad, with an old family fishing photo and the prayer O God, thy sea is so great, and my boat is so small', cap: 'It opens with your dedication. This one is ours.' },
 ];
@@ -35,8 +42,8 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
 ---
 
 <Base
-  title="Anglers Edition: a book of his fish"
-  description={`Send us Dad’s fishing photos. We put each catch beside its fish in a big hardcover of Florida gamefish. ${a.price}, free US shipping.`}
+  title="Anglers Edition: a book of their fish, in their own voice"
+  description={`Send us a loved one’s fishing photos. We print each catch beside its fish in a big hardcover, with a code beside every photo to record the story in their own voice. ${a.price}, free US shipping.`}
   image="/anglers/share.jpg"
   ads
   hook={false}
@@ -45,14 +52,18 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
     <div class="hero-in wrap">
       <figure class="cover">
         <img src={url('/anglers/cover-example.jpg')} alt={coverAlt} width="900" height="1200" fetchpriority="high" />
+        <span class="tag tag-title">Your own title</span>
         <span class="tag tag-photo">Your loved one’s<br />photo here</span>
         <span class="tag tag-name">Their family’s name here</span>
       </figure>
       <div class="hero-copy">
         <p class="eyebrow ae-eyebrow">Anglers Edition</p>
-        <h1>A book of his fish</h1>
-        <p class="ae-lede">Send us Dad’s fishing photos. We put every catch beside its fish in a big hardcover of Florida’s great gamefish.</p>
-        <p class="ae-cover-note">The cover is made for them: their photo, their family’s name, and your own wording if you’d like it.</p>
+        <h1>A book of their fish, in their own voice</h1>
+        <p class="ae-lede">Send us a loved one’s fishing photos: a dad’s, a brother’s, or a son’s. We print every catch beside its fish in a big hardcover.</p>
+        <p class="ae-voice">
+          <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M2 2h8v8H2zm2 2v4h4V4zm10-2h8v8h-8zm2 2v4h4V4zM2 14h8v8H2zm2 2v4h4v-4zm10-2h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3zm-2.5-2.5h2v2h-2z" /></svg>
+          <span><b>Beside every photo is a code.</b> They scan it and record the story of that day. You scan it and hear them tell it, for good.</span>
+        </p>
         <p class="cta-row">
           {open ? <a class="btn btn-primary ae-buy" href={a.url} data-direct="1" data-track="anglers_buy">{buyLabel}</a> : <span class="btn ae-buy is-off">{buyLabel}</span>}
         </p>
@@ -62,25 +73,42 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
   </section>
 
   <div class="wrap section">
+    <!-- John, 2026-12-02: "We should definitely emphasize the ability of the person to record their story so they will always stay with the book"; 2026-12-06: "emphasize right away", so this box leads -->
+    <div class="xmas voice">
+      <p class="xmas-h">Their voice, kept with the book</p>
+      <p>Every photo in the book gets its own code. When the book arrives, they scan a code with a phone and record the story behind that photo: the day, the fish, and who was there. The story stays with the book. Years from now, the grandkids scan the same page and hear it told.</p>
+      <p class="small">Record your own memory of the day before you give it, or let them record after they open it. Stories can be added or redone any time, and you can download every one to keep.</p>
+    </div>
+
     <div class="xmas">
       <p class="xmas-h">For Christmas</p>
-      <p>Order now and print the gift card the same minute. Send his photos by {a.photosBy} and we’ll send you a preview of his book and a short video of it by {a.previewBy}, to show him on Christmas morning. The hardcover ships in January.</p>
+      <p>Order now and print the gift card the same minute. Send the photos by {a.photosBy} and we’ll send you a preview of the book and a short video of it by {a.previewBy}, to show on Christmas morning. The hardcover ships in January.</p>
     </div>
 
     <h2 class="ae-h2">How it works</h2>
     <ol class="steps">
       <li><b>Order, then print the gift card.</b> Something to wrap, with a tarpon on it.</li>
-      <li><b>Send his photos.</b> From any phone or computer, now or after Christmas. Only the photos are needed. Old prints are fine: take a picture of the print.</li>
-      <li><b>We build his book.</b> We find each photo its fish, you see a preview, and we print it only when you’re happy.</li>
-      <li><b>He tells the stories.</b> Beside each of his photos is a little code. He scans it and records the story of that day, in his own voice.</li>
+      <li><b>Send the photos.</b> From any phone or computer, now or after Christmas. Only the photos are needed. Old prints are fine: take a picture of the print.</li>
+      <li><b>We build the book.</b> We find each photo its fish, you see a preview, and we print it only when you’re happy.</li>
+      <li><b>They tell the stories.</b> Beside each photo is a little code. They scan it and record the story of that day, in their own voice.</li>
     </ol>
 
-    <!-- John, 2026-12-02: "We should definitely emphasize the ability of the person to record their story so they will always stay with the book" -->
-    <div class="xmas voice">
-      <p class="xmas-h">His voice, kept with the book</p>
-      <p>Every photo in his book gets its own code. Scan it with a phone and record the story behind it: the day, the fish, who was there. Then the story stays with the book. Years from now, the grandkids scan the same page and hear him tell it.</p>
-      <p class="small">Record your own memory of the day before you give it, or let him record after he opens it. Stories can be added or redone any time, and you can download every one to keep.</p>
+    <!-- John, 2026-12-06: "we can even have them customize the full title and pick whatever fish they want on the cover" -->
+    <h2 class="ae-h2">Make the cover theirs</h2>
+    <p>Pick the title. Pick the fish. We pin their photo on it like an old snapshot and put the family’s name at the foot. You’ll see the cover in your preview before anything prints.</p>
+    {/* Example covers: GPT drew the art with no photo in it (scripts/art-batches/fish-book-cover-examples.json); the
+        photos are our own family's, pinned on by private/fish-book/cover-snapshot.mjs so no model touches a face. */}
+    <div class="covers">
+      {
+        coverExamples.map((c) => (
+          <figure>
+            <img src={url(`/anglers/${c.src}`)} alt={c.alt} width="900" height="1350" loading="lazy" decoding="async" />
+            <figcaption>{c.cap}</figcaption>
+          </figure>
+        ))
+      }
     </div>
+    <p class="small muted ae-note">Example covers, made with our own family’s photos.</p>
 
     <h2 class="ae-h2">Inside the book</h2>
     <div class="gallery">
@@ -95,7 +123,7 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
         ))
       }
     </div>
-    <p class="small muted ae-note">Sample pages from our own family’s copy. His photos go where ours are.</p>
+    <p class="small muted ae-note">Sample pages from our own family’s copy. Your photos go where ours are.</p>
 
     <figure class="reel">
       <video src={url('/anglers/anglers-reel.mp4')} poster={url('/anglers/reel-poster.jpg')} controls playsinline preload="none" width="1080" height="1920"></video>
@@ -105,20 +133,20 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
     <h2 class="ae-h2">Florida’s great fish</h2>
     <p>From the backcountry to the reef, the Gulf and the canals. Among them:</p>
     <ul class="fish">{fish.map((f) => <li>{f}</li>)}</ul>
-    <p>Each fish gets a full-page illustration and a page about it: its Prize Scale (how excited an angler is to catch one), how it fights, the tackle and bait that work, and a few things worth knowing. His catches go right beside it. Anything he caught that isn’t on the list gets a page of its own.</p>
+    <p>Each fish gets a full-page illustration and a page about it: its Prize Scale (how excited an angler is to catch one), how it fights, the tackle and bait that work, and a few things worth knowing. The catches in your photos go right beside it. Any fish that isn’t on the list gets a page of its own.</p>
     <ul class="spec">
       <li>Large hardcover, about 8½ × 11 inches, full color</li>
-      <li>His own photo on the cover, pinned like an old snapshot, with “From the logbook of” his family at the foot</li>
-      <li>A code beside every one of his photos, to record the story behind it in his own voice, kept with the book for good</li>
+      <li>A cover made for them: your own title, the fish you choose, their photo pinned like an old snapshot, and “From the logbook of” the family at the foot</li>
+      <li>A code beside every photo, to record the story behind it in their own voice, kept with the book for good</li>
       <li>A QR code on every fish: scan it and Uncle Dan tells you about the fish, with Florida’s current rules one tap away (<a href={url('/f/snook/')}>try the snook</a>)</li>
       <li>Opens with a dedication from you, with a photo if you like</li>
-      <li>His name on it, or just “Dad”</li>
+      <li>Their name on it, or whatever the family calls them</li>
       <li>{a.price}, free shipping in the US</li>
     </ul>
 
     <div class="promise">
       <p class="promise-h">Our promise</p>
-      <p>If he doesn’t love the preview, or the book hasn’t shipped by {a.shipsBy}, you get your money back.</p>
+      <p>If you don’t love the preview, or the book hasn’t shipped by {a.shipsBy}, you get your money back.</p>
     </div>
 
     <p class="cta-row center">
@@ -128,16 +156,24 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
     <h2 class="ae-h2">Questions</h2>
     <div class="faq">
       <details>
-        <summary>What if I only have a few photos?</summary>
-        <p>That’s fine. One good photo makes a page. Fish he hasn’t caught yet keep their page, with room to grow.</p>
+        <summary>Who is it for?</summary>
+        <p>Anyone who fishes: a dad, a grandfather, a brother, a son, a daughter, or a friend. The book is built around their own photos.</p>
       </details>
       <details>
-        <summary>I don’t know what fish it is, or where he caught it.</summary>
+        <summary>Can I choose the cover?</summary>
+        <p>Yes. Tell us the title and the fish you’d like when you send the photos. Their photo goes on it, and you see it in the preview before we print.</p>
+      </details>
+      <details>
+        <summary>What if I only have a few photos?</summary>
+        <p>That’s fine. One good photo makes a page. Fish not caught yet keep their page, with room to grow.</p>
+      </details>
+      <details>
+        <summary>I don’t know what fish it is, or where it was caught.</summary>
         <p>You don’t need to. We work out the fish from the photo. You can add a caption if you want to, but nothing is required except the photos.</p>
       </details>
       <details>
         <summary>Who sees the photos?</summary>
-        <p>Only us, to make his book. We never print where a photo was taken: anglers keep their spots.</p>
+        <p>Only us, to make the book. We never print where a photo was taken: anglers keep their spots.</p>
       </details>
       <details>
         <summary>Who made the illustrations?</summary>
@@ -225,12 +261,37 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
     bottom: 100%;
     border-bottom-color: #b4532a;
   }
-  .ae-cover-note {
-    max-width: 30rem;
-    margin: 0 auto 0.9rem;
-    font-size: 0.98rem;
+  .tag-title {
+    left: 50%;
+    top: 5.5%;
+    transform: translateX(-50%);
+  }
+  .tag-title::after {
+    top: 100%;
+    border-top-color: #b4532a;
+  }
+  /* The biggest feature, said in the hero (John, 2026-12-06). */
+  .ae-voice {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    max-width: 32rem;
+    margin: 0 auto 1rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid rgb(240 180 138 / 0.55);
+    border-radius: 12px;
+    background: rgb(253 242 223 / 0.08);
+    font-size: 1rem;
     line-height: 1.45;
-    color: #f0d9b8;
+    text-align: left;
+  }
+  .ae-voice svg {
+    flex: none;
+    margin-top: 0.15rem;
+    color: #f0b48a;
+  }
+  .ae-voice b {
+    color: #fff;
   }
   .ae-eyebrow {
     color: #f0b48a;
@@ -332,6 +393,42 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
   .ae-note {
     margin-top: 0.6rem;
   }
+  /* Example covers: a row to swipe on a phone, side by side on a wide screen. */
+  .covers {
+    display: flex;
+    gap: 0.9rem;
+    margin-top: 0.9rem;
+    padding-bottom: 0.4rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .covers figure {
+    flex: 0 0 62%;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .covers img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.18);
+    background: #e9e1cf;
+  }
+  .covers figcaption {
+    font-size: 0.88rem;
+    line-height: 1.35;
+    margin-top: 0.4rem;
+    color: var(--ink-soft, #4b5a60);
+  }
+  @media (min-width: 760px) {
+    .covers {
+      overflow: visible;
+    }
+    .covers figure {
+      flex: 0 1 260px;
+    }
+  }
   .reel {
     margin: 1.6rem auto 0;
     max-width: 360px;
@@ -409,7 +506,7 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
       text-align: left;
     }
     .ae-lede,
-    .ae-cover-note {
+    .ae-voice {
       margin-inline: 0;
     }
   }

@@ -132,7 +132,7 @@ const ld = [
       <a class="amz-bar ae-bar" href={url('/anglers/')} data-track="landing_click" data-track-to="anglers-bar">
         <span class="amz-new mono">Gift</span>
         <span class="amz-text">
-          <strong>New for Christmas:</strong> a book of Dad’s own fishing photos, with his voice. <span class="amz-go">See it →</span>
+          <strong>New for Christmas:</strong> a book of a loved one’s fishing photos, with their voice. <span class="amz-go">See it →</span>
         </span>
       </a>
     )
@@ -236,8 +236,8 @@ const ld = [
             <img src={url('/anglers/cover-example.jpg')} alt="The Anglers Edition: a hardcover with a leaping tarpon on an old chart and a family fishing photo pinned to the cover" width="900" height="1200" loading="lazy" decoding="async" />
             <div class="ae-card-in">
               <p class="eyebrow">Also from Lostman’s River · only here, not on Amazon</p>
-              <h2>A book of his fish</h2>
-              <p>Send us Dad’s fishing photos. We put every catch beside its fish in a big hardcover of Florida’s great gamefish, with his photo on the cover. Under each photo is a code: he scans it and tells the story of that day, and the family can hear it for good.</p>
+              <h2>A book of their fish, in their own voice</h2>
+              <p>Send us a loved one’s fishing photos: a dad’s, a brother’s, or a son’s. We put every catch beside its fish in a big hardcover, with their photo on the cover. Under each photo is a code: they scan it and tell the story of that day, and the family can hear it for good.</p>
               <p class="small">A gift card to wrap today · free US shipping</p>
               <span class="btn btn-primary">See the Anglers Edition · {site.anglers.price}</span>
             </div>
@@ -253,6 +253,24 @@ const ld = [
                 <p>The great fish of South Florida, from the mangrove creeks to the Gulf Stream. Each one gets a full-page illustration and a page of its own: how to tell it apart, how it fights, and the tackle, bait, and months for it. Scan a fish with a phone and Uncle Dan tells its story.</p>
                 <p class="small">A big, full-color paperback, 8.25 by 11 inches</p>
                 <span class="btn btn-primary">See it on Amazon</span>
+              </div>
+              {/* John, 2026-12-06: "a rotating carousel of images from that book". Five spreads drawn from the book's
+                  own pages (scratchpad spread-shot.mjs -> public/sportfish/). It turns by itself every few seconds
+                  while on screen, stops for good once touched, and stays still for reduced-motion visitors. */}
+              <div class="sf-look">
+                <p class="small sf-look-h">A look inside</p>
+                <div class="sf-roll" data-roll>
+                  {[
+                    ['tarpon', 'the tarpon'],
+                    ['snook', 'the snook'],
+                    ['redfish', 'the redfish'],
+                    ['mahi', 'the mahi-mahi'],
+                    ['sailfish', 'the sailfish'],
+                  ].map(([id, name]) => (
+                    <img src={url(`/sportfish/${id}.jpg`)} alt={`Two facing pages from the book: a full-page illustration of ${name}, and its page of facts, tackle, and months`} width="1280" height="853" loading="lazy" decoding="async" />
+                  ))}
+                </div>
+                <p class="sf-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></p>
               </div>
             </a>
           )}
@@ -634,6 +652,27 @@ const ld = [
     },
     { capture: true },
   );
+
+  // "A look inside" on the Sportfish card: the pages turn by themselves every few seconds while the row is on screen.
+  // A touch or a scroll by hand stops the turning for good; the dots follow whichever page is showing.
+  document.querySelectorAll<HTMLElement>('[data-roll]').forEach((roll) => {
+    const dots = Array.from(roll.parentElement!.querySelectorAll<HTMLElement>('.sf-dots span'));
+    const n = roll.children.length;
+    const at = () => Math.round(roll.scrollLeft / ((roll.scrollWidth - roll.clientWidth) / (n - 1) || 1));
+    const mark = () => dots.forEach((d, i) => d.classList.toggle('on', i === at()));
+    roll.addEventListener('scroll', mark, { passive: true });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let seen = false;
+    let stopped = false;
+    const stop = () => (stopped = true);
+    ['pointerdown', 'touchstart', 'wheel'].forEach((ev) => roll.addEventListener(ev, stop, { passive: true }));
+    new IntersectionObserver((es) => (seen = es[0].isIntersecting), { threshold: 0.6 }).observe(roll);
+    setInterval(() => {
+      if (!seen || stopped || document.hidden) return;
+      const next = (at() + 1) % n;
+      roll.scrollTo({ left: (next * (roll.scrollWidth - roll.clientWidth)) / (n - 1), behavior: 'smooth' });
+    }, 3800);
+  });
 </script>
 </Base>
 
@@ -710,6 +749,50 @@ const ld = [
   .sf-card {
     margin-top: 1.1rem;
     background: color-mix(in srgb, var(--mangrove) 7%, var(--paper));
+  }
+  .sf-look {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .ae-card .sf-look-h {
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+  }
+  .sf-roll {
+    display: flex;
+    gap: 0.6rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: 8px;
+  }
+  .sf-roll::-webkit-scrollbar {
+    display: none;
+  }
+  .ae-card .sf-roll img {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    scroll-snap-align: center;
+    border-radius: 8px;
+    box-shadow: none;
+    border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+  .ae-card .sf-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    margin: 0.55rem 0 0;
+  }
+  .sf-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ink) 25%, transparent);
+  }
+  .sf-dots span.on {
+    background: var(--mangrove);
   }
   .ae-card p {
     margin: 0 0 0.6rem;
