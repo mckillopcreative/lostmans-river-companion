@@ -9,10 +9,13 @@
 // call to change). The fish art is AI-made: John, 2026-12-02, call it "illustrations"; never "paintings"
 // or hand-painted, and never imply Linda made it. The FAQ answers who made them without the word AI. Sample images are
 // web copies of private/fish-book-sample/ (scratchpad anglers-assets.mjs).
+import { Image } from 'astro:assets';
 import Base from '@layouts/Base.astro';
+import { coverImage } from '@lib/images';
 import site from '../../../site.config.mjs';
 import { url } from '@lib/url';
 const a = site.anglers;
+const novelCover = coverImage();
 const open = !!a.url;
 const fish = [
   'Tarpon', 'Snook', 'Redfish', 'Spotted seatrout', 'Bonefish', 'Permit', 'Sailfish', 'Mahi-mahi',
@@ -193,7 +196,21 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
       </details>
     </div>
 
-    <p class="small muted ae-by">From Lostman’s River, the home of <a href={url('/')}><em>Escape to Lostman’s River</em></a>, a fishing novel by {site.authors}.</p>
+    {/* Who makes it (John, 2026-12-06: an ad now lands here, so the page has to say who Lostman's River is).
+        The novel's Amazon taps are amazon_click "/anglers/:novel". */}
+    <h2 class="ae-h2">Who makes it</h2>
+    <div class="ae-about">
+      {novelCover && <Image src={novelCover} alt="Cover of Escape to Lostman’s River" width={220} loading="lazy" />}
+      <div>
+        <p class="eyebrow">From Lostman’s River</p>
+        <p>We’re {site.authors}, a mother and son. We wrote <em>Escape to Lostman’s River</em> together, and Linda illustrated it: a coming-of-age fishing adventure in the Everglades, with one summer, one houseboat, and one legendary tarpon.</p>
+        <p>Lostman’s River is our home for the novel, its fishing guide, and this book. We make every Anglers Edition ourselves.</p>
+        <p class="ae-about-links">
+          <a class="btn" href={url('/')}>Visit Lostman’s River</a>
+          <a class="btn" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/anglers/:novel">The novel on Amazon</a>
+        </p>
+      </div>
+    </div>
   </div>
 </Base>
 
@@ -524,8 +541,34 @@ const buyLabel = open ? `Give it · ${a.price}` : 'Opening soon';
     margin: 0.5rem 0 0;
     line-height: 1.5;
   }
-  .ae-by {
-    margin-top: 2rem;
+  .ae-about {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: var(--paper-2);
+    border: 1px solid var(--oyster);
+  }
+  .ae-about img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+  }
+  .ae-about p {
+    margin: 0 0 0.6rem;
+    line-height: 1.5;
+  }
+  .ae-about .eyebrow {
+    margin-bottom: 0.3rem;
+  }
+  .ae-about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.2rem 0 0 !important;
   }
   @media (min-width: 760px) {
     .gallery {
