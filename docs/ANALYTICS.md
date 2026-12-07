@@ -87,6 +87,8 @@ Set `site.config.mjs` → `ads.metaPixelId`, `ads.googleTagId` and `ads.googleBu
 
 ## 5b. Events Meta can optimize for
 
+**A tap to Amazon is `AddToCart` (2026-12-07, John: "optimize for the event of clicking the Amazon links").** The first Amazon tap of a page view, any of the Amazon links, goes to Meta as the standard event `AddToCart` with `content_name` "Novel (Amazon)", "Fishing guide (Amazon)", or "Novel and fishing guide (Amazon)", no value. Browser pixel plus the Worker (`reportAmazonTap`, same event id `az_…`), ad-click visits only, never for own traffic. Not yet confirmed in Events Manager with a real ad click when this was written.
+
 For ad-click visits to the landing page the pixel sends: `PageView`, `ViewContent` (sample click, or the chapter 1 sample played), `InitiateCheckout` (Buy), and `Purchase` from the Worker (server side, deduplicated by email hash and ad click). Plus three custom events: `SampleListened` (pct 25/50/75/100), `LandingScroll` (pct 50/90), `LandingClick` (to). To optimize an ad set for one of them: Events Manager → Custom conversions → create one from the custom event (e.g. SampleListened with pct ≥ 50), then set the ad set's performance goal to that conversion. Switch back to Purchase once there are ~50 purchases a week.
 
 ## 6. Author to-do
