@@ -55,6 +55,8 @@ export const campaign = () => context().src;
 
 /** One "started checkout" per page view has gone to Meta already. */
 let checkoutTold = false;
+/** One "tapped to Amazon" per page view has gone to Meta already. */
+let amazonTold = false;
 
 export function track(name: string, props?: Props) {
   // "Started checkout" for Meta. Since 2026-11-19 (John) that is the FIRST Buy step of a page view:
@@ -68,11 +70,16 @@ export function track(name: string, props?: Props) {
   const step = name === 'buy_click' || name === 'confirm_go' || name === 'pair_click' || name === 'crew_click' || name === 'anglers_buy';
   const handoff = step && !checkoutTold;
   if (handoff) checkoutTold = true;
-  const adRef = handoff ? adClickRef() : '';
-  const eid = adRef ? `ic_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}` : '';
+  // A tap to Amazon (John, 2026-12-07: "optimize for the event of clicking the Amazon links ... pretty solid
+  // potential buyers"). The first one of a page view goes to Meta as AddToCart, from the browser pixel and,
+  // for an ad-referred visit, from the Worker with the same event id ("az_…"). Our own count is unchanged.
+  const amazon = name === 'amazon_click' && !amazonTold;
+  if (amazon) amazonTold = true;
+  const adRef = handoff || amazon ? adClickRef() : '';
+  const eid = adRef ? `${amazon ? 'az' : 'ic'}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}` : '';
   // the ad pixel (parent-facing landing page only, ad-referred visits only) mirrors a few events;
-  // ic: 1 marks the one call per page view that Meta should count as the checkout start
-  (window as W).lrAds?.(name, handoff ? { ...(props || {}), ic: 1, ...(eid ? { eid } : {}) } : props);
+  // ic: 1 marks the one call per page view that Meta should count as the checkout start, az: 1 the Amazon tap
+  (window as W).lrAds?.(name, handoff ? { ...(props || {}), ic: 1, ...(eid ? { eid } : {}) } : amazon ? { ...(props || {}), az: 1, ...(eid ? { eid } : {}) } : props);
   const spec = (EVENTS as Record<string, { label?: string; value?: string }>)[name];
   if (!spec) return; // not an allowed event; scripts/check-events.mjs catches this at build
   const body: Record<string, string | number | boolean> = { n: name };

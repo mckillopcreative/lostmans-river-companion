@@ -65,6 +65,44 @@ export async function reportCheckout(env, { ref, eventId, value = 24.99, ip, ua 
   }
 }
 
+/** "Tapped to Amazon" from the server (2026-12-07), for a landing-page visit that began with a Meta ad
+ *  click. Sent as AddToCart with the same event id as the browser pixel ("az_…"): the event, which book,
+ *  the ad click, the IP address and browser string. No value (Amazon sets its prices), no email. */
+export async function reportAmazonTap(env, { ref, eventId, label, ip, ua }) {
+  if (!env.META_DATASET_ID || !env.META_CAPI_TOKEN) return { sent: false, why: 'not configured' };
+  const fbc = fbcFrom(ref);
+  if (!fbc || !/^az_[a-z0-9_]{6,40}$/.test(eventId || '')) return { sent: false, why: 'not from an ad' };
+  const user_data = { fbc };
+  if (ip) user_data.client_ip_address = ip;
+  if (ua) user_data.client_user_agent = String(ua).slice(0, 400);
+  const book = /[:-]both$/.test(label || '') ? 'Novel and fishing guide (Amazon)' : /:sportfish$/.test(label || '') ? 'Fishing guide (Amazon)' : 'Novel (Amazon)';
+  const body = {
+    data: [
+      {
+        event_name: 'AddToCart',
+        event_time: Math.floor(Date.now() / 1000),
+        event_id: eventId,
+        action_source: 'website',
+        event_source_url: 'https://lostmansriver.com/',
+        user_data,
+        custom_data: { content_name: book, content_type: 'product' },
+      },
+    ],
+  };
+  if (env.META_TEST_EVENT_CODE) body.test_event_code = env.META_TEST_EVENT_CODE;
+  try {
+    const r = await fetch(`${GRAPH}/${encodeURIComponent(env.META_DATASET_ID)}/events?access_token=${encodeURIComponent(env.META_CAPI_TOKEN)}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const j = await r.json().catch(() => ({}));
+    return r.ok ? { sent: true, received: j.events_received } : { sent: false, why: `meta ${r.status}: ${String(j.error?.message || '').slice(0, 160)}` };
+  } catch (e) {
+    return { sent: false, why: String(e.message || e).slice(0, 160) };
+  }
+}
+
 export async function reportPurchase(env, session) {
   if (!env.META_DATASET_ID || !env.META_CAPI_TOKEN) return { sent: false, why: 'not configured' };
   const fbc = fbcFrom(session?.client_reference_id);

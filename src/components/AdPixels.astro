@@ -67,6 +67,13 @@ const cfg = JSON.stringify({ meta: metaPixelId || '', google: googleTagId || '',
           if (name === 'landing_click' && props) {
             if (window.fbq) window.fbq('trackCustom', 'LandingClick', { to: props.to });
           }
+          // A tap to Amazon (2026-12-07), the first of the page view (az, set by track.ts): AddToCart, the standard
+          // event an ad set can optimize for. No value: Amazon sets its own prices. Which book rides in content_name.
+          if (name === 'amazon_click' && props && props.az) {
+            var pg = String(props.page || '');
+            var book = /[:-]both$/.test(pg) ? 'Novel and fishing guide (Amazon)' : /:sportfish$/.test(pg) ? 'Fishing guide (Amazon)' : 'Novel (Amazon)';
+            if (window.fbq) window.fbq('track', 'AddToCart', { content_name: book, content_type: 'product' }, props.eid ? { eventID: props.eid } : undefined);
+          }
           // the true hand-off to Stripe is the Continue click on the confirm sheet, not the first tap
           // (with the sheet switched off, the Buy tap itself is the hand-off)
           const sheetOff = document.getElementById('buy-confirm')?.dataset.sheet === 'off';
