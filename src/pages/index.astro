@@ -274,6 +274,24 @@ const ld = [
               </div>
             </a>
           )}
+          {/* The pair (John, 2026-12-07: the novel plus its fishing guide "as a package combo to see if we can sell
+              those"). One tap offers both for the shopper's Amazon cart (site.bothUrl). No price and no "save":
+              there is no bundle price. Taps are amazon_click "/:both". */}
+          {site.bothUrl && site.sportfishUrl && (
+            <a class="ae-card pair-card" href={site.bothUrl} rel="noopener" data-track="amazon_click" data-track-page="/:both">
+              <div class="pair-covers">
+                {cover && <Image src={cover} alt="Cover of Escape to Lostman’s River, the novel" width={320} loading="lazy" />}
+                <img src={url('/sportfish-cover.jpg')} alt="Cover of The Sportfish of Lostman’s River, the fishing guide" width="900" height="1208" loading="lazy" decoding="async" />
+              </div>
+              <div class="ae-card-in">
+                <p class="eyebrow">On Amazon · the pair</p>
+                <h2>The story and its fish, together</h2>
+                <p>The novel and its companion fishing guide. They read about the tarpon in one, then turn to its full-page illustration in the other. One tap puts both paperbacks in your Amazon cart.</p>
+                <p class="small">Two paperbacks · you check out on Amazon as usual</p>
+                <span class="btn btn-primary">Add both to your Amazon cart</span>
+              </div>
+            </a>
+          )}
         </div>
       </section>
     )
@@ -793,6 +811,22 @@ const ld = [
   }
   .sf-dots span.on {
     background: var(--mangrove);
+  }
+  /* the pair: the two covers side by side, the guide a little in front */
+  .pair-card {
+    margin-top: 1.1rem;
+    background: color-mix(in srgb, var(--oyster) 22%, var(--paper));
+  }
+  .pair-covers {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0.7rem;
+  }
+  .ae-card .pair-covers img {
+    width: 46%;
+    max-width: 150px;
+    margin: 0;
   }
   .ae-card p {
     margin: 0 0 0.6rem;

@@ -45,7 +45,8 @@ export const EVENTS = {
   offer_join: { label: 'page' }, // an email left for the code
   offer_close: { label: 'page' }, // the sheet dismissed
   // every tap on an Amazon link. Labels say where: "/:bar", "/:two", "<page>:sticky", "<page>:foot" (the footer button)…
-  // A label ending ":sportfish" is the fishing guide (B0HTYMT1MN); every other label is the novel. A link nobody
+  // A label ending ":sportfish" is the fishing guide (B0HTYMT1MN); one ending ":both" or "-both" is the pair
+  // (both books into the Amazon cart, site.bothUrl, since 2026-12-07); every other label is the novel. A link nobody
   // labelled is still counted, as "<page>:link" (src/scripts/track.ts).
   amazon_click: { label: 'page' },
   checkout_return: {},

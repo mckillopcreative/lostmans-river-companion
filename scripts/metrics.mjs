@@ -43,7 +43,8 @@ if (books) {
   const sum = (rs) => rs.reduce((a, r) => a + Number(r.n), 0);
   const list = (rs) => rs.forEach((r) => console.log(`      ${String(r.n).padStart(5)}  ${r.label || '(no label)'}`));
   const guide = pick('amazon_click', (l) => /:sportfish$/.test(l));
-  const novel = pick('amazon_click', (l) => !/:sportfish$/.test(l));
+  const pair = pick('amazon_click', (l) => /[:-]both$/.test(l)); // both books into the Amazon cart (since 2026-12-07)
+  const novel = pick('amazon_click', (l) => !/:sportfish$/.test(l) && !/[:-]both$/.test(l));
   const toAnglers = pick('landing_click', (l) => /^anglers-/.test(l));
   console.log(`Books, last ${days} days${own ? ' (including own traffic)' : ''}`);
   console.log(`  ${String(sum(pick('landing_view'))).padStart(6)}  visits to the home page`);
@@ -51,6 +52,8 @@ if (books) {
   list(novel);
   console.log(`  ${String(sum(guide)).padStart(6)}  taps to Amazon, the fishing guide`);
   list(guide);
+  console.log(`  ${String(sum(pair)).padStart(6)}  taps to Amazon, both books into the cart`);
+  list(pair);
   console.log(`  ${String(sum(toAnglers)).padStart(6)}  taps from the home page to the Anglers page`);
   list(toAnglers);
   console.log(`  ${String(sum(pick('anglers_view'))).padStart(6)}  visits to the Anglers page (by where they came from; counted since 2026-12-06)`);

@@ -96,6 +96,12 @@ export default {
   /** The Sportfish of Lostman's River: A Fisherman's Guide to South Florida (the Amazon paperback, live
    *  2026-12-05). The landing page's card under the Anglers Edition links here; '' hides the card. */
   sportfishUrl: 'https://www.amazon.com/dp/B0HTYMT1MN',
+  /** The pair (John, 2026-12-07: "try the book plus the companion fishing guide ... as a package combo").
+   *  Amazon's Add to Cart link: one tap offers both paperbacks for the shopper's cart, and Amazon asks them
+   *  to confirm. There is no bundle price; each book costs what Amazon shows that day. Amazon documents this
+   *  link for Associates (with an AssociateTag); it is used here without one until an account exists, then
+   *  add `&AssociateTag=xxx-20`. '' hides the pair card and the line in "Two ways to get it". */
+  bothUrl: 'https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B0BV41JY8N&Quantity.1=1&ASIN.2=B0HTYMT1MN&Quantity.2=1',
   // The paperback as the Crew Pass edition ($34.99, the Experience for five readers unlocked from its
   // last page at /pass/). Submitted to KDP 2026-11-20; it shows on Amazon when KDP's review ends (up to
   // 72 hours). Set this to true THAT day and deploy: the landing page's Amazon card then says what the
