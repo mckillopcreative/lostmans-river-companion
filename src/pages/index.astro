@@ -10,7 +10,6 @@ import SignupForm from '@components/SignupForm.astro';
 import ChapterAudio from '@components/ChapterAudio.astro';
 import ExperienceBanner from '@components/ExperienceBanner.astro';
 import ReviewsCarousel from '@components/ReviewsCarousel.astro';
-import TwoWays from '@components/TwoWays.astro';
 import WhatYouGet from '@components/WhatYouGet.astro';
 import ManualSample from '@components/ManualSample.astro';
 import GlanceList from '@components/GlanceList.astro';
@@ -121,48 +120,49 @@ const ld = [
   offer
   jsonLd={ld}
 >
-  <!-- The announcement bar (John, 2026-11-27: the Amazon news deserves "a noticeable announcement bar").
-       The first thing on the page: the paperback on Amazon now carries the whole Experience. No price
-       in it, because Amazon moves its own. Taps are amazon_click "/:bar". -->
-  <!-- The Anglers Edition bar, above it (John, 2026-12-04: the custom book is the one thing we sell that Amazon
-       doesn't, so it "should really take the main stage"). The hero stays the novel's while the winning ad lands
-       here; this bar and the card under How it works are the feature. Taps count as landing_click "anglers-bar" and "anglers-card". -->
-  {
-    site.anglers.url && (
-      <a class="amz-bar ae-bar" href={url('/anglers/')} data-track="landing_click" data-track-to="anglers-bar">
-        <span class="amz-new mono">Gift</span>
-        <span class="amz-text">
-          <strong>New for Christmas:</strong> a book of a loved one’s fishing photos, with their voice. <span class="amz-go">See it →</span>
-        </span>
-      </a>
-    )
-  }
-  {
-    site.amazonCrewPass && (
-      <a class="amz-bar" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:bar">
-        <span class="amz-new mono">New</span>
-        <span class="amz-text">
-          <strong>Now on Amazon:</strong> the paperback with the whole Experience inside, for up to five readers. <span class="amz-go">See it →</span>
-        </span>
-      </a>
-    )
-  }
-
-  <!-- ===== The product banner, then the journal hero beneath it ===== -->
-  <section class="j-banner">
-    <div class="wrap-wide">
-      <ExperienceBanner as="p" eyebrow="Escape to Lostman’s River, expanded" line="The book as a fishing experience, on screen and off." ways />
-    </div>
-  </section>
-
-  <!-- ===== Hero: the journal itself ===== -->
+  <!-- 2026-12-07 night (John): "as a funnel to Amazon our landing page is way overly complicated ... re-organize and
+       streamline ... for our two paperback books which are built as story and fishing guide interwoven". The page now
+       opens on the pair and its two Amazon buttons, with the first button inside the first phone screen (before this
+       the first Amazon button in the page body sat 3.4 screens down, under the Experience pitch). In order: the pair,
+       what comes inside the novel, chapter 1 to hear, the reviews, a look inside the guide, the authors, then the
+       Experience ("opens today", the digital way to get it), then the Anglers Edition under its own plain label,
+       because it is the one book that is NOT on Amazon and it was sitting right above the one that is. The two
+       announcement bars and "Two ways to get it" are gone: the hero is the Amazon offer now.
+       Taps: amazon_click "/:hero", "/:hero:sportfish", "/:hero-cover", "/:hero-cover:sportfish". -->
   <section class="j-hero">
     <div class="wrap-wide j-hero-grid">
       <div class="j-hero-copy">
         <p class="eyebrow">One of Joelbooks’ Top 8 adventure novels for teens</p>
+        <h1>Reading and fishing are better together.</h1>
+        <p class="pair-line">Two paperbacks made as a pair: the story, and the real fishing guide that goes with it.</p>
+        <div class="hero-pair">
+          {
+            cover && (
+              <a href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero-cover">
+                <Image src={cover} alt="Cover of the novel, Escape to Lostman’s River" width={320} sizes="45vw" loading="eager" fetchpriority="high" />
+              </a>
+            )
+          }
+          {
+            site.sportfishUrl && (
+              <a href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero-cover:sportfish">
+                <img src={url('/sportfish-cover.jpg')} alt="Cover of the fishing guide, The Sportfish of Lostman’s River" width="900" height="1208" loading="eager" decoding="async" />
+              </a>
+            )
+          }
+        </div>
+        <p class="hero-btns">
+          <a class="btn btn-primary" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero">Get the novel on Amazon</a>
+          {site.sportfishUrl && <a class="btn btn-white" href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero:sportfish">Get the fishing guide on Amazon</a>}
+        </p>
+        {site.reviews && <p class="small hero-rate">The novel is rated <strong>{site.reviews.rating}</strong> by {site.reviews.count} readers on Amazon · written for ages 10 to 15</p>}
+        <p class="lede">
+          In the novel, fifteen-year-old Matt spends a summer on a houseboat in the Everglades, learning to fish Lostman’s River: smugglers, snook, and one legendary tarpon. In the guide, those same fish each get a full-page illustration and a page of how to catch them yourself. First the story of how Matt fishes them, then how you can.
+        </p>
+        <!-- adults read it too: the Amazon reviews and the ad comments say so (John, 2026-11-14) -->
+        <p class="grown-line hand">Not just for kids. Grown-ups who fish get hooked too.</p>
         <!-- "Hear Chapter 1" pill (John, 2026-11-27): one tap plays the sample with music. It drives the
-             same player that sits lower in the hero (ChapterAudio, scored), so the plays are counted once
-             (audio_play) and the two always agree. Shown by the script only when that player is there. -->
+             player right under it (ChapterAudio, scored), so the plays are counted once (audio_play). -->
         <p class="hear-row">
           <button type="button" class="hear-pill" data-hear aria-pressed="false" hidden>
             <svg class="hear-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>
@@ -171,84 +171,43 @@ const ld = [
             <span class="hear-time mono">3:38</span>
           </button>
         </p>
-        <h1>Reading and fishing are better together.</h1>
-        <!-- the no-wait pitch: this is the version you have today, not a stand-in for the paperback (John, 2026-11-14) -->
-        <p class="now-line">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6l1-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
-          <span><strong>For fishing fans who don’t want to wait.</strong> It opens the minute you buy. Ready for a car ride or rainy day.</span>
-        </p>
-        <GlanceList />
-        <div class="byline">
-          {authorsPhoto && <Image src={authorsPhoto} alt="John McKillop and his mother Linda, the book’s co-authors" width={168} loading="eager" class="byline-photo" />}
-          <p class="byline-text">A shared-imagination story app built by son and mother children’s book co-authors</p>
-        </div>
-        <p class="crew-quote hand">“My family fished together. That’s how we wrote the book. Now build your crew.” <span class="crew-sig">— John</span></p>
-        <p class="lede">
-          <em>Escape to Lostman’s River</em> is a coming-of-age fishing adventure in the Everglades, now a summer on the water for your reader: the whole novel to read and hear on their own tablet, and, chapter by chapter, the real thing that goes with it: the chart, the fish, the knots, the tides, and 23 missions done off the screen, earning their own badges and license. <strong class="crew-em">Fill the boat</strong> and up to five readers each get their own: brothers, sisters, cousins, friends. Written for readers 10 to 15.
-        </p>
-        <!-- adults read it too: the Amazon reviews and the ad comments say so (John, 2026-11-14) -->
-        <p class="grown-line hand">Not just for kids. Grown-ups who fish get hooked too.</p>
-        <ReviewsCarousel />
-        <!-- the Experience or the book on Amazon, side by side (John, 2026-11-20); it carries the hero's Buy pill -->
-        <TwoWays />
-        <p class="try-note">
-          <strong>Chapter 1 is free, no sign-up.</strong> Read it as pages or hear it read aloud, with the chart, the fish, the knot and today’s tide that go with it.
-        </p>
-        <p class="cluster">
-          <a class="btn btn-white" href={url('/ch/1/')} data-track="sample_click" data-track-page="/">Try the first chapter now</a>
-        </p>
         <ChapterAudio n={1} title="Hear the opening of Chapter 1, with music" compact scored />
-        <p class="small"><a href={url('/app/')}>See everything in the Experience →</a> · <a href="#chapters">Browse Matt’s journal below ↓</a></p>
+        <p class="small try-note">
+          <a href={url('/ch/1/')} data-track="sample_click" data-track-page="/">Or read chapter 1 here, free →</a>
+        </p>
+        <ReviewsCarousel />
+      </div>
+      <aside class="hero-in" aria-labelledby="hero-in-h">
+        <h2 id="hero-in-h" class="hand">What comes inside the novel</h2>
+        <ul>
+          <li><strong>Linda’s illustrations</strong>, drawn for the story by its co-author.</li>
+          <li><strong>A code at every chapter</strong> that opens that chapter’s page here: the chart, the fish, the crew, and the tackle.</li>
+          <li><strong>The Crew Pass on the last page</strong>, which opens the whole Summer Fishing Guide Experience for up to five readers: the book read aloud, Guide School, {chapters.length} missions, and the Wild Florida Animal ID Trainer.</li>
+        </ul>
+        <p class="small">Already have the book? <a href={url('/pass/')}>Open your Crew Pass →</a></p>
+        <div class="byline">
+          {authorsPhoto && <Image src={authorsPhoto} alt="John McKillop and his mother Linda, the book’s co-authors" width={168} loading="lazy" class="byline-photo" />}
+          <p class="byline-text">Written by Linda and John McKillop, mother and son</p>
+        </div>
         <p class="small muted scan-note">
           Reading the paperback? The code at the top of each chapter opens that chapter’s page here. No spoilers past where you are.
         </p>
-      </div>
-      <figure class="j-hero-art art">
-        {journal && <Image src={journal} alt="The Guidebook: a thick, water-stained journal with a heron and mangroves painted on its cover" width={900} sizes="(min-width: 900px) 460px, 80vw" loading="eager" fetchpriority="high" />}
-        <figcaption class="small muted">Matt’s working journal: every fish, every person, every place and every trick Dan taught him, chapter by chapter. It’s all below.</figcaption>
-      </figure>
+      </aside>
     </div>
   </section>
 
-  <!-- What readers say now sits in the hero as a swipe row (ReviewsCarousel, 2026-11-14), so the
-       strip that used to be here is gone: the same six quotes twice in a row read as padding. -->
-
-  <!-- ===== Who made it: John and Linda, then and now ===== -->
-  <section class="j-authors">
-    <div class="wrap-wide">
-      <AuthorsCard compact />
-    </div>
-  </section>
-
-  <!-- ===== The offer card: what the one price buys, the guarantee, the buy buttons ===== -->
-  <OfferCard />
-
-  <!-- ===== How a purchase reaches the reader's own device ===== -->
-  <HowItWorks />
-
-  <!-- ===== The Anglers Edition: our other book, sold only here (John, 2026-12-04). Below the offer card on purpose:
-       anything above the card costs it views (see the note under it). ===== -->
+  <!-- ===== A look inside the fishing guide (the card John asked for on 2026-12-04 and its page carousel) ===== -->
   {
-    site.anglers.url && (
-      <section class="j-anglers" id="anglers">
+    site.sportfishUrl && (
+      <section class="j-anglers" id="guide">
         <div class="wrap-wide">
-          <a class="ae-card" href={url('/anglers/')} data-track="landing_click" data-track-to="anglers-card">
-            <img src={url('/anglers/cover-example.jpg')} alt="The Anglers Edition: a hardcover with a leaping tarpon on an old chart and a family fishing photo pinned to the cover" width="900" height="1200" loading="lazy" decoding="async" />
-            <div class="ae-card-in">
-              <p class="eyebrow">Also from Lostman’s River · only here, not on Amazon</p>
-              <h2>A book of their fish, in their own voice</h2>
-              <p>Send us a loved one’s fishing photos: a dad’s, a brother’s, or your own kids’. We put every catch beside its fish in a big hardcover, with their photo on the cover. Under each photo is a code: they scan it and tell the story of that day, and the family can hear it for good.</p>
-              <p class="small">A gift card to wrap today · free US shipping</p>
-              <span class="btn btn-primary">See the Anglers Edition · {site.anglers.price}</span>
-            </div>
-          </a>
           {/* The Amazon fishing guide (John, 2026-12-04: "we also have to link the landing page to the paperback").
               No price: Amazon moves its own. No fish count. Taps are amazon_click "/:sportfish". */}
           {site.sportfishUrl && (
-            <a class="ae-card sf-card" href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:sportfish">
+            <a class="ae-card sf-card sf-first" href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:sportfish">
               <img src={url('/sportfish-cover.jpg')} alt="The Sportfish of Lostman’s River: a paperback with a leaping tarpon on its cover" width="900" height="1208" loading="lazy" decoding="async" />
               <div class="ae-card-in">
-                <p class="eyebrow">New on Amazon · the companion fishing guide</p>
+                <p class="eyebrow">On Amazon · the companion fishing guide</p>
                 <h2>The Sportfish of Lostman’s River</h2>
                 <p>The great fish of South Florida, from the mangrove creeks to the Gulf Stream. Each one gets a full-page illustration and a page of its own: how to tell it apart, how it fights, and the tackle, bait, and months for it. Scan a fish with a phone and Uncle Dan tells its story.</p>
                 <p class="small">A big, full-color paperback, 8.25 by 11 inches</p>
@@ -274,41 +233,57 @@ const ld = [
               </div>
             </a>
           )}
-          {/* The pair (John, 2026-12-07: the novel plus its fishing guide "as a package combo to see if we can sell
-              those"). One tap offers both for the shopper's Amazon cart (site.bothUrl). No price and no "save":
-              there is no bundle price. Taps are amazon_click "/:both". */}
-          {/* 2026-12-07 evening: the cart link failed John's own tap (see site.bothUrl), so the card carries a button for
-              each book instead: amazon_click "/:pair" (the novel) and "/:pair:sportfish" (the guide). */}
-          {site.sportfishUrl && (
-            <div class="ae-card pair-card">
-              <div class="pair-covers">
-                {cover && <Image src={cover} alt="Cover of Escape to Lostman’s River, the novel" width={320} loading="lazy" />}
-                <img src={url('/sportfish-cover.jpg')} alt="Cover of The Sportfish of Lostman’s River, the fishing guide" width="900" height="1208" loading="lazy" decoding="async" />
-              </div>
-              <div class="ae-card-in">
-                {/* John, 2026-12-07: "make sure it's understood that ... they go together and are built together and built
-                    to work together"; "learn the story of Matt and how he fishes ... then learn how best to catch" them. */}
-                <p class="eyebrow">On Amazon · made as a pair</p>
-                <h2>The story, and the real fishing guide made for it</h2>
-                <p>In the novel, Matt spends a summer learning to fish Lostman’s River: snook, redfish, and one legendary tarpon. In the guide, those same fish each get a full-page illustration and a page of their own: how to tell them apart, how they fight, and the tackle, bait, and months for catching them yourself.</p>
-                <p>We made the two books to be read side by side: first the story of how Matt fishes them, then how you can.</p>
-                {site.bothUrl ? (
-                  <>
-                    <p class="small">Two paperbacks · one tap puts both in your Amazon cart</p>
-                    <a class="btn btn-primary" href={site.bothUrl} rel="noopener" data-track="amazon_click" data-track-page="/:both">Add both to your Amazon cart</a>
-                  </>
-                ) : (
-                  <>
-                    <p class="small">Two paperbacks, both on Amazon</p>
-                    <p class="pair-btns">
-                      <a class="btn btn-primary" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:pair">The novel on Amazon</a>
-                      <a class="btn btn-primary" href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:pair:sportfish">The fishing guide on Amazon</a>
-                    </p>
-                  </>
-                )}
-              </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ===== Who made it: John and Linda, then and now ===== -->
+  <section class="j-authors">
+    <div class="wrap-wide">
+      <AuthorsCard compact />
+    </div>
+  </section>
+
+  <!-- ===== The Experience: the digital way to get it, for people who will not wait for a paperback. It led the page
+       until 2026-12-07; the paperback's Crew Pass includes it, so on an Amazon-first page it comes second. ===== -->
+  <section class="j-banner j-exp" id="experience">
+    <div class="wrap-wide">
+      <p class="eyebrow">Don’t want to wait for the mail?</p>
+      <h2 class="j-exp-h">Get it today as the Experience</h2>
+      <ExperienceBanner as="p" eyebrow="Escape to Lostman’s River, expanded" line="The book as a fishing experience, on screen and off." ways />
+      <!-- the no-wait pitch: this is the version you have today, not a stand-in for the paperback (John, 2026-11-14) -->
+        <p class="now-line">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6l1-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+          <span><strong>For fishing fans who don’t want to wait.</strong> It opens the minute you buy. Ready for a car ride or rainy day.</span>
+        </p>
+      <GlanceList />
+        <p class="crew-quote hand">“My family fished together. That’s how we wrote the book. Now build your crew.” <span class="crew-sig">— John</span></p>
+    </div>
+  </section>
+
+  <!-- ===== The offer card: what the one price buys, the guarantee, the buy buttons ===== -->
+  <OfferCard />
+
+  <!-- ===== How a purchase reaches the reader's own device ===== -->
+  <HowItWorks />
+
+  <!-- ===== The Anglers Edition: our other book, sold only here (John, 2026-12-04). On its own now, well below the two
+       Amazon books, so "ordered here" and "on Amazon" no longer sit one above the other. Taps: landing_click "anglers-card". ===== -->
+  {
+    site.anglers.url && (
+      <section class="j-anglers" id="anglers">
+        <div class="wrap-wide">
+          <a class="ae-card" href={url('/anglers/')} data-track="landing_click" data-track-to="anglers-card">
+            <img src={url('/anglers/cover-example.jpg')} alt="The Anglers Edition: a hardcover with a leaping tarpon on an old chart and a family fishing photo pinned to the cover" width="900" height="1200" loading="lazy" decoding="async" />
+            <div class="ae-card-in">
+              <p class="eyebrow">A different kind of book · made from your photos, ordered here</p>
+              <h2>A book of their fish, in their own voice</h2>
+              <p>Send us a loved one’s fishing photos: a dad’s, a brother’s, or your own kids’. We put every catch beside its fish in a big hardcover, with their photo on the cover. Under each photo is a code: they scan it and tell the story of that day, and the family can hear it for good.</p>
+              <p class="small">A gift card to wrap today · free US shipping</p>
+              <span class="btn btn-primary">See the Anglers Edition · {site.anglers.price}</span>
             </div>
-          )}
+          </a>
         </div>
       </section>
     )
@@ -324,6 +299,16 @@ const ld = [
     </div>
   </section>
   <WhatYouGet />
+
+  <!-- ===== Matt's journal: the picture that used to be the hero's art (moved 2026-12-07) ===== -->
+  <section class="j-journal-intro" id="journal">
+    <div class="wrap-wide">
+      <figure class="j-hero-art art">
+        {journal && <Image src={journal} alt="The Guidebook: a thick, water-stained journal with a heron and mangroves painted on its cover" width={900} sizes="(min-width: 900px) 460px, 80vw" loading="lazy" />}
+        <figcaption class="small muted">Matt’s working journal: every fish, every person, every place and every trick Dan taught him, chapter by chapter. It’s all below.</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <!-- ===== Sticky section links ===== -->
   <nav class="j-nav" aria-label="Sections of the journal" id="j-nav">
@@ -867,6 +852,90 @@ const ld = [
       gap: 2rem;
       padding: 1.6rem 2rem;
     }
+  }
+  /* the Amazon-first hero (2026-12-07): the pair of covers, then the two buttons, inside the first phone screen */
+  .pair-line {
+    margin: 0.6rem 0 0.9rem;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .hero-pair {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.8rem;
+    margin: 0 0 1rem;
+  }
+  .hero-pair a {
+    flex: 1 1 0;
+    max-width: 190px;
+    line-height: 0;
+  }
+  .hero-pair img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgb(20 30 25 / 0.28);
+  }
+  .hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0 0 0.6rem;
+  }
+  @media (max-width: 480px) {
+    .hero-btns .btn {
+      flex: 1 1 100%;
+      text-align: center;
+      justify-content: center;
+    }
+  }
+  .hero-rate {
+    margin: 0 0 0.9rem;
+    color: var(--ink-soft);
+  }
+  .j-hero-copy .lede {
+    margin-top: 0;
+  }
+  .hero-in {
+    align-self: start;
+    min-width: 0;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid color-mix(in srgb, var(--mangrove) 28%, transparent);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--mangrove) 7%, var(--paper));
+  }
+  .hero-in h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.6rem;
+    line-height: 1.15;
+    color: var(--mangrove);
+  }
+  .hero-in ul {
+    margin: 0 0 0.7rem;
+    padding-left: 1.1rem;
+  }
+  .hero-in li {
+    margin: 0 0 0.5rem;
+  }
+  .hero-in .scan-note {
+    margin: 0.6rem 0 0;
+  }
+  .sf-card.sf-first {
+    margin-top: 0;
+  }
+  .j-exp .eyebrow {
+    margin: 0;
+  }
+  .j-exp-h {
+    margin: 0.1rem 0 0.9rem;
+  }
+  .j-journal-intro {
+    padding-block: 2rem 0.5rem;
+  }
+  .j-journal-intro .j-hero-art {
+    max-width: 420px;
+    margin-inline: auto;
   }
   .j-banner {
     padding-block: 1.5rem 0;
