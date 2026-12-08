@@ -43,6 +43,7 @@ import { url } from '@lib/url';
 // John and Linda, for the hero byline (2026-11-12)
 const authorsPhoto = photoImages.get('authors.jpg') ?? null;
 import { buyHref, isOpen } from '@lib/buy';
+import { ways as wayList } from '@lib/ways';
 import site from '../../site.config.mjs';
 
 // The titled journal (GPT, Oct 13) with the untitled emblem as fallback.
@@ -134,6 +135,15 @@ const ld = [
       <div class="j-hero-copy">
         <p class="eyebrow">One of Joelbooks’ Top 8 adventure novels for teens</p>
         <h1>Reading and fishing are better together.</h1>
+        {/* the four things a reader does (John, 2026-12-08: "this icon section is important ... under reading and fishing are better together") */}
+        <ul class="hero-ways" aria-label="What a reader does">
+          {wayList.map((w) => (
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={w.d} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>{w.t}</span>
+            </li>
+          ))}
+        </ul>
         <p class="pair-line">Two paperbacks made as a pair: the story, and the real fishing guide that goes with it.</p>
         <div class="hero-pair">
           {
@@ -854,6 +864,43 @@ const ld = [
     }
   }
   /* the Amazon-first hero (2026-12-07): the pair of covers, then the two buttons, inside the first phone screen */
+  /* the Read / Listen / Fish / Get outside row under the headline: one line on a 390 px phone */
+  .hero-ways {
+    list-style: none;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+  }
+  .hero-ways li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.28rem 0.5rem 0.3rem 0.42rem;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in srgb, var(--mangrove) 45%, transparent);
+    background: color-mix(in srgb, var(--mangrove) 8%, var(--paper));
+    color: var(--mangrove);
+    font-size: min(0.92rem, calc((100vw - 2rem) / 25.5));
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .hero-ways svg {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+  }
+  @media (min-width: 640px) {
+    .hero-ways {
+      gap: 0.6rem;
+    }
+    .hero-ways li {
+      padding: 0.35rem 0.85rem 0.38rem 0.7rem;
+      font-size: 1rem;
+    }
+  }
   .pair-line {
     margin: 0.6rem 0 0.9rem;
     font-size: 1.1rem;
