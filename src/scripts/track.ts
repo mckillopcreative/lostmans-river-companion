@@ -16,7 +16,12 @@ function context() {
   let own = false;
   try {
     const q = new URLSearchParams(location.search);
-    const code = (q.get('utm_campaign') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+    // utm_content, when an ad carries one, is added to the code: the South Florida ad reuses the Smugglers post
+    // (whose link says lr-story) and adds utm_content=sfl through Meta's URL parameters, so it reads "lr-story-sfl"
+    const tidy = (v: string | null) => (v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    const extra = tidy(q.get('utm_content')).slice(0, 8);
+    const base = tidy(q.get('utm_campaign') || q.get('utm_source'));
+    const code = (base && extra ? `${base.slice(0, 31 - extra.length)}-${extra}` : base).slice(0, 32);
     const saved = JSON.parse(localStorage.getItem('lr-src') || 'null') as { c: string; t: number } | null;
     if (saved && Date.now() - saved.t < 30 * 864e5) src = saved.c;
     else if (code) {
@@ -108,9 +113,11 @@ export function track(name: string, props?: Props) {
  *  who came from a Meta ad in the last 7 days (ad groups "Site from a Meta ad - …"), `site` for everyone else
  *  ("Site other visitors - …"). Amazon then reports click-throughs, page views, and purchases per tag, which
  *  is the only way to see orders: John, 2026-12-07, wants to "optimize CAC". These ids are not secrets. */
-const AMAZON_TAGS: Record<string, { site: string; meta: string }> = {
-  B0BV41JY8N: { site: '1D22593FD9C586376A4CF44FC5551F7C', meta: '85D5486B6D48896DF79FA5F39211F435' }, // the novel, paperback
-  B0HTYMT1MN: { site: 'BB409D912916B37D940CC5CAC12760FA', meta: '8C4752F9AF65B35E0E2EE988C8F1AB3F' }, // the fishing guide
+// `sfl` (added the same night): a visitor whose campaign code ends "-sfl", the South Florida ad ("Site from Meta
+// South Florida ad - …"), so that ad's Amazon orders can be read apart from the national ads'.
+const AMAZON_TAGS: Record<string, { site: string; meta: string; sfl: string }> = {
+  B0BV41JY8N: { site: '1D22593FD9C586376A4CF44FC5551F7C', meta: '85D5486B6D48896DF79FA5F39211F435', sfl: '54576DAB13E32FC75213DC944FC5BEFA' }, // the novel, paperback
+  B0HTYMT1MN: { site: 'BB409D912916B37D940CC5CAC12760FA', meta: '8C4752F9AF65B35E0E2EE988C8F1AB3F', sfl: '643BE4319E903DA9861358A8FFD30AD2' }, // the fishing guide
 };
 
 /** Declarative tracking: any element with data-track="name" (and optional data-track-*
@@ -143,7 +150,7 @@ export function bindClicks() {
       if (dp && !context().own) {
         const m = /^https:\/\/www\.amazon\.com\/dp\/([A-Z0-9]{10})(?:[/?#]|$)/.exec(dp.href);
         const t = m ? AMAZON_TAGS[m[1]] : undefined;
-        if (m && t && !dp.href.includes('maas=')) dp.href = `https://www.amazon.com/dp/${m[1]}?maas=maas_adg_${adClickRef() ? t.meta : t.site}_afap_abs&ref_=aa_maas&tag=maas`;
+        if (m && t && !dp.href.includes('maas=')) dp.href = `https://www.amazon.com/dp/${m[1]}?maas=maas_adg_${adClickRef() ? (/-sfl$/.test(context().src) ? t.sfl : t.meta) : t.site}_afap_abs&ref_=aa_maas&tag=maas`;
       }
       const el = (e.target as Element | null)?.closest<HTMLElement>('[data-track]');
       if (!el) {
