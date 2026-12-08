@@ -87,6 +87,8 @@ Set `site.config.mjs` → `ads.metaPixelId`, `ads.googleTagId` and `ads.googleBu
 
 ## 5b. Events Meta can optimize for
 
+**The landing page as an Amazon funnel (2026-12-07 night).** The page opens on the two paperbacks as a pair. New `amazon_click` labels: `/:hero` and `/:hero:sportfish` (the two buttons), `/:hero-cover` and `/:hero-cover:sportfish` (the covers). Gone with the old hero: `/:bar`, `/:two`, `/:two:sportfish`, and the `anglers-bar` landing click. Compare taps to Amazon per home visit before and after this date (`node scripts/metrics.mjs books`).
+
 **Amazon orders (2026-12-07): Amazon Attribution.** A tap to the novel's or the fishing guide's Amazon page gets an Amazon Attribution tag at tap time (`AMAZON_TAGS` in `src/scripts/track.ts`): one tag for a visitor who came from a Meta ad in the last 7 days, another for everyone else, none for own traffic. Read the result in the Amazon Ads console → Measurement & reporting → Amazon Attribution → campaign "LMR - lostmansriver.com site links": click-throughs, detail page views, purchases, and units per tag. That is the only place real Amazon orders can be tied to our links.
 
 **A tap to Amazon is `AddToCart` (2026-12-07, John: "optimize for the event of clicking the Amazon links").** The first Amazon tap of a page view, any of the Amazon links, goes to Meta as the standard event `AddToCart` with `content_name` "Novel (Amazon)", "Fishing guide (Amazon)", or "Novel and fishing guide (Amazon)", no value. Browser pixel plus the Worker (`reportAmazonTap`, same event id `az_…`), ad-click visits only, never for own traffic. Not yet confirmed in Events Manager with a real ad click when this was written.
