@@ -277,8 +277,10 @@ const ld = [
           {/* The pair (John, 2026-12-07: the novel plus its fishing guide "as a package combo to see if we can sell
               those"). One tap offers both for the shopper's Amazon cart (site.bothUrl). No price and no "save":
               there is no bundle price. Taps are amazon_click "/:both". */}
-          {site.bothUrl && site.sportfishUrl && (
-            <a class="ae-card pair-card" href={site.bothUrl} rel="noopener" data-track="amazon_click" data-track-page="/:both">
+          {/* 2026-12-07 evening: the cart link failed John's own tap (see site.bothUrl), so the card carries a button for
+              each book instead: amazon_click "/:pair" (the novel) and "/:pair:sportfish" (the guide). */}
+          {site.sportfishUrl && (
+            <div class="ae-card pair-card">
               <div class="pair-covers">
                 {cover && <Image src={cover} alt="Cover of Escape to Lostman’s River, the novel" width={320} loading="lazy" />}
                 <img src={url('/sportfish-cover.jpg')} alt="Cover of The Sportfish of Lostman’s River, the fishing guide" width="900" height="1208" loading="lazy" decoding="async" />
@@ -290,10 +292,22 @@ const ld = [
                 <h2>The story, and the real fishing guide made for it</h2>
                 <p>In the novel, Matt spends a summer learning to fish Lostman’s River: snook, redfish, and one legendary tarpon. In the guide, those same fish each get a full-page illustration and a page of their own: how to tell them apart, how they fight, and the tackle, bait, and months for catching them yourself.</p>
                 <p>We made the two books to be read side by side: first the story of how Matt fishes them, then how you can.</p>
-                <p class="small">Two paperbacks · one tap puts both in your Amazon cart</p>
-                <span class="btn btn-primary">Add both to your Amazon cart</span>
+                {site.bothUrl ? (
+                  <>
+                    <p class="small">Two paperbacks · one tap puts both in your Amazon cart</p>
+                    <a class="btn btn-primary" href={site.bothUrl} rel="noopener" data-track="amazon_click" data-track-page="/:both">Add both to your Amazon cart</a>
+                  </>
+                ) : (
+                  <>
+                    <p class="small">Two paperbacks, both on Amazon</p>
+                    <p class="pair-btns">
+                      <a class="btn btn-primary" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:pair">The novel on Amazon</a>
+                      <a class="btn btn-primary" href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:pair:sportfish">The fishing guide on Amazon</a>
+                    </p>
+                  </>
+                )}
               </div>
-            </a>
+            </div>
           )}
         </div>
       </section>
@@ -825,6 +839,15 @@ const ld = [
     justify-content: center;
     align-items: flex-end;
     gap: 0.7rem;
+  }
+  .ae-card .pair-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+  }
+  .ae-card .pair-btns .btn {
+    margin-top: 0;
   }
   .ae-card .pair-covers img {
     width: 46%;

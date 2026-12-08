@@ -35,9 +35,15 @@ const r = site.reviews;
               </p>
               <a class="btn btn-white two-amz" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:two">Get the paperback on Amazon →</a>
               {/* the pair (John, 2026-12-07): the novel and the fishing guide into the Amazon cart in one tap; amazon_click "/:two-both" */}
-              {site.bothUrl && site.sportfishUrl && (
+              {/* while site.bothUrl is '' (the cart link failed John's tap, 2026-12-07) the line goes to the guide's own page: "/:two:sportfish" */}
+              {site.sportfishUrl && (
                 <p class="small two-fine two-pair">
-                  Made to go with it, the companion fishing guide: <a href={site.bothUrl} rel="noopener" data-track="amazon_click" data-track-page="/:two-both">add both to your Amazon cart →</a>
+                  Made to go with it, the companion fishing guide:{' '}
+                  {site.bothUrl ? (
+                    <a href={site.bothUrl} rel="noopener" data-track="amazon_click" data-track-page="/:two-both">add both to your Amazon cart →</a>
+                  ) : (
+                    <a href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:two:sportfish">see it on Amazon →</a>
+                  )}
                 </p>
               )}
               <p class="small two-fine">
