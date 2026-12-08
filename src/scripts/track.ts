@@ -103,6 +103,16 @@ export function track(name: string, props?: Props) {
   } catch {}
 }
 
+/** Amazon Attribution tags (Amazon Ads console → Measurement & reporting → Amazon Attribution → campaign
+ *  "LMR - lostmansriver.com site links", 587612054054151416, made 2026-12-07). Per book: `meta` for a visitor
+ *  who came from a Meta ad in the last 7 days (ad groups "Site from a Meta ad - …"), `site` for everyone else
+ *  ("Site other visitors - …"). Amazon then reports click-throughs, page views, and purchases per tag, which
+ *  is the only way to see orders: John, 2026-12-07, wants to "optimize CAC". These ids are not secrets. */
+const AMAZON_TAGS: Record<string, { site: string; meta: string }> = {
+  B0BV41JY8N: { site: '1D22593FD9C586376A4CF44FC5551F7C', meta: '85D5486B6D48896DF79FA5F39211F435' }, // the novel, paperback
+  B0HTYMT1MN: { site: 'BB409D912916B37D940CC5CAC12760FA', meta: '8C4752F9AF65B35E0E2EE988C8F1AB3F' }, // the fishing guide
+};
+
 /** Declarative tracking: any element with data-track="name" (and optional data-track-*
  *  props) sends that event when clicked. Bound once, from the layout. */
 export function bindClicks() {
@@ -126,6 +136,14 @@ export function bindClicks() {
         const u = new URL(buy.href);
         u.searchParams.set('client_reference_id', cref);
         buy.href = u.toString();
+      }
+      // Amazon Attribution (2026-12-07): a tap to the novel's or the guide's Amazon page carries a tag, so
+      // Amazon's ad console can report the orders that followed (see AMAZON_TAGS). Not for the authors' own taps.
+      const dp = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="https://www.amazon.com/dp/"]');
+      if (dp && !context().own) {
+        const m = /^https:\/\/www\.amazon\.com\/dp\/([A-Z0-9]{10})(?:[/?#]|$)/.exec(dp.href);
+        const t = m ? AMAZON_TAGS[m[1]] : undefined;
+        if (m && t && !dp.href.includes('maas=')) dp.href = `https://www.amazon.com/dp/${m[1]}?maas=maas_adg_${adClickRef() ? t.meta : t.site}_afap_abs&ref_=aa_maas&tag=maas`;
       }
       const el = (e.target as Element | null)?.closest<HTMLElement>('[data-track]');
       if (!el) {
