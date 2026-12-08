@@ -181,7 +181,12 @@ const ld = [
             <span class="hear-time mono">3:38</span>
           </button>
         </p>
-        <ChapterAudio n={1} title="Hear the opening of Chapter 1, with music" compact scored />
+        {/* 2026-12-08 (John: "There is also two hear buttons. Is this right?"): the pill is the one button. The full
+            player stays hidden under it until the first play, then appears so a listener can skip around. Without
+            the script (or if the pill never shows) the player is visible as before. */}
+        <div class="hear-player" data-hear-player>
+          <ChapterAudio n={1} title="Hear the opening of Chapter 1, with music" compact scored />
+        </div>
         <p class="small try-note">
           <a href={url('/ch/1/')} data-track="sample_click" data-track-page="/">Or read chapter 1 here, free →</a>
         </p>
@@ -658,6 +663,12 @@ const ld = [
       label.textContent = on ? 'Pause' : audio.currentTime > 1 && !audio.ended ? 'Keep listening' : 'Hear Chapter 1';
     };
     pill.hidden = false;
+    // one button: the full player waits under the pill until the first play
+    const player = document.querySelector<HTMLElement>('[data-hear-player]');
+    if (player) {
+      player.hidden = true;
+      audio.addEventListener('play', () => (player.hidden = false), { once: true });
+    }
     pill.addEventListener('click', () => {
       if (audio.paused) audio.play().catch(() => {});
       else audio.pause();
@@ -1039,7 +1050,8 @@ const ld = [
     line-height: 1;
     cursor: pointer;
   }
-  .hear-pill[hidden] {
+  .hear-pill[hidden],
+  .hear-player[hidden] {
     display: none;
   }
   .hear-pill:focus-visible {
