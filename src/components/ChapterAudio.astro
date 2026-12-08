@@ -17,7 +17,11 @@ interface Props {
    *  exists, not the whole plain chapter. John, 2026-11-27: the McKillop Creative session built it
    *  (the opening of chapter 1, 3:38, the Brian narration over a guitar theme with cabin and boat
    *  effects; music and effects made with ElevenLabs). It plays at normal speed: 1.1x would speed
-   *  the music up too. The whole chapter stays on /ch/1/. */
+   *  the music up too. The whole chapter stays on /ch/1/.
+   *  2026-12-08 (John, "Use it"): remixed to 3:35. The voice starts at 1.5 s (was 4), the music is 4 dB lower, and it
+   *  fades out over 3 s as the story begins (about 11 s), returning for the last seconds. Built by scratchpad
+   *  bed-fade2.mjs from KDP_Concierge/ads/audio-test/lostmans-ch1-scored-sample-v2.m4a (kept unchanged) and the
+   *  plain narration. */
   scored?: boolean;
 }
 const { n, title, compact = false, scored = false } = Astro.props;

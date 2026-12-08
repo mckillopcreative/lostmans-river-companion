@@ -41,9 +41,21 @@ function context() {
 const FBC = 'lr-fbc';
 function rememberAdClick() {
   try {
-    const id = new URLSearchParams(location.search).get('fbclid') || '';
-    if (/^[A-Za-z0-9_-]{10,180}$/.test(id)) localStorage.setItem(FBC, JSON.stringify({ c: id, t: Date.now() }));
+    const q = new URLSearchParams(location.search);
+    const id = q.get('fbclid') || '';
+    // sfl: whether THIS ad click came from the South Florida ad (utm_content=sfl). Kept with the click itself, so the
+    // Amazon tag follows the latest ad click; the first-touch campaign code (context().src) can name an older ad.
+    // (Found 2026-12-08: a visitor who came from a national ad and later from the South Florida ad got the national tag.)
+    if (/^[A-Za-z0-9_-]{10,180}$/.test(id)) localStorage.setItem(FBC, JSON.stringify({ c: id, t: Date.now(), sfl: (q.get('utm_content') || '').toLowerCase() === 'sfl' }));
   } catch {}
+}
+/** Did the latest Meta ad click (within 7 days) come from the South Florida ad? */
+function adClickIsSfl() {
+  try {
+    const s = JSON.parse(localStorage.getItem(FBC) || 'null') as { t: number; sfl?: boolean } | null;
+    return !!(s && Date.now() - s.t < 7 * 864e5 && s.sfl);
+  } catch {}
+  return false;
 }
 /** "fb1_<ms>_<fbclid>" for Stripe's client_reference_id, or '' (no ad click in the last 7 days). */
 function adClickRef() {
@@ -150,7 +162,7 @@ export function bindClicks() {
       if (dp && !context().own) {
         const m = /^https:\/\/www\.amazon\.com\/dp\/([A-Z0-9]{10})(?:[/?#]|$)/.exec(dp.href);
         const t = m ? AMAZON_TAGS[m[1]] : undefined;
-        if (m && t && !dp.href.includes('maas=')) dp.href = `https://www.amazon.com/dp/${m[1]}?maas=maas_adg_${adClickRef() ? (/-sfl$/.test(context().src) ? t.sfl : t.meta) : t.site}_afap_abs&ref_=aa_maas&tag=maas`;
+        if (m && t && !dp.href.includes('maas=')) dp.href = `https://www.amazon.com/dp/${m[1]}?maas=maas_adg_${adClickRef() ? (adClickIsSfl() ? t.sfl : t.meta) : t.site}_afap_abs&ref_=aa_maas&tag=maas`;
       }
       const el = (e.target as Element | null)?.closest<HTMLElement>('[data-track]');
       if (!el) {
