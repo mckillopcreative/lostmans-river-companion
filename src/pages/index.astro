@@ -135,6 +135,17 @@ const ld = [
       <div class="j-hero-copy">
         <p class="eyebrow">One of Joelbooks’ Top 8 adventure novels for teens</p>
         <h1>Reading and fishing are better together.</h1>
+        {/* 2026-12-09 (John): "make an audiobook $9.99 thin button directly under the page heading". A Buy link like the
+            others; taps are buy_click "/:top". */}
+        {isOpen && (
+          <p class="hero-audio">
+            <a class="audio-pill" href={buyHref} rel="noopener" data-track={buyTrack} data-track-page="/:top">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5.5A1.5 1.5 0 0 1 4 18.5V14zM20 14h-3v6h1.5a1.5 1.5 0 0 0 1.5-1.5V14z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>Audiobook <strong>{site.checkout.price}</strong></span>
+              <span class="audio-pill-go">Listen now →</span>
+            </a>
+          </p>
+        )}
         {/* the four things a reader does (John, 2026-12-08: "this icon section is important ... under reading and fishing are better together") */}
         <ul class="hero-ways" aria-label="What a reader does">
           {wayList.map((w) => (
@@ -161,6 +172,12 @@ const ld = [
             )
           }
         </div>
+        {/* John, 2026-12-09: "get the audiobook now for 9.99 or the paperback at Amazon with the Amazon links" */}
+        {isOpen && (
+          <p class="hero-choice">
+            <a href={buyHref} rel="noopener" data-track={buyTrack} data-track-page="/:hero-line">Get the audiobook now for {site.checkout.price}</a>, or the paperbacks on Amazon:
+          </p>
+        )}
         <p class="hero-btns">
           <a class="btn btn-primary" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero">Get the novel on Amazon</a>
           {site.sportfishUrl && <a class="btn btn-white" href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero:sportfish">Get the fishing guide on Amazon</a>}
@@ -886,6 +903,49 @@ const ld = [
   }
   /* the Amazon-first hero (2026-12-07): the pair of covers, then the two buttons, inside the first phone screen */
   /* the Read / Listen / Fish / Get outside row under the headline: one line on a 390 px phone */
+  /* the thin audiobook button right under the headline */
+  .hero-audio {
+    margin: 0.75rem 0 0;
+  }
+  .audio-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0.3rem 1rem 0.32rem 0.8rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--sunrise);
+    background: color-mix(in srgb, var(--sunrise) 16%, var(--paper));
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .audio-pill svg {
+    flex: none;
+    color: var(--sunrise-ink);
+  }
+  .audio-pill strong {
+    color: var(--sunrise-ink);
+  }
+  .audio-pill-go {
+    font-weight: 400;
+    font-size: 0.92em;
+    color: var(--ink-soft);
+  }
+  .audio-pill:focus-visible {
+    outline: 3px solid var(--mangrove);
+    outline-offset: 2px;
+  }
+  .hero-choice {
+    margin: 0 0 0.6rem;
+    font-size: 1.02rem;
+    line-height: 1.4;
+  }
+  .hero-choice a {
+    font-weight: 700;
+  }
   .hero-ways {
     list-style: none;
     margin: 0.85rem 0 0;
