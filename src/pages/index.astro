@@ -172,15 +172,20 @@ const ld = [
             )
           }
         </div>
-        {/* John, 2026-12-09: "get the audiobook now for 9.99 or the paperback at Amazon with the Amazon links" */}
-        {isOpen && (
-          <p class="hero-choice">
-            <a href={buyHref} rel="noopener" data-track={buyTrack} data-track-page="/:hero-line">Get the audiobook now for {site.checkout.price}</a>, or the paperbacks on Amazon:
-          </p>
-        )}
+        {/* John, 2026-12-09 (later): the "audiobook now, or the paperbacks on Amazon" line came out, since the thin
+             pill under the headline already sells the audiobook and the line pushed these buttons down. The buttons
+             say "Hook the ..." with the hook from the sticky button. */}
         <p class="hero-btns">
-          <a class="btn btn-primary" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero">Get the novel on Amazon</a>
-          {site.sportfishUrl && <a class="btn btn-white" href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero:sportfish">Get the fishing guide on Amazon</a>}
+          <a class="btn btn-primary" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero">
+            <svg class="hook-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9a4 4 0 0 0 8 0" /><path d="M20 12a2 2 0 1 0-4 0" /><circle cx="12" cy="3" r="1" /></svg>
+            Hook the novel on Amazon
+          </a>
+          {site.sportfishUrl && (
+            <a class="btn btn-white" href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero:sportfish">
+              <svg class="hook-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9a4 4 0 0 0 8 0" /><path d="M20 12a2 2 0 1 0-4 0" /><circle cx="12" cy="3" r="1" /></svg>
+              Hook the fishing guide on Amazon
+            </a>
+          )}
         </p>
         {site.reviews && <p class="small hero-rate">The novel is rated <strong>{site.reviews.rating}</strong> by {site.reviews.count} readers on Amazon · written for ages 10 to 15</p>}
         <p class="lede">
@@ -938,14 +943,6 @@ const ld = [
     outline: 3px solid var(--mangrove);
     outline-offset: 2px;
   }
-  .hero-choice {
-    margin: 0 0 0.6rem;
-    font-size: 1.02rem;
-    line-height: 1.4;
-  }
-  .hero-choice a {
-    font-weight: 700;
-  }
   .hero-ways {
     list-style: none;
     margin: 0.85rem 0 0;
@@ -1010,6 +1007,12 @@ const ld = [
     flex-wrap: wrap;
     gap: 0.6rem;
     margin: 0 0 0.6rem;
+  }
+  .hero-btns .btn {
+    gap: 0.45rem;
+  }
+  .hero-btns .hook-ic {
+    flex: none;
   }
   @media (max-width: 480px) {
     .hero-btns .btn {
