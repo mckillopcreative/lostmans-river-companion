@@ -42,7 +42,7 @@ import { artImage, sketchImage, coverImage, photoImages } from '@lib/images';
 import { url } from '@lib/url';
 // John and Linda, for the hero byline (2026-11-12)
 const authorsPhoto = photoImages.get('authors.jpg') ?? null;
-import { buyHref, isOpen } from '@lib/buy';
+import { buyHref, buyTrack, isOpen } from '@lib/buy';
 import { ways as wayList } from '@lib/ways';
 import site from '../../site.config.mjs';
 
@@ -187,6 +187,15 @@ const ld = [
         <div class="hear-player" data-hear-player>
           <ChapterAudio n={1} title="Hear the opening of Chapter 1, with music" compact scored />
         </div>
+        {/* 2026-12-09 (John): the whole audiobook and ebook as a $9.99 impulse buy, offered right where the sample plays
+            ("so many folks seem to be visiting ... maybe they will buy an impulse $10 audiobook"). A Buy link like the
+            others; taps are buy_click "/:hear". */}
+        {isOpen && (
+          <p class="hear-buy">
+            <a class="btn btn-white" href={buyHref} rel="noopener" data-track={buyTrack} data-track-page="/:hear">Get the whole audiobook and ebook · {site.checkout.price}</a>
+            <span class="small">Opens the minute you buy · 30-day refund</span>
+          </p>
+        )}
         <p class="small try-note">
           <a href={url('/ch/1/')} data-track="sample_click" data-track-page="/">Or read chapter 1 here, free →</a>
         </p>
@@ -265,7 +274,8 @@ const ld = [
   <section class="j-banner j-exp" id="experience">
     <div class="wrap-wide">
       <p class="eyebrow">Don’t want to wait for the mail?</p>
-      <h2 class="j-exp-h">Get it today as the Experience</h2>
+      <h2 class="j-exp-h">The whole audiobook and ebook today, {site.checkout.price}</h2>
+      <p class="j-exp-p">Hear the whole novel or read it, on a phone or tablet. Guide School, the missions, and the Wild Florida Animal ID Trainer come with it.</p>
       <ExperienceBanner as="p" eyebrow="Escape to Lostman’s River, expanded" line="The book as a fishing experience, on screen and off." ways />
       <!-- the no-wait pitch: this is the version you have today, not a stand-in for the paperback (John, 2026-11-14) -->
         <p class="now-line">
@@ -984,6 +994,27 @@ const ld = [
   }
   .j-exp .eyebrow {
     margin: 0;
+  }
+  .hear-buy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin: 0.8rem 0 0.2rem;
+  }
+  .hear-buy .small {
+    color: var(--ink-soft);
+  }
+  @media (max-width: 480px) {
+    .hear-buy .btn {
+      align-self: stretch;
+      text-align: center;
+      justify-content: center;
+    }
+  }
+  .j-exp-p {
+    margin: 0 0 0.9rem;
+    max-width: 40rem;
   }
   .j-exp-h {
     margin: 0.1rem 0 0.9rem;

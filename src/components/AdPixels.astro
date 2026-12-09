@@ -77,7 +77,7 @@ const cfg = JSON.stringify({ meta: metaPixelId || '', google: googleTagId || '',
           // the true hand-off to Stripe is the Continue click on the confirm sheet, not the first tap
           // (with the sheet switched off, the Buy tap itself is the hand-off)
           const sheetOff = document.getElementById('buy-confirm')?.dataset.sheet === 'off';
-          const v = name === 'anglers_buy' ? 129 : name === 'crew_click' ? 39.99 : name === 'pair_click' ? 34.99 : 24.99;
+          const v = name === 'anglers_buy' ? 129 : name === 'crew_click' ? 39.99 : name === 'pair_click' ? 34.99 : 9.99;
           // Meta (2026-11-19): the first Buy step of the page view, marked ic by track.ts. That is
           // normally the Buy tap that opens the sheet, which is what the "Buy taps" ad sets optimise for.
           if (props && props.ic) {

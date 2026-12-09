@@ -23,7 +23,7 @@ export function openingEmail(leave) {
     '',
     `Get it here: ${buy}`,
     '',
-    'One price, $24.99, for the household. Your reader gets the whole book to read and to hear read aloud, 23 missions in the app and 23 field missions done for real and signed off by you, the printable Field Journal, three badges, and an Assistant Fishing Guide license at the end.',
+    'One price, $9.99, for the household. Your reader gets the whole book to read and to hear read aloud, 23 missions in the app and 23 field missions done for real and signed off by you, the printable Field Journal, three badges, and an Assistant Fishing Guide license at the end.',
     '',
     'It arrives in a minute: you buy on your phone or computer, your reader scans the code in the welcome email on their own device, and they’re aboard. No account, no app to install.',
     '',
@@ -41,7 +41,7 @@ export function openingEmail(leave) {
 <tr><td style="padding:28px 28px 20px;font-family:Georgia,'Times New Roman',serif;">
   <p style="margin:0 0 4px;font-size:14px;color:#a04d12;font-style:italic;">Opening day</p>
   <h1 style="margin:0 0 18px;font-size:26px;line-height:1.2;color:#2f5d50;">The Summer Fishing Guide Experience is open</h1>
-  ${p('One price, <strong>$24.99</strong>, for the household. Your reader gets the whole book to read and to hear read aloud, 23 missions in the app and 23 field missions done for real and signed off by you, the printable Field Journal, three badges, and an Assistant Fishing Guide license at the end.')}
+  ${p('One price, <strong>$9.99</strong>, for the household. Your reader gets the whole book to read and to hear read aloud, 23 missions in the app and 23 field missions done for real and signed off by you, the printable Field Journal, three badges, and an Assistant Fishing Guide license at the end.')}
   <p style="margin:6px 0 20px;text-align:center;"><a href="${esc(buy)}" style="display:inline-block;background:#e8873a;color:#1f2a2e;font-family:Georgia,serif;font-weight:bold;font-size:17px;text-decoration:none;padding:13px 26px;border-radius:999px;">Get the Experience</a></p>
   ${p('<strong>It arrives in a minute.</strong> You buy on your phone or computer, your reader scans the code in the welcome email on their own device, and they’re aboard. No account, no app to install.')}
   ${p('<strong>Giving it for Christmas?</strong> It comes with a printable gift card, so it works right up to the last minute.', 'font-size:15px;background:#f1e7d6;padding:10px 12px;border-radius:8px;')}
@@ -75,8 +75,8 @@ export function newsEmail(leave, why = 'asked for the holiday offer') {
     '',
     'THE HOLIDAY SPECIALS',
     '',
-    '- Buy one, give one. Through December 31, every Experience ($24.99) comes with a second one to give, free, with its own gift card to print, email or text to anyone.',
-    '- The Full Boat bonus. Add $15 at checkout and it covers up to five readers, each with their own link, missions, badges and license. Brothers, sisters, cousins, the kid next door.',
+    '- Buy one, give one. Through December 31, every Experience ($9.99) comes with a second one to give, free, with its own gift card to print, email or text to anyone.',
+    '- The Full Boat bonus. Add $30 at checkout and it covers up to five readers, each with their own link, missions, badges and license. Brothers, sisters, cousins, the kid next door.',
     '',
     `Have a look: ${buy}`,
     '',
@@ -113,8 +113,8 @@ export function newsEmail(leave, why = 'asked for the holiday offer') {
   ${h('The holiday specials')}
   <table role="presentation" cellspacing="0" cellpadding="0" width="100%" style="background:#e3efe6;border-radius:10px;"><tr><td style="padding:14px 16px 4px;">
   <table role="presentation" cellspacing="0" cellpadding="0" width="100%">
-  ${item('Buy one, give one.', 'Through December 31, every Experience ($24.99) comes with a second one to give, free, with its own gift card to print, email or text to anyone.')}
-  ${item('The Full Boat bonus.', 'Add $15 at checkout and it covers up to five readers, each with their own link, missions, badges and license. Brothers, sisters, cousins, the kid next door.')}
+  ${item('Buy one, give one.', 'Through December 31, every Experience ($9.99) comes with a second one to give, free, with its own gift card to print, email or text to anyone.')}
+  ${item('The Full Boat bonus.', 'Add $30 at checkout and it covers up to five readers, each with their own link, missions, badges and license. Brothers, sisters, cousins, the kid next door.')}
   </table>
   </td></tr></table>
   <p style="margin:22px 0 20px;text-align:center;"><a href="${esc(buy)}" style="display:inline-block;background:#e8873a;color:#1f2a2e;font-family:Georgia,serif;font-weight:bold;font-size:17px;text-decoration:none;padding:13px 26px;border-radius:999px;">See what’s in it now</a></p>
@@ -144,7 +144,7 @@ export function offerEmail(leave) {
     'Reading and fishing are better together. The Full Crew Experience is $39.99 for up to five readers, each with their own link, missions, badges and license: brothers, sisters, cousins, friends.',
     '',
     `Build your crew: ${crewBuy}`,
-    `Or just one reader ($24.99): ${buy}`,
+    `Or just one reader ($9.99): ${buy}`,
     '',
     'Every reader’s link arrives instantly with its own printable gift card, so it works right up to Christmas Eve. Order by December 22 to have the cards under the tree.',
     '',
@@ -164,7 +164,7 @@ export function offerEmail(leave) {
   <h1 style="margin:0 0 18px;font-size:26px;line-height:1.2;color:#2f5d50;">Build your crew</h1>
   ${p('Reading and fishing are better together. The Full Crew Experience is <strong>$39.99</strong> for up to five readers, each with their own link, missions, badges and license: brothers, sisters, cousins, friends.')}
   <p style="margin:6px 0 10px;text-align:center;"><a href="${esc(crewBuy)}" style="display:inline-block;background:#e8873a;color:#1f2a2e;font-family:Georgia,serif;font-weight:bold;font-size:17px;text-decoration:none;padding:13px 26px;border-radius:999px;">Build your crew: $39.99</a></p>
-  <p style="margin:0 0 20px;text-align:center;font-size:15px;"><a href="${esc(buy)}" style="color:#2a7f8e;">Or just one reader, $24.99</a></p>
+  <p style="margin:0 0 20px;text-align:center;font-size:15px;"><a href="${esc(buy)}" style="color:#2a7f8e;">Or just one reader, $9.99</a></p>
   ${p('Every reader’s link arrives instantly with its own printable gift card, so it works right up to Christmas Eve. Order by <strong>December 22</strong> to have the cards under the tree.', 'font-size:15px;background:#f1e7d6;padding:10px 12px;border-radius:8px;')}
   ${p('<strong>What they get:</strong> the whole book, to read and to hear read aloud, chapter by chapter; 23 missions in the app and 23 field missions done for real, each signed off by a grown-up; a printable Field Journal; three badges; and an Assistant Fishing Guide license at the end.')}
   ${p('We’ll send one reminder before Christmas and nothing else.', 'font-size:15px;color:#4b5a60;')}

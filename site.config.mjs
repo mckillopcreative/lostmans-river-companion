@@ -35,7 +35,11 @@ export default {
   // typed, and no sales; the $24.99 link had sold before. This is the launch $24.99 link, switched
   // back on in Stripe with tax collection and adjustable quantity off. The $29.99 link
   // (https://buy.stripe.com/14A6oJ2Nl7lv4FV93G93y03) is still active for emails already sent.
-  checkout: { url: 'https://buy.stripe.com/28EaEZ73B49jegveo093y00', price: '$24.99', name: 'Lostman’s River: Fishing Guide Experience', open: true, opens: 'soon',
+  // 2026-12-09 (John: "Go 9.99. Include everything else and just take off the 24.99"): the same Payment Link now
+  // charges $9.99 (a new one-off price on the same Stripe product; the $24.99 price is off the link). Everything is
+  // still included. Pitched on the landing page as the whole audiobook and ebook. He also said no "AI voice" note:
+  // people can preview chapter 1, and a refund is given if asked.
+  checkout: { url: 'https://buy.stripe.com/28EaEZ73B49jegveo093y00', price: '$9.99', name: 'Lostman’s River: Fishing Guide Experience', open: true, opens: 'soon',
     // confirm sheet before Stripe (BuyConfirm.astro). It was off Nov 10–15 (19 Buy taps → 5 Continue
     // with it on, Nov 6–10); back on 2026-11-15 because it now carries the Full Boat toggle.
     confirmSheet: true,

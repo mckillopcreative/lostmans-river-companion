@@ -393,7 +393,7 @@ export default {
       });
       // the checkout hand-off from an ad click: tell Meta from the server too (worker/src/meta.js)
       if (body.h && !body.o && (name === 'buy_click' || name === 'confirm_go' || name === 'pair_click' || name === 'crew_click' || name === 'anglers_buy'))
-        ctx.waitUntil(reportCheckout(env, { ref: String(body.f || ''), eventId: String(body.e || ''), value: name === 'anglers_buy' ? 129 : name === 'crew_click' ? 39.99 : name === 'pair_click' ? 34.99 : 24.99, ip: request.headers.get('cf-connecting-ip') || '', ua: request.headers.get('user-agent') || '' }));
+        ctx.waitUntil(reportCheckout(env, { ref: String(body.f || ''), eventId: String(body.e || ''), value: name === 'anglers_buy' ? 129 : name === 'crew_click' ? 39.99 : name === 'pair_click' ? 34.99 : 9.99, ip: request.headers.get('cf-connecting-ip') || '', ua: request.headers.get('user-agent') || '' }));
       // a tap to Amazon from an ad click (2026-12-07): AddToCart to Meta from the server, same id as the pixel's
       if (body.h && !body.o && name === 'amazon_click')
         ctx.waitUntil(reportAmazonTap(env, { ref: String(body.f || ''), eventId: String(body.e || ''), label: clean(body.l), ip: request.headers.get('cf-connecting-ip') || '', ua: request.headers.get('user-agent') || '' }));
