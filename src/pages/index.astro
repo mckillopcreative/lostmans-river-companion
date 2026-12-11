@@ -88,7 +88,7 @@ const ld = [
     author: [{ '@type': 'Person', name: 'Linda McKillop' }, { '@type': 'Person', name: 'John McKillop' }],
     illustrator: { '@type': 'Person', name: 'Linda McKillop' },
     genre: ['Middle grade fiction', 'Adventure', 'Fishing'],
-    typicalAgeRange: '10-15',
+    typicalAgeRange: '10-',
     inLanguage: 'en',
     url: home,
     image: new URL('/social-share.jpg', Astro.site).toString(),
@@ -101,7 +101,7 @@ const ld = [
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: site.checkout.name,
-    description: 'The whole novel to read and hear read aloud, 23 missions and 23 real-world field missions, a printable Field Journal, chart and knot puzzles, and a printable Assistant Guide license. Ages 10 to 15.',
+    description: 'The whole novel to read and hear read aloud, 23 missions and 23 real-world field missions, a printable Field Journal, chart and knot puzzles, and a printable Assistant Guide license. Ages 10 and up.',
     brand: { '@type': 'Brand', name: 'Lostman’s River' },
     image: new URL('/social-share.jpg', Astro.site).toString(),
     offers: {
@@ -117,7 +117,7 @@ const ld = [
 
 <Base
   title={`${site.title}: an Everglades fishing adventure`}
-  description="An Everglades fishing adventure for readers 10 to 15 by Linda and John McKillop: the novel read aloud, real fishing skills and 23 missions. Chapter 1 free."
+  description="An Everglades fishing adventure for readers 10 and up by Linda and John McKillop: the novel read aloud, real fishing skills and 23 missions. Chapter 1 free."
   ads
   offer
   jsonLd={ld}
@@ -199,7 +199,7 @@ const ld = [
             </a>
           )}
         </p>
-        {site.reviews && <p class="small hero-rate">The novel is rated <strong>{site.reviews.rating}</strong> by {site.reviews.count} readers on Amazon · written for ages 10 to 15</p>}
+        {site.reviews && <p class="small hero-rate">The novel is rated <strong>{site.reviews.rating}</strong> by {site.reviews.count} readers on Amazon · written for ages 10 and up</p>}
         <p class="lede">
           In the novel, fifteen-year-old Matt spends a summer on a houseboat in the Everglades, learning to fish Lostman’s River: smugglers, snook, and one legendary tarpon. In the guide, those same fish each get a full-page illustration and a page of how to catch them yourself. First the story of how Matt fishes them, then how you can.
         </p>
