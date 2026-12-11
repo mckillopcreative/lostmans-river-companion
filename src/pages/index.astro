@@ -49,6 +49,7 @@ import site from '../../site.config.mjs';
 // The titled journal (GPT, Oct 13) with the untitled emblem as fallback.
 const journal = artImage('emblems', 'journal-titled') ?? artImage('emblems', 'emblem-about');
 const cover = coverImage();
+const pairPhoto = photoImages.get('books-pair.jpg') ?? null;
 const handMap = sketchImage('lostmans-river-hand-map.png')!;
 
 const pick = <T,>(ids: string[], map: Map<string, T>) => ids.map((id) => map.get(id)!).filter(Boolean);
@@ -156,6 +157,16 @@ const ld = [
           ))}
         </ul>
         <p class="pair-line">Two paperbacks made as a pair: the story, and the real fishing guide that goes with it.</p>
+        {/* John, 2026-12-10: "Use the best visual ... for the webpage top": his own photo of the two printed books. The
+             photo is one picture with two tap areas over it, split where the books meet; same Amazon labels as the
+             two flat covers it replaced (those stay below as the fallback if the photo file is ever missing). */}
+        {pairPhoto ? (
+          <div class="hero-photo">
+            <Image src={pairPhoto} alt="The two paperbacks side by side: the novel Escape to Lostman’s River and the fishing guide The Sportfish of Lostman’s River" widths={[420, 760, 1100, 1512]} sizes="(min-width: 900px) 560px, calc(100vw - 2rem)" loading="eager" fetchpriority="high" />
+            <a class="hp-novel" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero-cover" aria-label="The novel on Amazon"></a>
+            {site.sportfishUrl && <a class="hp-guide" href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero-cover:sportfish" aria-label="The fishing guide on Amazon"></a>}
+          </div>
+        ) : (
         <div class="hero-pair">
           {
             cover && (
@@ -172,6 +183,7 @@ const ld = [
             )
           }
         </div>
+        )}
         {/* John, 2026-12-09 (later): the "audiobook now, or the paperbacks on Amazon" line came out, since the thin
              pill under the headline already sells the audiobook and the line pushed these buttons down. The buttons
              say "Hook the ..." with the hook from the sticky button. */}
@@ -1001,6 +1013,37 @@ const ld = [
     height: auto;
     border-radius: 6px;
     box-shadow: 0 6px 18px rgb(20 30 25 / 0.28);
+  }
+  .hero-photo {
+    position: relative;
+    max-width: 560px;
+    margin: 0 0 1rem;
+    border-radius: 10px;
+    overflow: hidden;
+    line-height: 0;
+    box-shadow: 0 6px 18px rgb(20 30 25 / 0.22);
+  }
+  .hero-photo img {
+    width: 100%;
+    height: auto;
+  }
+  /* two tap areas over the photo, split where the books meet (about 45% across) */
+  .hero-photo a {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+  .hero-photo .hp-novel {
+    left: 0;
+    width: 45%;
+  }
+  .hero-photo .hp-guide {
+    left: 45%;
+    right: 0;
+  }
+  .hero-photo a:focus-visible {
+    outline: 3px solid var(--sunrise);
+    outline-offset: -3px;
   }
   .hero-btns {
     display: flex;
