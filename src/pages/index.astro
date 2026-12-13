@@ -269,6 +269,27 @@ const ld = [
     </div>
   </section>
 
+  <!-- ===== The novel's own Amazon card (John, 2026-12-13: "a version of this rectangle with the Lostman's River
+       paperback ... just underneath the what comes inside this novel rectangle"). Same card as the fishing guide's
+       below it. No price: Amazon moves its own. Taps are amazon_click "/:novel-card". ===== -->
+  {cover && (
+    <section class="j-anglers j-novel" id="novel">
+      <div class="wrap-wide">
+        <a class="ae-card sf-card sf-first" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:novel-card">
+          <Image src={cover} alt="Escape to Lostman’s River: the novel’s paperback cover" width={900} sizes="(min-width: 760px) 300px, calc(100vw - 4rem)" loading="lazy" />
+          <div class="ae-card-in">
+            <p class="eyebrow">On Amazon · the novel</p>
+            <h2>Escape to Lostman’s River</h2>
+            <p>Fifteen-year-old Matt Creek spends the summer after his father’s death as his uncle Dan’s assistant fishing guide in Chokoloskee, at the edge of the Everglades. There’s a legendary tarpon called Old Scarface, a seaplane that lands without lights, a houseboat, a storm, and a lot of snook.</p>
+            <p>Linda’s illustrations run through the book, and a code at every chapter opens that chapter’s page here.</p>
+            <p class="small">A paperback for readers 10 and up, grown-ups included</p>
+            <span class="btn btn-primary">See it on Amazon</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  )}
+
   <!-- ===== A look inside the fishing guide (the card John asked for on 2026-12-04 and its page carousel) ===== -->
   {
     site.sportfishUrl && (
@@ -1134,6 +1155,9 @@ const ld = [
   }
   .sf-card.sf-first {
     margin-top: 0;
+  }
+  .j-novel + .j-anglers {
+    padding-top: 1.1rem;
   }
   .j-exp .eyebrow {
     margin: 0;
