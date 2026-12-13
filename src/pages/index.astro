@@ -172,7 +172,8 @@ const ld = [
             </li>
           ))}
         </ul>}
-        <p class="pair-line">Two paperbacks made as a pair: the story, and the real fishing guide that goes with it.</p>
+        {/* 2026-12-13 (John): the "Two paperbacks made as a pair" line and the fishing-guide button came out of the hero;
+             only the main novel button stays. The guide keeps its own card further down. */}
         {/* John, 2026-12-10: "Use the best visual ... for the webpage top": his own photo of the two printed books. The
              photo is one picture with two tap areas over it, split where the books meet; same Amazon labels as the
              two flat covers it replaced (those stay below as the fallback if the photo file is ever missing). */}
@@ -211,12 +212,6 @@ const ld = [
             <svg class="hook-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9a4 4 0 0 0 8 0" /><path d="M20 12a2 2 0 1 0-4 0" /><circle cx="12" cy="3" r="1" /></svg>
             Hook the novel on Amazon
           </a>
-          {site.sportfishUrl && (
-            <a class="btn btn-white" href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero:sportfish">
-              <svg class="hook-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9a4 4 0 0 0 8 0" /><path d="M20 12a2 2 0 1 0-4 0" /><circle cx="12" cy="3" r="1" /></svg>
-              Hook the fishing guide on Amazon
-            </a>
-          )}
         </p>
         {site.reviews && <p class="small hero-rate">The novel is rated <strong>{site.reviews.rating}</strong> by {site.reviews.count} readers on Amazon · written for ages 10 and up</p>}
         <p class="lede">
