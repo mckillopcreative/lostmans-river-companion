@@ -213,9 +213,18 @@ const ld = [
             Hook the novel on Amazon
           </a>
         </p>
+        {/* 2026-12-13 (John): "I didn't like the language that suggested that they needed to go together" — a buyer may
+            skip the novel if they think it needs the guide. Each book stands alone; the guide is an optional extra for
+            anglers. Taps: amazon_click "/:hero:sportfish". */}
+        {site.sportfishUrl && (
+          <p class="small hero-alone">
+            A complete story on its own. For anglers, there’s also a companion fishing guide, sold separately:{' '}
+            <a href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero:sportfish">see it on Amazon →</a>
+          </p>
+        )}
         {site.reviews && <p class="small hero-rate">The novel is rated <strong>{site.reviews.rating}</strong> by {site.reviews.count} readers on Amazon · written for ages 10 and up</p>}
         <p class="lede">
-          In the novel, fifteen-year-old Matt spends a summer on a houseboat in the Everglades, learning to fish Lostman’s River: smugglers, snook, and one legendary tarpon. In the guide, those same fish each get a full-page illustration and a page of how to catch them yourself. First the story of how Matt fishes them, then how you can.
+          In the novel, fifteen-year-old Matt spends a summer on a houseboat in the Everglades, learning to fish Lostman’s River: smugglers, snook, and one legendary tarpon. If you’d like to catch those fish yourself, the companion guide gives each one a full-page illustration and a page on how to fish for it. Each book stands on its own.
         </p>
         <!-- adults read it too: the Amazon reviews and the ad comments say so (John, 2026-11-14) -->
         <p class="grown-line hand">Not just for kids. Grown-ups who fish get hooked too.</p>
@@ -281,7 +290,7 @@ const ld = [
             <h2>Escape to Lostman’s River</h2>
             <p>Fifteen-year-old Matt Creek spends the summer after his father’s death as his uncle Dan’s assistant fishing guide in Chokoloskee, at the edge of the Everglades. There’s a legendary tarpon called Old Scarface, a seaplane that lands without lights, a houseboat, a storm, and a lot of snook.</p>
             <p>Linda’s illustrations run through the book, and a code at every chapter opens that chapter’s page here.</p>
-            <p class="small">A paperback for readers 10 and up, grown-ups included</p>
+            <p class="small">A paperback for readers 10 and up, grown-ups included · a complete story on its own</p>
             <span class="btn btn-primary">See it on Amazon</span>
           </div>
         </a>
@@ -303,7 +312,7 @@ const ld = [
                 <p class="eyebrow">On Amazon · the companion fishing guide</p>
                 <h2>The Sportfish of Lostman’s River</h2>
                 <p>The great fish of South Florida, from the mangrove creeks to the Gulf Stream. Each one gets a full-page illustration and a page of its own: how to tell it apart, how it fights, and the tackle, bait, and months for it. Scan a fish with a phone and Uncle Dan tells its story.</p>
-                <p class="small">A big, full-color paperback, 8.25 by 11 inches</p>
+                <p class="small">A big, full-color paperback, 8.25 by 11 inches · works on its own, no novel needed</p>
                 <span class="btn btn-primary">See it on Amazon</span>
               </div>
               {/* John, 2026-12-06: "a rotating carousel of images from that book". Five spreads drawn from the book's
@@ -343,7 +352,7 @@ const ld = [
             <a class="hp-novel" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:pair-photo" aria-label="The novel on Amazon"></a>
             {site.sportfishUrl && <a class="hp-guide" href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/:pair-photo:sportfish" aria-label="The fishing guide on Amazon"></a>}
           </div>
-          <figcaption class="small">The two paperbacks, side by side. Tap either one to see it on Amazon.</figcaption>
+          <figcaption class="small">The two paperbacks. Each one stands on its own; tap either to see it on Amazon.</figcaption>
         </figure>
       )}
       <AuthorsCard compact />
@@ -1154,6 +1163,11 @@ const ld = [
   }
   .sf-card.sf-first {
     margin-top: 0;
+  }
+  .hero-alone {
+    margin: 0.55rem 0 0.4rem;
+    color: var(--ink-soft);
+    text-wrap: pretty;
   }
   .j-novel + .j-anglers {
     padding-top: 1.1rem;
