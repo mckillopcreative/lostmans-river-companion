@@ -52,6 +52,8 @@ const cover = coverImage();
 const pairPhoto = photoImages.get('books-pair.jpg') ?? null;
 // the houseboat at dusk: the page's top picture until 2026-12-07, back on top 2026-12-12 (John)
 const housePainting = artImage('tiles', 'app-hero');
+// the thin "Audiobook $9.99" pill under the headline: off 2026-12-13 until paperbacks can no longer arrive by Christmas (John)
+const showAudioPill = false;
 const handMap = sketchImage('lostmans-river-hand-map.png')!;
 
 const pick = <T,>(ids: string[], map: Map<string, T>) => ids.map((id) => map.get(id)!).filter(Boolean);
@@ -149,8 +151,10 @@ const ld = [
         <p class="eyebrow">One of Joelbooks’ Top 8 adventure novels for teens</p>
         <h1>Reading and fishing are better together.</h1>
         {/* 2026-12-09 (John): "make an audiobook $9.99 thin button directly under the page heading". A Buy link like the
-            others; taps are buy_click "/:top". */}
-        {isOpen && (
+            others; taps are buy_click "/:top".
+            2026-12-13 (John): "Take out: Audiobook $9.99 ... We'll add that back after shipping not possible". Hidden
+            until then; set showAudioPill back to true to restore it. */}
+        {showAudioPill && isOpen && (
           <p class="hero-audio">
             <a class="audio-pill" href={buyHref} rel="noopener" data-track={buyTrack} data-track-page="/:top">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5.5A1.5 1.5 0 0 1 4 18.5V14zM20 14h-3v6h1.5a1.5 1.5 0 0 0 1.5-1.5V14z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
