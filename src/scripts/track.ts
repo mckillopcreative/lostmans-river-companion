@@ -162,7 +162,12 @@ export function bindClicks() {
       if (dp && !context().own) {
         const m = /^https:\/\/www\.amazon\.com\/dp\/([A-Z0-9]{10})(?:[/?#]|$)/.exec(dp.href);
         const t = m ? AMAZON_TAGS[m[1]] : undefined;
-        if (m && t && !dp.href.includes('maas=')) dp.href = `https://www.amazon.com/dp/${m[1]}?maas=maas_adg_${adClickRef() ? (adClickIsSfl() ? t.sfl : t.meta) : t.site}_afap_abs&ref_=aa_maas&tag=maas`;
+        // Found 2026-12-14: about half of ad visitors arrive with no fbclid (Meta leaves it off for some phones), so they
+        // got the "other visitors" tag and their orders looked like non-ad orders. Without an fbclid, the campaign code
+        // decides: every ad's code starts "lr-", and the South Florida ad's ends "-sfl".
+        const code = context().src;
+        const which = adClickRef() ? (adClickIsSfl() ? t?.sfl : t?.meta) : /^lr-/.test(code) ? (/-sfl$/.test(code) ? t?.sfl : t?.meta) : t?.site;
+        if (m && t && !dp.href.includes('maas=')) dp.href = `https://www.amazon.com/dp/${m[1]}?maas=maas_adg_${which}_afap_abs&ref_=aa_maas&tag=maas`;
       }
       const el = (e.target as Element | null)?.closest<HTMLElement>('[data-track]');
       if (!el) {
