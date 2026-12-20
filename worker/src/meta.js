@@ -47,7 +47,7 @@ export async function reportCheckout(env, { ref, eventId, value = 14.99, ip, ua 
         action_source: 'website',
         event_source_url: 'https://lostmansriver.com/',
         user_data,
-        custom_data: { value: [129, 39.99, 34.99, 29.99, 24.99, 9.99].includes(value) ? value : 9.99, currency: 'USD', content_name: value === 39.99 ? 'Lostman’s River: Full Crew Experience' : 'Lostman’s River: Fishing Guide Experience', content_type: 'product' },
+        custom_data: { value: [129, 39.99, 34.99, 29.99, 24.99, 14.99, 9.99].includes(value) ? value : 14.99, currency: 'USD', content_name: value === 39.99 ? 'Lostman’s River: Full Crew Experience' : 'Lostman’s River: Fishing Guide Experience', content_type: 'product' },
       },
     ],
   };

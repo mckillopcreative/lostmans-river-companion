@@ -177,7 +177,8 @@ const ld = [
               <li>The companion fishing guide, <em>The Sportfish of Lostman’s River</em></li>
               <li>Guide School, the games and puzzles, and {chapters.length} missions</li>
             </ul>
-            <p class="gift-bogo"><strong>Buy one, gift one:</strong> a second copy to give, free, with its own gift card. Through {site.checkout.bogo?.through ?? 'December 31'}.</p>
+            {/* data-bogo-until: BuyConfirm.astro takes this line off the page after the offer's end date */}
+            {site.checkout.bogo && <p class="gift-bogo" data-bogo-until={site.checkout.bogo.until}><strong>Buy one, gift one:</strong> a second copy to give, free, with its own gift card. Through {site.checkout.bogo.through}.</p>}
             <p class="gift-go"><a class="btn btn-primary" href={buyHref} rel="noopener" data-track={buyTrack} data-track-page="/:gift">Give it for Christmas · {site.checkout.price}</a></p>
             <p class="small gift-note">Opens the minute you buy, by email and on screen · 30-day refund</p>
           </div>
