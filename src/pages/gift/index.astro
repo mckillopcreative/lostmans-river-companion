@@ -100,7 +100,7 @@ const hero = artImage('tiles', 'app-hero');
   .gift-form {
     display: grid;
     gap: 0.6rem;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     margin: 1rem 0;
   }
   .gift-form label {
@@ -113,6 +113,9 @@ const hero = artImage('tiles', 'app-hero');
     grid-column: 1 / -1;
   }
   .gift-form input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     min-height: 44px;
     padding: 0.45rem 0.7rem;
     border: 1.5px solid var(--oyster);
