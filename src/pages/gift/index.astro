@@ -38,7 +38,7 @@ const hero = artImage('tiles', 'app-hero');
     <div class="gc-inner">
       {lettering ? <Image class="gc-title" src={lettering} alt="Summer Fishing Guide Experience" width={900} loading="eager" /> : <h2>Summer Fishing Guide Experience</h2>}
       <p class="gc-to hand">To <span id="c-to">________________</span></p>
-      <p class="gc-line">A summer as an assistant fishing guide in the Florida Everglades: the novel <em>Escape to Lostman’s River</em> read aloud, 23 missions, real fishing skills, and a license to earn.</p>
+      <p class="gc-line">A summer as an assistant fishing guide in the Florida Everglades: the novel <em>Escape to Lostman’s River</em> to read and to hear, the companion fishing guide <em>The Sportfish of Lostman’s River</em>, 23 missions, real fishing skills, and a license to earn.</p>
       <p class="gc-note hand" id="c-note" hidden></p>
       <div class="gc-row">
         <img class="gc-qr" id="c-qr" alt="QR code that opens the Experience" width="190" height="190" />
@@ -74,7 +74,7 @@ const hero = artImage('tiles', 'app-hero');
         $('c-note').textContent = note ? `“${note}”` : '';
         $('c-note').hidden = !note;
         // the same gift as a message, written for the person receiving it
-        const msg = `${to ? to + ', here' : 'Here'}’s a gift${from ? ' from ' + from : ''}: a summer as an assistant fishing guide in the Florida Everglades. It’s the novel Escape to Lostman’s River to read and hear, with missions, fishing lessons and a guide license to earn. Open this on your tablet or phone to start: ${startLink(key)}${note ? '\n\n' + note : ''}`;
+        const msg = `${to ? to + ', here' : 'Here'}’s a gift${from ? ' from ' + from : ''}: a summer as an assistant fishing guide in the Florida Everglades. It’s the novel Escape to Lostman’s River to read and hear, the companion fishing guide, missions, fishing lessons, and a guide license to earn. Open this on your tablet or phone to start: ${startLink(key)}${note ? '\n\n' + note : ''}`;
         ($('g-mail') as HTMLAnchorElement).href = `mailto:?subject=${encodeURIComponent('A gift for you: a summer at Lostman’s River')}&body=${encodeURIComponent(msg)}`;
         ($('g-sms') as HTMLAnchorElement).href = `sms:?&body=${encodeURIComponent(msg)}`;
         $('g-copy').dataset.msg = msg;
