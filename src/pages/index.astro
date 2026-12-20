@@ -42,6 +42,7 @@ import { artImage, sketchImage, coverImage, photoImages } from '@lib/images';
 import { url } from '@lib/url';
 // John and Linda, for the hero byline (2026-11-12)
 const authorsPhoto = photoImages.get('authors.jpg') ?? null;
+const thenPhoto = photoImages.get('john-and-linda-then.jpg') ?? null;
 import { buyHref, buyTrack, isOpen } from '@lib/buy';
 import { ways as wayList } from '@lib/ways';
 import site from '../../site.config.mjs';
@@ -173,7 +174,7 @@ const ld = [
         {showGiftBox && isOpen && (
           <div class="gift-box">
             <p class="gift-eyebrow hand">A stocking stuffer that arrives today</p>
-            <p class="gift-title">The digital edition · <strong>{site.checkout.price}</strong></p>
+            <p class="gift-title">The audio/digital edition · <strong>{site.checkout.price}</strong></p>
             <ul class="gift-list">
               <li>The novel, to read and to hear: the whole audiobook</li>
               <li>The companion fishing guide, <em>The Sportfish of Lostman’s River</em></li>
@@ -191,6 +192,25 @@ const ld = [
           <blockquote>{topReview.text}</blockquote>
           <figcaption class="small">{topReview.who}, on Amazon · {topReview.date}{site.reviews && <> · <a href={site.reviews.url} rel="noopener">more reviews →</a></>}</figcaption>
         </figure>
+        {/* John, 2026-12-20: the mother-and-son story "should be more emphasized and closer to the top". The then and now
+            snapshots as in the lr-motherson ad, real family photos, never redrawn. The whole strip jumps to the authors'
+            card below; taps are landing_click "section:authors". */}
+        {authorsPhoto && thenPhoto && (
+          <a class="ms-strip" href="#authors">
+            <span class="ms-photos">
+              <span class="ms-pol ms-then">
+                <Image src={thenPhoto} alt="John as a boy with his mother Linda" width={300} height={300} loading="lazy" />
+                <span class="hand">then</span>
+              </span>
+              <span class="ms-pol ms-now">
+                <Image src={authorsPhoto} alt="John and Linda McKillop today" width={300} height={300} loading="lazy" />
+                <span class="hand">now</span>
+              </span>
+            </span>
+            <span class="ms-head">A mother and son wrote this adventure together.</span>
+            <span class="small ms-sub">Linda and John McKillop. Linda drew every picture in the book. <span class="ms-more">Our story →</span></span>
+          </a>
+        )}
         {/* the four things a reader does (John, 2026-12-08: "this icon section is important ... under reading and fishing are better together") */}
         {!housePainting && <ul class="hero-ways" aria-label="What a reader does">
           {wayList.map((w) => (
@@ -278,7 +298,7 @@ const ld = [
             others; taps are buy_click "/:hear". */}
         {isOpen && (
           <p class="hear-buy">
-            <a class="btn btn-white" href={buyHref} rel="noopener" data-track={buyTrack} data-track-page="/:hear">Get the digital edition · {site.checkout.price}</a>
+            <a class="btn btn-white" href={buyHref} rel="noopener" data-track={buyTrack} data-track-page="/:hear">Get the audio/digital edition · {site.checkout.price}</a>
             <span class="small">The audiobook, the ebook, and the fishing guide · opens the minute you buy · 30-day refund</span>
           </p>
         )}
@@ -378,7 +398,7 @@ const ld = [
   }
 
   <!-- ===== Who made it: John and Linda, then and now ===== -->
-  <section class="j-authors">
+  <section class="j-authors" id="authors">
     <div class="wrap-wide">
       {/* the real printed pair (John's photo, 2026-12-10), the hero's top picture until 2026-12-12. Taps: amazon_click
           "/:pair-photo" and "/:pair-photo:sportfish". */}
@@ -1216,6 +1236,17 @@ const ld = [
   .top-review blockquote{margin:0 0 .4rem;font-style:normal}
   .top-review figcaption{color:var(--ink-soft)}
   .sf-review{margin:.7rem 0 .9rem;color:var(--ink)}
+  /* the mother-and-son strip under the top review (2026-12-20) */
+  .ms-strip{display:block;margin:0 0 1.2rem;padding:1rem 1rem .9rem;border-radius:14px;background:#14233a;color:#f6efe2;text-align:center;text-decoration:none}
+  .ms-photos{display:flex;justify-content:center;gap:.9rem;margin:0 0 .75rem}
+  .ms-pol{display:block;width:min(42%,170px);padding:6px 6px 2px;background:#fffdf7;box-shadow:0 4px 12px rgb(0 0 0 / .35)}
+  .ms-then{transform:rotate(-3deg)}
+  .ms-now{transform:rotate(2.5deg)}
+  .ms-pol img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+  .ms-pol .hand{display:block;color:#3c5a4e;font-size:1.15rem;line-height:1.5}
+  .ms-head{display:block;font-family:var(--font-display, Georgia, serif);font-size:1.35rem;line-height:1.2;font-weight:700;color:#fffaf0;text-wrap:balance}
+  .ms-sub{display:block;margin-top:.35rem;color:#e7dcc6}
+  .ms-more{color:#f2b36b;font-weight:700;white-space:nowrap}
   .paper-lead{margin:.2rem 0 .3rem;color:var(--ink-soft)}
   .hero-alone {
     margin: 0.55rem 0 0.4rem;
