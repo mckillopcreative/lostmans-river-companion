@@ -31,7 +31,7 @@ export function srcFrom(ref) {
 /** "Started checkout" from the server, for a Buy hand-off that began with a Meta ad click. Sent:
  *  the event, the price, the ad click, the device's IP address and browser string (Meta's
  *  matching fields). No email, nothing about the reader. Same event id as the browser pixel. */
-export async function reportCheckout(env, { ref, eventId, value = 9.99, ip, ua }) {
+export async function reportCheckout(env, { ref, eventId, value = 14.99, ip, ua }) {
   if (!env.META_DATASET_ID || !env.META_CAPI_TOKEN) return { sent: false, why: 'not configured' };
   const fbc = fbcFrom(ref);
   if (!fbc || !/^ic_[a-z0-9_]{6,40}$/.test(eventId || '')) return { sent: false, why: 'not from an ad' };

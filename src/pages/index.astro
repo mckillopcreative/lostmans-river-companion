@@ -54,6 +54,11 @@ const pairPhoto = photoImages.get('books-pair.jpg') ?? null;
 const housePainting = artImage('tiles', 'app-hero');
 // the thin "Audiobook $9.99" pill under the headline: off 2026-12-13 until paperbacks can no longer arrive by Christmas (John)
 const showAudioPill = false;
+// the stocking-stuffer box under the headline (John, 2026-12-20: "$14.99 with a buy one gift one stocking stuffer,
+// audio/digital edition"). Set false after Christmas. Taps: buy_click "/:gift".
+const showGiftBox = true;
+// the newest verified Amazon review, quoted whole at the top (John sent the screenshot, 2026-12-20)
+const topReview = { title: 'Really great read....!', text: 'This book was really enjoyable. Growing up here in Naples, we’ve done a lot of fishing down in the 10,000 islands and chokoloskee.. a fun story with good plot twists and enjoyable for anyone who’s into fishing, and the outdoors.', who: 'DThor35', date: 'November 17, 2026' };
 const handMap = sketchImage('lostmans-river-hand-map.png')!;
 
 const pick = <T,>(ids: string[], map: Map<string, T>) => ids.map((id) => map.get(id)!).filter(Boolean);
@@ -163,6 +168,26 @@ const ld = [
             </a>
           </p>
         )}
+        {showGiftBox && isOpen && (
+          <div class="gift-box">
+            <p class="gift-eyebrow hand">A stocking stuffer that arrives today</p>
+            <p class="gift-title">The digital edition · <strong>{site.checkout.price}</strong></p>
+            <ul class="gift-list">
+              <li>The novel, to read and to hear: the whole audiobook</li>
+              <li>The companion fishing guide, <em>The Sportfish of Lostman’s River</em></li>
+              <li>Guide School, the games and puzzles, and {chapters.length} missions</li>
+            </ul>
+            <p class="gift-bogo"><strong>Buy one, gift one:</strong> a second copy to give, free, with its own gift card. Through {site.checkout.bogo?.through ?? 'December 31'}.</p>
+            <p class="gift-go"><a class="btn btn-primary" href={buyHref} rel="noopener" data-track={buyTrack} data-track-page="/:gift">Give it for Christmas · {site.checkout.price}</a></p>
+            <p class="small gift-note">Opens the minute you buy, by email and on screen · 30-day refund</p>
+          </div>
+        )}
+        <figure class="top-review">
+          <p class="tr-stars" aria-label="5 out of 5 stars">★★★★★ <span class="tr-verified">Verified Purchase</span></p>
+          <p class="tr-title">{topReview.title}</p>
+          <blockquote>{topReview.text}</blockquote>
+          <figcaption class="small">{topReview.who}, on Amazon · {topReview.date}{site.reviews && <> · <a href={site.reviews.url} rel="noopener">more reviews →</a></>}</figcaption>
+        </figure>
         {/* the four things a reader does (John, 2026-12-08: "this icon section is important ... under reading and fishing are better together") */}
         {!housePainting && <ul class="hero-ways" aria-label="What a reader does">
           {wayList.map((w) => (
@@ -207,8 +232,9 @@ const ld = [
         {/* John, 2026-12-09 (later): the "audiobook now, or the paperbacks on Amazon" line came out, since the thin
              pill under the headline already sells the audiobook and the line pushed these buttons down. The buttons
              say "Hook the ..." with the hook from the sticky button. */}
+        {showGiftBox && <p class="small paper-lead">Prefer a paperback? Christmas delivery isn’t guaranteed now, but it’s on Amazon:</p>}
         <p class="hero-btns">
-          <a class="btn btn-primary" href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero">
+          <a class:list={['btn', showGiftBox ? 'btn-white' : 'btn-primary']} href={site.buyUrl} rel="noopener" data-track="amazon_click" data-track-page="/:hero">
             <svg class="hook-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9a4 4 0 0 0 8 0" /><path d="M20 12a2 2 0 1 0-4 0" /><circle cx="12" cy="3" r="1" /></svg>
             Hook the novel on Amazon
           </a>
@@ -249,8 +275,8 @@ const ld = [
             others; taps are buy_click "/:hear". */}
         {isOpen && (
           <p class="hear-buy">
-            <a class="btn btn-white" href={buyHref} rel="noopener" data-track={buyTrack} data-track-page="/:hear">Get the whole audiobook and ebook · {site.checkout.price}</a>
-            <span class="small">Opens the minute you buy · 30-day refund</span>
+            <a class="btn btn-white" href={buyHref} rel="noopener" data-track={buyTrack} data-track-page="/:hear">Get the digital edition · {site.checkout.price}</a>
+            <span class="small">The audiobook, the ebook, and the fishing guide · opens the minute you buy · 30-day refund</span>
           </p>
         )}
         <p class="small try-note">
@@ -1164,6 +1190,21 @@ const ld = [
   .sf-card.sf-first {
     margin-top: 0;
   }
+.gift-box{margin:1rem 0 1.1rem;padding:1rem 1.1rem 1.05rem;border-radius:14px;background:#fff8ec;border:2px solid var(--accent, #e8873a);box-shadow:0 6px 18px rgb(0 0 0 / .08)}
+  .gift-eyebrow{margin:0;font-size:1.35rem;color:var(--accent-ink, #b4532a)}
+  .gift-title{margin:.1rem 0 .5rem;font-size:1.25rem}
+  .gift-list{margin:0 0 .6rem;padding-left:1.15rem}
+  .gift-list li{margin:.15rem 0}
+  .gift-bogo{margin:0 0 .75rem}
+  .gift-go{margin:0 0 .35rem}
+  .gift-note{margin:0;color:var(--ink-soft)}
+  .top-review{margin:0 0 1.1rem;padding:.85rem 1rem;border-radius:12px;background:var(--paper-2, #f4ecdd)}
+  .tr-stars{margin:0;color:#e8873a;letter-spacing:.08em}
+  .tr-verified{color:#b4532a;font-weight:700;letter-spacing:0;font-size:.9rem;margin-left:.3rem}
+  .tr-title{margin:.2rem 0 .25rem;font-weight:700}
+  .top-review blockquote{margin:0 0 .4rem;font-style:normal}
+  .top-review figcaption{color:var(--ink-soft)}
+  .paper-lead{margin:.2rem 0 .3rem;color:var(--ink-soft)}
   .hero-alone {
     margin: 0.55rem 0 0.4rem;
     color: var(--ink-soft);

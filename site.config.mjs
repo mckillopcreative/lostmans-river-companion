@@ -39,7 +39,9 @@ export default {
   // charges $9.99 (a new one-off price on the same Stripe product; the $24.99 price is off the link). Everything is
   // still included. Pitched on the landing page as the whole audiobook and ebook. He also said no "AI voice" note:
   // people can preview chapter 1, and a refund is given if asked.
-  checkout: { url: 'https://buy.stripe.com/28EaEZ73B49jegveo093y00', price: '$9.99', name: 'Lostman’s River: Fishing Guide Experience', open: true, opens: 'soon',
+  // 2026-12-20 (John): $14.99, "a buy one gift one stocking stuffer, audio/digital edition" ($9.99 was too cheap for
+  // a gift, $24.99 too dear); the fishing guide's digital copy now comes with it. Same Stripe link, new $14.99 price.
+  checkout: { url: 'https://buy.stripe.com/28EaEZ73B49jegveo093y00', price: '$14.99', name: 'Lostman’s River: Fishing Guide Experience', open: true, opens: 'soon',
     // confirm sheet before Stripe (BuyConfirm.astro). It was off Nov 10–15 (19 Buy taps → 5 Continue
     // with it on, Nov 6–10); back on 2026-11-15 because it now carries the Full Boat toggle.
     confirmSheet: true,
