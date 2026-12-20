@@ -58,6 +58,8 @@ const showAudioPill = false;
 // audio/digital edition"). Set false after Christmas. Taps: buy_click "/:gift".
 const showGiftBox = true;
 // the newest verified Amazon review, quoted whole at the top (John sent the screenshot, 2026-12-20)
+// the fishing guide's first verified Amazon review, on its card (John sent the screenshot, 2026-12-20)
+const guideReview = { title: 'Fish!', text: 'Beautiful book! I grew up there. Good info too. Great art. Very nice book for any angler.', who: 'MarkDH', date: 'December 16, 2026' };
 const topReview = { title: 'Really great read....!', text: 'This book was really enjoyable. Growing up here in Naples, we’ve done a lot of fishing down in the 10,000 islands and chokoloskee.. a fun story with good plot twists and enjoyable for anyone who’s into fishing, and the outdoors.', who: 'DThor35', date: 'November 17, 2026' };
 const handMap = sketchImage('lostmans-river-hand-map.png')!;
 
@@ -340,6 +342,14 @@ const ld = [
                 <h2>The Sportfish of Lostman’s River</h2>
                 <p>The great fish of South Florida, from the mangrove creeks to the Gulf Stream. Each one gets a full-page illustration and a page of its own: how to tell it apart, how it fights, and the tackle, bait, and months for it. Scan a fish with a phone and Uncle Dan tells its story.</p>
                 <p class="small">A big, full-color paperback, 8.25 by 11 inches · works on its own, no novel needed</p>
+                {/* the guide's first verified Amazon review, quoted whole (John sent the screenshot, 2026-12-20). No link
+                    inside: the whole card is already a link. */}
+                <figure class="top-review sf-review">
+                  <p class="tr-stars" aria-label="5 out of 5 stars">★★★★★ <span class="tr-verified">Verified Purchase</span></p>
+                  <p class="tr-title">{guideReview.title}</p>
+                  <blockquote>{guideReview.text}</blockquote>
+                  <figcaption class="small">{guideReview.who}, on Amazon · {guideReview.date}</figcaption>
+                </figure>
                 <span class="btn btn-primary">See it on Amazon</span>
               </div>
               {/* John, 2026-12-06: "a rotating carousel of images from that book". Five spreads drawn from the book's
@@ -1205,6 +1215,7 @@ const ld = [
   .tr-title{margin:.2rem 0 .25rem;font-weight:700}
   .top-review blockquote{margin:0 0 .4rem;font-style:normal}
   .top-review figcaption{color:var(--ink-soft)}
+  .sf-review{margin:.7rem 0 .9rem;color:var(--ink)}
   .paper-lead{margin:.2rem 0 .3rem;color:var(--ink-soft)}
   .hero-alone {
     margin: 0.55rem 0 0.4rem;
