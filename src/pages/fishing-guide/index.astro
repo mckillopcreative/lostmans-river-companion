@@ -1,0 +1,68 @@
+---
+// /fishing-guide/: the companion fishing guide, The Sportfish of Lostman's River, as a digital copy that comes with
+// the Experience (John, 2026-12-20: "offer the second book inside the digital"). Key holders get the PDF from the
+// Worker (GET /guide/:key/sportfish-of-lostmans-river.pdf, from R2); everyone else sees a few pages, the way to get
+// it with the Experience, and the paperback on Amazon. The five spreads are the same ones as the home page's card.
+import Base from '@layouts/Base.astro';
+import { url } from '@lib/url';
+import { buyHref, buyTrack, buyLabel } from '@lib/buy';
+import site from '../../../site.config.mjs';
+
+const spreads = [
+  ['tarpon', 'tarpon'],
+  ['snook', 'snook'],
+  ['redfish', 'redfish'],
+  ['sailfish', 'sailfish'],
+  ['mahi', 'mahi-mahi'],
+];
+---
+<Base title="The Sportfish of Lostman’s River: the fishing guide" description="The companion fishing guide to Escape to Lostman’s River: a full-page illustration of each fish and a page on how to catch it. Comes with the Experience as a digital copy.">
+  <section class="wrap fg">
+    <p class="eyebrow">The companion fishing guide</p>
+    <h1>The Sportfish of Lostman’s River</h1>
+    <img class="fg-cover" src={url('/sportfish-cover.jpg')} alt="The Sportfish of Lostman’s River: the cover, a leaping tarpon at sunset" width="900" height="1208" loading="eager" decoding="async" />
+    <p class="lede">A full-page illustration of each fish, and a page on how to catch it: where it lives, what it eats, the tackle, and the best months. From the authors of <em>Escape to Lostman’s River</em>.</p>
+
+    <div id="fg-have" class="fg-box" hidden>
+      <p><strong>Your digital copy is ready.</strong> It opens as a PDF. Read it on a phone or tablet, or print the pages you want in the boat.</p>
+      <p><a id="fg-pdf" class="btn btn-primary" href="#" rel="noopener" target="_blank">Open the fishing guide (PDF)</a></p>
+    </div>
+
+    <div id="fg-get" class="fg-box">
+      <p><strong>The digital copy comes with the Experience</strong>, along with the novel to read and hear, Guide School, the games, and the rest.</p>
+      <p><a class="btn btn-primary" href={buyHref} rel="noopener" data-track={buyTrack} data-track-page="/fishing-guide/">{buyLabel}</a></p>
+      {site.sportfishUrl && <p class="small">Prefer paper? <a href={site.sportfishUrl} rel="noopener" data-track="amazon_click" data-track-page="/fishing-guide/:sportfish">The paperback is on Amazon →</a></p>}
+    </div>
+
+    <h2 class="fg-h">A look inside</h2>
+    <div class="fg-spreads">
+      {spreads.map(([id, name]) => (
+        <img src={url(`/sportfish/${id}.jpg`)} alt={`Two facing pages from the book: a full-page illustration of ${name}, and its page of facts, tackle, and months`} width="1280" height="853" loading="lazy" decoding="async" />
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .fg { padding-block: 1.5rem 3rem; }
+  .fg-cover { display: block; width: min(320px, 70%); height: auto; margin: 1rem auto 1.25rem; border-radius: 6px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.18); }
+  .fg-box { margin: 1.25rem 0; padding: 1rem 1.1rem; border-radius: 12px; background: var(--paper-2, #f1e7d6); }
+  .fg-box p { margin: 0 0 .75rem; }
+  .fg-box p:last-child { margin-bottom: 0; }
+  .fg-h { margin-top: 2rem; }
+  .fg-spreads { display: grid; gap: .9rem; }
+  .fg-spreads img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); }
+</style>
+
+<script>
+  import { API, getKey } from '../../scripts/access';
+  import { track } from '../../scripts/track';
+  const key = getKey();
+  if (key) {
+    const a = document.getElementById('fg-pdf') as HTMLAnchorElement;
+    a.href = `${API}/guide/${key}/sportfish-of-lostmans-river.pdf`;
+    a.addEventListener('click', () => track('guide_pdf', { page: 'sportfish' }));
+    document.getElementById('fg-have')!.hidden = false;
+    document.getElementById('fg-get')!.hidden = true;
+  }
+</script>

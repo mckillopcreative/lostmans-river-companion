@@ -711,6 +711,16 @@ export default {
       return new Response(obj.body, { headers: { 'content-type': 'application/pdf', 'content-length': String(obj.size), 'content-disposition': 'inline; filename="Matts-Fishing-Journal.pdf"', 'cache-control': 'private, max-age=3600', ...cors } });
     }
 
+    // ---- the fishing guide, The Sportfish of Lostman's River, as a digital copy for key holders (John, 2026-12-20:
+    // "offer the second book inside the digital"). Made by scratchpad guide-digital/build.mjs from the KDP regular
+    // edition, kept in R2 at guide/sportfish-of-lostmans-river.pdf. ----
+    if ((m = /^\/guide\/([A-Za-z0-9]+)\/sportfish-of-lostmans-river\.pdf$/.exec(path))) {
+      if (!(await getKey(env, m[1]))) return new Response('not found', { status: 404, headers: cors });
+      const obj = await env.AUDIO?.get('guide/sportfish-of-lostmans-river.pdf');
+      if (!obj) return new Response('not ready yet', { status: 503, headers: cors });
+      return new Response(obj.body, { headers: { 'content-type': 'application/pdf', 'content-length': String(obj.size), 'content-disposition': 'inline; filename="The-Sportfish-of-Lostmans-River.pdf"', 'cache-control': 'private, max-age=3600', ...cors } });
+    }
+
     // ---- the book's text, chapters 2–23, for key holders from READER_OPENS ----
     if ((m = /^\/text\/([A-Za-z0-9]+)\/(ch-(?:0[2-9]|1\d|2[0-3])\.json)$/.exec(path))) {
       if (!(await getKey(env, m[1]))) return json({ ok: false }, 404, cors);

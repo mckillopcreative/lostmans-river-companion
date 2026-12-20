@@ -69,7 +69,7 @@ export const EVENTS = {
   keeper_finish: { label: 'level', value: 'score' }, // Keeper or Release? (Guide School, 2026-11-16): a level of eight fish finished
   manual_play: { label: 'lesson' }, // Training Manual: a lesson started (once per lesson per visit)
   manual_done: { label: 'lesson' }, // Training Manual: a lesson heard to the end for the first time on this device
-  guide_pdf: {}, // Matt's Fishing Journal: the ready-made PDF opened from the page (key holders only)
+  guide_pdf: { label: 'page' }, // a ready-made PDF opened by a key holder: Matt's Fishing Journal (no label) or the fishing guide ("sportfish", 2026-12-20)
   guide_print: {}, // Matt's Fishing Journal: the print / save-as-PDF button (key holders only)
   boat_lesson: { label: 'id' }, // Learn the Boat: a lesson passed for the first time on this device
 };
